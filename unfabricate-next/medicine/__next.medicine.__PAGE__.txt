@@ -1,0 +1,6 @@
+1:"$Sreact.fragment"
+2:I[69776,["/unfabricate-next/_next/static/chunks/410q68fvxj6lz.js","/unfabricate-next/_next/static/chunks/14mrh2-p_w84d.js","/unfabricate-next/_next/static/chunks/03zl1mzbzje90.js"],"MedicineAdvisor"]
+3:I[97367,["/unfabricate-next/_next/static/chunks/410q68fvxj6lz.js","/unfabricate-next/_next/static/chunks/14mrh2-p_w84d.js"],"OutletBoundary"]
+4:"$Sreact.suspense"
+0:{"rsc":["$","$1","c",{"children":[["$","div",null,{"className":"mx-auto grid max-w-3xl gap-5","children":[["$","header",null,{"className":"mb-4 grid gap-2 sm:mb-5","children":[["$","h1",null,{"className":"max-w-3xl font-serif text-4xl leading-[1.02] text-sumi sm:text-5xl","children":"Medicine"}],["$","p",null,{"className":"max-w-2xl text-base leading-7 text-soil","children":"MN 2 names seven ways of meeting what arises. Start from what is happening."}],"$undefined"]}],["$","$L2",null,{}]]}],[["$","script","script-0",{"src":"/unfabricate-next/_next/static/chunks/03zl1mzbzje90.js","async":true}]],["$","$L3",null,{"children":["$","$4",null,{"name":"Next.MetadataOutlet","children":"$@5"}]}]]}],"isPartial":false,"staleTime":300,"varyParams":null,"buildId":"G1tgiarCpeA_cuipE0ojI"}
+5:null
