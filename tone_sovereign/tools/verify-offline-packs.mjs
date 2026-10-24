@@ -13,12 +13,14 @@ for (const pack of packs) for (const file of pack.files) assert.equal((await sta
 const invalid = structuredClone(manifest); invalid.packs[0].files[0].path = 'https://attacker.test/audio.mp3';
 assert.throws(() => validatePacks(invalid));
 assert.throws(() => validatePacks({version: 2, packs: []}));
+const workerSource = await readFile(resolve(root, 'sw.js'), 'utf8');
+const currentCoreCache = workerSource.match(/const CACHE = "([^"]+)"/)[1];
 const handlers = {};
 const media = new Map(); let installed = [];
 const cache = {addAll: async paths => {installed = paths;}, match: async request => media.get(request.url), put: async (request, value) => media.set(request.url, value)};
 let fetches = 0;
-const context = vm.createContext({URL, Response, self: {location: {origin: 'https://tone.test'}, addEventListener: (type, handler) => {handlers[type] = handler;}, skipWaiting() {}}, caches: {open: async name => {assert([MEDIA_CACHE, 'tone-sovereign-v37'].includes(name));return cache;}}, fetch: async () => {fetches++;return new Response('audio');}});
-vm.runInContext(await readFile(resolve(root, 'sw.js'), 'utf8'), context);
+const context = vm.createContext({URL, Response, self: {location: {origin: 'https://tone.test'}, addEventListener: (type, handler) => {handlers[type] = handler;}, skipWaiting() {}}, caches: {open: async name => {assert([MEDIA_CACHE, currentCoreCache].includes(name));return cache;}}, fetch: async () => {fetches++;return new Response('audio');}});
+vm.runInContext(workerSource, context);
 let work; handlers.install({waitUntil: promise => {work = promise;}}); await work;
 assert(!installed.some(path => /\.(mp3|wav)$/.test(path)), 'No optional audio in core');
 let bytes = 0;
@@ -32,4 +34,4 @@ const request = {method: 'GET', url: 'https://tone.test/tone_sovereign/assets/vo
 handlers.fetch({request, respondWith: promise => {work = promise;}}); await work;
 handlers.fetch({request, respondWith: promise => {work = promise;}}); await work;
 assert.equal(fetches, 1);
-console.log(`Offline manifest: 246 measured files; core ${bytes} bytes; optional media cache-first, no automatic bilingual audio download.`);
+console.log(`Offline manifest: ${packs.flatMap(pack => pack.files).length} measured files; core ${bytes} bytes; optional media cache-first, no automatic bilingual audio download.`);

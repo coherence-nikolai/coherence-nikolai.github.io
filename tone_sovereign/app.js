@@ -1,3 +1,4 @@
+import {createScreenWakeLock} from './screen-wake-lock.mjs';
 import {mountOfflineDownloads, cancelOfflineDownloads} from './offline-downloads.js';
 import {homeIllustration, stageIllustration, noticeStory, reclaimIllustration, capacityArrivalIllustration, crossReturnIllustration, completionStory, livedExperience} from './narrative-ui.js?v=20260915-seven-stories';
 import {additionalComicSeries} from './comic-catalogue.mjs';
@@ -710,7 +711,7 @@ const state = {
   stack: [],
   lang: savedPreferences.lang === "es" ? "es" : "en",
   sound: savedPreferences.sound !== false,
-  voice: savedPreferences.voice !== false,
+  voice: savedPreferences.voice === true,
   reduceMotion: Boolean(savedPreferences.reduceMotion),
   quietWords: savedPreferences.quietWords !== false,
   illustrationsEnabled: savedPreferences.illustrationsEnabled !== false,
@@ -850,6 +851,27 @@ function newGuidedSit() {
     lastTickAt: 0
   };
 }
+
+let wakeLockUnavailable = false;
+const practiceScreenWakeLock = createScreenWakeLock({
+  wakeLock: navigator.wakeLock,
+  onUnavailable(unavailable) {
+    if (wakeLockUnavailable === unavailable) return;
+    wakeLockUnavailable = unavailable;
+    if (state.view === "guidedSits" && state.guidedSit.phase === "session") render();
+  }
+});
+
+function updatePracticeScreenWakeLock() {
+  const sitting = state.view === "guidedSits" && state.guidedSit.phase === "session" && !state.guidedSit.paused;
+  const practicing = state.view === "movement" && !state.practice.interrupted && (
+    (state.practice.movement === "notice" && state.practice.noticeStarted) ||
+    (state.practice.movement === "stabilise" && state.practice.breathStartedAt) ||
+    (state.practice.movement === "cross" && ["question", "crossed"].includes(state.practice.stage))
+  );
+  practiceScreenWakeLock.setActive(!document.hidden && (sitting || practicing));
+}
+window.addEventListener("pagehide", () => practiceScreenWakeLock.setActive(false));
 
 const app = document.querySelector("#app");
 const liveRegion = document.querySelector("#live-region");
@@ -1473,6 +1495,7 @@ function currentInterfaceMode() {
 }
 
 function render() {
+  updatePracticeScreenWakeLock();
   applyInterfacePreferences();
   const renderers = {
     landing: renderLanding,
@@ -1729,7 +1752,6 @@ function renderHome() {
         <h1 class="display">${tr("beginQuestion")}</h1>
         <p class="lede hero-copy">${tr("beginSupport")}</p>
       </header>
-      ${homeIllustration(state.lang, state.illustrationsEnabled)}
       <section class="door-stack" aria-label="${tr("fiveDoors")}">
         ${doors.map(door => `<button class="door spectrum-row ${door.primary ? "primary-door" : ""}" style="--item-color:${SPECTRUM[door.spectrum]}" type="button" data-view="${door.id}">
           <span class="door-mark" aria-hidden="true">${door.mark}</span>
@@ -1737,6 +1759,7 @@ function renderHome() {
           <span class="door-arrow" aria-hidden="true">→</span>
         </button>`).join("")}
       </section>
+      ${homeIllustration(state.lang, state.illustrationsEnabled)}
       <button class="orientation-invitation" type="button" data-view="livedExperience"><span><strong>${escapeHTML(livedExperience.title[state.lang])}</strong><small>${escapeHTML(livedExperience.support[state.lang])}</small></span><b aria-hidden="true">→</b></button>
       <button class="orientation-invitation spectrum-row" style="--item-color:${SPECTRUM.orientation}" type="button" data-view="about">
         <span class="door-mark" aria-hidden="true">✦</span>
@@ -1766,12 +1789,9 @@ function renderPractice() {
       <header class="section-intro movement-field-intro">
         <p class="eyebrow">${lang === "en" ? "CHOOSE A MOVEMENT" : "ELIGE UN MOVIMIENTO"}</p>
         <h1 class="display">${lang === "en" ? "What do you need now?" : "¿Qué necesitas ahora?"}</h1>
-        <p class="lede">${lang === "en" ? "Follow all seven steps, or choose one step below." : "Sigue los siete pasos o elige un paso a continuación."}</p>
+        <p class="lede">${lang === "en" ? "Choose one step, or follow all seven." : "Elige un paso o sigue los siete."}</p>
       </header>
-      <button class="full-practice-entry" type="button" data-action="start-full-practice"><span aria-hidden="true">✦</span><span><strong>${lang === "en" ? "Begin the full seven-step practice" : "Comenzar la práctica completa de siete pasos"}</strong><small>${lang === "en" ? "Notice → Stabilise → Discern → Reclaim → Cross → Embody → Integrate" : "Observar → Estabilizar → Discernir → Recuperar → Cruzar → Encarnar → Integrar"}</small></span><b>→</b></button>
-      <button class="guided-practice-entry" type="button" data-view="guidedSits"><span aria-hidden="true">◷</span><span><strong>${lang === "en" ? "Guided Sits" : "Meditaciones guiadas"}</strong><small>${lang === "en" ? "15, 30, 45, or 60 minutes with optional voice guidance" : "15, 30, 45 o 60 minutos con guía de voz opcional"}</small></span><b>›</b></button>
-      <button class="guided-practice-entry" type="button" data-view="practiceEngines"><span aria-hidden="true">◌</span><span><strong>${lang === "en" ? "Short guided practices" : "Prácticas guiadas breves"}</strong><small>${lang === "en" ? "One-minute check-in, or choose a reusable practice" : "Una revisión de un minuto o una práctica para repetir"}</small></span><b>›</b></button>
-      <p class="movement-or-label">${lang === "en" ? "OR CHOOSE ONE STEP" : "O ELIGE UN PASO"}</p>
+      <p class="movement-or-label">${lang === "en" ? "CHOOSE ONE STEP" : "ELIGE UN PASO"}</p>
       <section class="movement-field-grid" aria-label="${lang === "en" ? "Independent practices" : "Prácticas independientes"}">
         ${movements.map(item => {
           const itemCopy = local(item);
@@ -1782,6 +1802,9 @@ function renderPractice() {
           </button>`;
         }).join("")}
       </section>
+      <button class="full-practice-entry" type="button" data-action="start-full-practice"><span aria-hidden="true">✦</span><span><strong>${lang === "en" ? "Begin the full seven-step practice" : "Comenzar la práctica completa de siete pasos"}</strong><small>${lang === "en" ? "Notice → Stabilise → Discern → Reclaim → Cross → Embody → Integrate" : "Observar → Estabilizar → Discernir → Recuperar → Cruzar → Encarnar → Integrar"}</small></span><b>→</b></button>
+      <button class="guided-practice-entry" type="button" data-view="guidedSits"><span aria-hidden="true">◷</span><span><strong>${lang === "en" ? "Guided Sits" : "Meditaciones guiadas"}</strong><small>${lang === "en" ? "15, 30, 45, or 60 minutes with optional voice guidance" : "15, 30, 45 o 60 minutos con guía de voz opcional"}</small></span><b>›</b></button>
+      <button class="guided-practice-entry" type="button" data-view="practiceEngines"><span aria-hidden="true">◌</span><span><strong>${lang === "en" ? "Short guided practices" : "Prácticas guiadas breves"}</strong><small>${lang === "en" ? "One-minute check-in, or choose a reusable practice" : "Una revisión de un minuto o una práctica para repetir"}</small></span><b>›</b></button>
       <p class="movement-field-note">${lang === "en" ? "Begin anywhere. Finishing one practice never requires starting another." : "Comienza donde quieras. Terminar una práctica nunca exige comenzar otra."}</p>
     </main>`;
 }
@@ -1951,6 +1974,7 @@ function renderGuidedSits() {
       <section class="guided-sit-cue" role="status" aria-live="polite"><h1 data-guided-cue>${escapeHTML(cue)}</h1><time data-guided-timer datetime="PT${remaining}S" aria-label="${phrase("Time remaining", "Tiempo restante")}">${formatClock(remaining)}</time></section>
       <div class="button-row guided-sit-controls"><button class="secondary-button" type="button" data-action="pause-guided-sit">${sit.paused ? phrase("Resume", "Continuar") : phrase("Pause", "Pausar")}</button>${sit.guidance === "off" ? "" : `<button class="secondary-button" type="button" data-action="replay-guided-sit-cue">${phrase("Replay", "Repetir")}</button>`}</div>
       ${guidedSitSupportsBackgroundTone(practice) ? `<button class="text-button guided-sit-tone-toggle" type="button" data-action="toggle-guided-sit-tone">${sit.backgroundTone ? phrase("◌ Background tone on", "◌ Tono de fondo activado") : phrase("◌ Background tone off", "◌ Tono de fondo desactivado")}</button>` : ""}
+      ${wakeLockUnavailable ? `<p class="gentle-note">${phrase("Your browser cannot keep the screen awake. Auto-lock will pause this sit.", "Tu navegador no puede mantener la pantalla encendida. El bloqueo automático pausará esta meditación.")}</p>` : ""}
       <button class="text-button" type="button" data-action="end-guided-sit">${phrase("End sit", "Terminar meditación")}</button>
     </main>`;
 }
@@ -3761,7 +3785,7 @@ async function exportData() {
     }, navigator.locks);
     if (!current.ok) { storageProblem = current.error.code; showStorageFailure(); return; }
     const categories = Object.keys(STORAGE).filter(key => key !== 'engineDrafts' || state.backupIncludeDrafts);
-    const defaults = {lang: 'en', sound: true, voice: true, reduceMotion: false, quietWords: true, illustrationsEnabled: true, guidedSitDuration: 900, guidedSitGuidance: 'regular', guidedSitBackgroundTone: false, guidedSitIntroduction: true};
+    const defaults = {lang: 'en', sound: true, voice: false, reduceMotion: false, quietWords: true, illustrationsEnabled: true, guidedSitDuration: 900, guidedSitGuidance: 'regular', guidedSitBackgroundTone: false, guidedSitIntroduction: true};
     const data = createBackup({...current.value, preferences: {...defaults, ...current.value.preferences}}, {categories});
     const link = document.createElement('a');
     const url = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], {type: 'application/json'}));
@@ -4483,6 +4507,7 @@ window.addEventListener("popstate", event => {
   render();focusCurrentView();window.scrollTo(0,returnStory?.scrollY||0);
 });
 document.addEventListener("visibilitychange", () => {
+  if (document.hidden) practiceScreenWakeLock.setActive(false);
   if (state.view === "landing" && document.hidden) finishCeremony();
   const noticing = state.view === "movement" && state.practice.movement === "notice" && state.practice.noticeStarted;
   const breathing = state.view === "movement" && state.practice.movement === "stabilise" && state.practice.breathStartedAt;
