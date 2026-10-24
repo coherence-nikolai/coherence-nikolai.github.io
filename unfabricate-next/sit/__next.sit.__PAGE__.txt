@@ -1,7 +1,6 @@
 1:"$Sreact.fragment"
-2:I[48419,["/unfabricate-next/_next/static/chunks/410q68fvxj6lz.js","/unfabricate-next/_next/static/chunks/14mrh2-p_w84d.js","/unfabricate-next/_next/static/chunks/2uc1-02ck18o8.js"],"MeditationTimer"]
-3:I[62236,["/unfabricate-next/_next/static/chunks/410q68fvxj6lz.js","/unfabricate-next/_next/static/chunks/14mrh2-p_w84d.js","/unfabricate-next/_next/static/chunks/2uc1-02ck18o8.js"],"PracticeHistoryPanel"]
-4:I[97367,["/unfabricate-next/_next/static/chunks/410q68fvxj6lz.js","/unfabricate-next/_next/static/chunks/14mrh2-p_w84d.js"],"OutletBoundary"]
-5:"$Sreact.suspense"
-0:{"rsc":["$","$1","c",{"children":[["$","div",null,{"className":"mx-auto grid max-w-3xl gap-5","children":[["$","header",null,{"className":"mb-4 grid gap-2 sm:mb-5","children":[["$","h1",null,{"className":"max-w-3xl font-serif text-4xl leading-[1.02] text-sumi sm:text-5xl","children":"Sit"}],["$","p",null,{"className":"max-w-2xl text-base leading-7 text-soil","children":"Breath, body, feeling, fabrication, fading, release. Choose a length and begin."}],"$undefined"]}],["$","$L2",null,{}],["$","$L3",null,{}]]}],[["$","script","script-0",{"src":"/unfabricate-next/_next/static/chunks/2uc1-02ck18o8.js","async":true}]],["$","$L4",null,{"children":["$","$5",null,{"name":"Next.MetadataOutlet","children":"$@6"}]}]]}],"isPartial":false,"staleTime":300,"varyParams":null,"buildId":"G1tgiarCpeA_cuipE0ojI"}
-6:null
+2:I[48419,["/unfabricate-next/_next/static/chunks/3ik4gec9u2rf7.js","/unfabricate-next/_next/static/chunks/14mrh2-p_w84d.js","/unfabricate-next/_next/static/chunks/27qp9ejbj5f9r.js"],"MeditationTimer"]
+3:I[97367,["/unfabricate-next/_next/static/chunks/3ik4gec9u2rf7.js","/unfabricate-next/_next/static/chunks/14mrh2-p_w84d.js"],"OutletBoundary"]
+4:"$Sreact.suspense"
+0:{"rsc":["$","$1","c",{"children":[["$","div",null,{"className":"mx-auto grid max-w-3xl gap-5","children":[["$","header",null,{"className":"mb-4 grid gap-2 sm:mb-5","children":[["$","h1",null,{"className":"max-w-3xl font-serif text-4xl leading-[1.02] text-sumi sm:text-5xl","children":"Sit"}],["$","p",null,{"className":"max-w-2xl text-base leading-7 text-soil","children":"Breath, body, feeling, fabrication, fading, release. Choose a length and begin."}],"$undefined"]}],["$","$L2",null,{}]]}],[["$","script","script-0",{"src":"/unfabricate-next/_next/static/chunks/27qp9ejbj5f9r.js","async":true}]],["$","$L3",null,{"children":["$","$4",null,{"name":"Next.MetadataOutlet","children":"$@5"}]}]]}],"isPartial":false,"staleTime":300,"varyParams":null,"buildId":"KhMwls3W5iNMKOVU0rkms"}
+5:null

@@ -1,6 +1,7 @@
 1:"$Sreact.fragment"
-2:I[38114,["/unfabricate-next/_next/static/chunks/410q68fvxj6lz.js","/unfabricate-next/_next/static/chunks/14mrh2-p_w84d.js","/unfabricate-next/_next/static/chunks/31cb37e1mqucb.js"],"ReviewJournal"]
-3:I[97367,["/unfabricate-next/_next/static/chunks/410q68fvxj6lz.js","/unfabricate-next/_next/static/chunks/14mrh2-p_w84d.js"],"OutletBoundary"]
-4:"$Sreact.suspense"
-0:{"rsc":["$","$1","c",{"children":[["$","div",null,{"className":"mx-auto grid max-w-6xl gap-5","children":[["$","header",null,{"className":"mb-4 grid gap-2 sm:mb-5","children":[["$","h1",null,{"className":"max-w-3xl font-serif text-4xl leading-[1.02] text-sumi sm:text-5xl","children":"Review"}],["$","p",null,{"className":"max-w-2xl text-base leading-7 text-soil","children":"Look back gently. See where a link was fed, where it faded, and what can be cared for tomorrow."}],"$undefined"]}],["$","$L2",null,{}]]}],[["$","script","script-0",{"src":"/unfabricate-next/_next/static/chunks/31cb37e1mqucb.js","async":true}]],["$","$L3",null,{"children":["$","$4",null,{"name":"Next.MetadataOutlet","children":"$@5"}]}]]}],"isPartial":false,"staleTime":300,"varyParams":null,"buildId":"G1tgiarCpeA_cuipE0ojI"}
-5:null
+2:I[64572,["/unfabricate-next/_next/static/chunks/3ik4gec9u2rf7.js","/unfabricate-next/_next/static/chunks/14mrh2-p_w84d.js","/unfabricate-next/_next/static/chunks/2x_11yrh-9dud.js"],"TodayList"]
+3:I[38114,["/unfabricate-next/_next/static/chunks/3ik4gec9u2rf7.js","/unfabricate-next/_next/static/chunks/14mrh2-p_w84d.js","/unfabricate-next/_next/static/chunks/2x_11yrh-9dud.js"],"ReviewJournal"]
+4:I[97367,["/unfabricate-next/_next/static/chunks/3ik4gec9u2rf7.js","/unfabricate-next/_next/static/chunks/14mrh2-p_w84d.js"],"OutletBoundary"]
+5:"$Sreact.suspense"
+0:{"rsc":["$","$1","c",{"children":[["$","div",null,{"className":"mx-auto grid max-w-3xl gap-10","children":[["$","header",null,{"className":"mb-4 grid gap-2 sm:mb-5","children":[["$","h1",null,{"className":"max-w-3xl font-serif text-4xl leading-[1.02] text-sumi sm:text-5xl","children":"Review"}],["$","p",null,{"className":"max-w-2xl text-base leading-7 text-soil","children":"A minute at the end of the day. Look back gently, then let it go."}],"$undefined"]}],["$","$L2",null,{}],["$","$L3",null,{}]]}],[["$","script","script-0",{"src":"/unfabricate-next/_next/static/chunks/2x_11yrh-9dud.js","async":true}]],["$","$L4",null,{"children":["$","$5",null,{"name":"Next.MetadataOutlet","children":"$@6"}]}]]}],"isPartial":false,"staleTime":300,"varyParams":null,"buildId":"KhMwls3W5iNMKOVU0rkms"}
+6:null
