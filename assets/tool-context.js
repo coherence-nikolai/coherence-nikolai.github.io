@@ -29,11 +29,11 @@
     '/mirrorgate/':[{selector:'main'}]
   }[route];
   if(!hosts)return;
-  const text={en:['Coherence Nikolai · website home','All apps','Comics','Support','Website navigation'],es:['Coherence Nikolai · inicio del sitio','Todas las apps','Cómics','Ayuda','Navegación del sitio']};
+  const text={en:['Coherence Nikolai · website home','App Library','Comics','About','Website navigation'],es:['Coherence Nikolai · inicio del sitio','Biblioteca de apps','Cómics','Acerca de','Navegación del sitio']};
   function build(id,variant){
     const nav=document.createElement('nav');nav.className=`cn-tool-links ${variant||''}`;nav.dataset.cnContext=id;
     const copy=text[document.documentElement.lang==='es'?'es':'en'];nav.setAttribute('aria-label',copy[4]);
-    ['/','/#apps','/tone_comics/','/support/'].forEach((href,index)=>{const anchor=document.createElement('a');anchor.href=href;anchor.textContent=copy[index];nav.append(anchor);});
+    ['/','/collection/','/tone_comics/','/about/'].forEach((href,index)=>{const anchor=document.createElement('a');anchor.href=href;anchor.textContent=copy[index];nav.append(anchor);});
     return nav;
   }
   function mount(){

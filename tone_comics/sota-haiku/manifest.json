@@ -1,0 +1,177 @@
+{
+  "title": "SOTA Haiku \u2014 The Art of Seeing Clearly",
+  "language": "en",
+  "pageCount": 24,
+  "source": "SOTA_Haiku_Logo_Corrected.pdf",
+  "sourceSha256": "d79bf97405803269d6c3f4b3850fba05f47fb0fb95b79d9b545e408752afa09e",
+  "pages": [
+    {
+      "page": 1,
+      "src": "assets/page-01.webp",
+      "width": 1200,
+      "height": 1600,
+      "sha256": "01793e9e4edf32a6d937e16db6fd05130cabb77f8e88bf6df71bb465595e72ef"
+    },
+    {
+      "page": 2,
+      "src": "assets/page-02.webp",
+      "width": 1200,
+      "height": 1600,
+      "sha256": "2ff8592e96e1a1cef7e01c0ebee2dbc30b576ea0d5ee3b62093134d2b3791d5c"
+    },
+    {
+      "page": 3,
+      "src": "assets/page-03.webp",
+      "width": 1200,
+      "height": 1600,
+      "sha256": "fca3c5730b8b26d5b4e27a233be983f2d50fb340b70208505323123f39e2a4c2"
+    },
+    {
+      "page": 4,
+      "src": "assets/page-04.webp",
+      "width": 1200,
+      "height": 1600,
+      "sha256": "642e68d289efed192ea2c7458bdf4d613d7d3993dafb9fa648f92bddc312df33"
+    },
+    {
+      "page": 5,
+      "src": "assets/page-05.webp",
+      "width": 1200,
+      "height": 1600,
+      "sha256": "3a668f234711d1c464eb4880595c399c9ce6941734b2e344065e42736e0938cd"
+    },
+    {
+      "page": 6,
+      "src": "assets/page-06.webp",
+      "width": 1200,
+      "height": 1600,
+      "sha256": "4e0209fcd97e44c2d4c9127481a6d0e076df9a3cbc648ea3337e1ed677fbcb79"
+    },
+    {
+      "page": 7,
+      "src": "assets/page-07.webp",
+      "width": 1200,
+      "height": 1600,
+      "sha256": "6756187dce342d5c0cd1e971d47da115a90c11eeaf6ff5fd2be36217b5123806"
+    },
+    {
+      "page": 8,
+      "src": "assets/page-08.webp",
+      "width": 1200,
+      "height": 1600,
+      "sha256": "aee743b395b374b5fd782b2e8e3d8a972cf6fcd8c14b50420817376039a9a4bf"
+    },
+    {
+      "page": 9,
+      "src": "assets/page-09.webp",
+      "width": 1200,
+      "height": 1600,
+      "sha256": "04f7587961353372ef3cea80f38ee8f61e79f0788e8a710a1135a77b0d8fd112"
+    },
+    {
+      "page": 10,
+      "src": "assets/page-10.webp",
+      "width": 1200,
+      "height": 1600,
+      "sha256": "f0eee585298350a06faa4b8c11f4975c91804cc9b17c2ff3ee6f5cdc8f3d3b25"
+    },
+    {
+      "page": 11,
+      "src": "assets/page-11.webp",
+      "width": 1200,
+      "height": 1600,
+      "sha256": "4e2a13c992b8b0745dad8b1eae3bd76e7cc24463a724fd4f0b560f8dac349435"
+    },
+    {
+      "page": 12,
+      "src": "assets/page-12.webp",
+      "width": 1200,
+      "height": 1600,
+      "sha256": "8413b15070faffa9e39116f84c6a3fc8da26e2feb06142a1a3b1c4832fee24f6"
+    },
+    {
+      "page": 13,
+      "src": "assets/page-13.webp",
+      "width": 1200,
+      "height": 1600,
+      "sha256": "a2b9c193a3c01b03d41823bf79c4a2b3ed96fa1fdde386397d966b111ebfb3d2"
+    },
+    {
+      "page": 14,
+      "src": "assets/page-14.webp",
+      "width": 1200,
+      "height": 1600,
+      "sha256": "9b1f9ba3c0e7eebe1d9efe913ba7f7863a2b5954f6c138f3aabc29e19649beeb"
+    },
+    {
+      "page": 15,
+      "src": "assets/page-15.webp",
+      "width": 1200,
+      "height": 1600,
+      "sha256": "eb17798a774414b1eeddc216f93440fc1262b8a5973d5d7f1bc0a678cb7aded9"
+    },
+    {
+      "page": 16,
+      "src": "assets/page-16.webp",
+      "width": 1200,
+      "height": 1600,
+      "sha256": "40c5fd03bbe3177340e4a64b3481e9ff7687c02c156c60ba56d1a93d29ce900f"
+    },
+    {
+      "page": 17,
+      "src": "assets/page-17.webp",
+      "width": 1200,
+      "height": 1600,
+      "sha256": "6b90f46a94233f94778380479c8f40fa2da70861c514e9865035a0c326395901"
+    },
+    {
+      "page": 18,
+      "src": "assets/page-18.webp",
+      "width": 1200,
+      "height": 1600,
+      "sha256": "a0833d0cfe23ca0e9304e5e28c545bda9cdccec02d4358406e14aa7e6faee524"
+    },
+    {
+      "page": 19,
+      "src": "assets/page-19.webp",
+      "width": 1200,
+      "height": 1600,
+      "sha256": "c8958f2a492d52816b61ce179ac00846c6e5a04c907e139a9e76d8f0c449a127"
+    },
+    {
+      "page": 20,
+      "src": "assets/page-20.webp",
+      "width": 1200,
+      "height": 1600,
+      "sha256": "9dfebf98af933e5dd202a331a147744ca8fee74c26414909cd98361d84b4939d"
+    },
+    {
+      "page": 21,
+      "src": "assets/page-21.webp",
+      "width": 1200,
+      "height": 1600,
+      "sha256": "422e9141b83608f9fea1b398c62ada394d15e2abcc0943422286ac9a171b5721"
+    },
+    {
+      "page": 22,
+      "src": "assets/page-22.webp",
+      "width": 1200,
+      "height": 1600,
+      "sha256": "287df4ea78dd93d14a51d1f6bf787008a5feab2ee30cb25434a95ef172962540"
+    },
+    {
+      "page": 23,
+      "src": "assets/page-23.webp",
+      "width": 1200,
+      "height": 1600,
+      "sha256": "904a0444ca6e25ae65ef4cbf77f567dfc3e1e1e1da92ce32ba9b0a107a7d4838"
+    },
+    {
+      "page": 24,
+      "src": "assets/page-24.webp",
+      "width": 1200,
+      "height": 1600,
+      "sha256": "46eb9b7084f3800a2d760147458a076b0724a51bd8b1ed33628231dfd050d7f2"
+    }
+  ]
+}

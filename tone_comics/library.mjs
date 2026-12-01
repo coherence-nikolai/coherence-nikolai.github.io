@@ -3,6 +3,7 @@ const current=document.querySelector('#current-library');
 const archive=document.querySelector('#archive-library');
 const esc=value=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const collections=[
+  ['sota-haiku','SOTA Haiku','SOTA Haiku','The Art of Seeing Clearly.','The Art of Seeing Clearly.'],
   ['unfabricate','UNFABRICATE','UNFABRICATE','The complete graphic novel.','La novela gráfica completa.'],
   ['ambient','The Ambient','The Ambient','Five issues, in their original English editions.','Cinco números en sus ediciones originales en inglés.'],
   ['mainline','The Sovereign / Tone Sovereign','El Soberano / Tone Sovereign','The original six issues.','Los seis números originales.'],
@@ -12,12 +13,13 @@ const collections=[
   ['insight','Insight','Insight','A separate illustrated exploration.','Una exploración ilustrada independiente.']
 ];
 function libraryURL(series,lang){
-  return ['ambient','unfabricate'].includes(series)?`/tone_comics/?lang=${lang}&series=${series}`:toneLibraryURL(series,lang);
+  return ['ambient','unfabricate','sota-haiku'].includes(series)?`/tone_comics/?lang=${lang}&series=${series}`:toneLibraryURL(series,lang);
 }
 function unfabricateShelf(lang){
  const es=lang==='es';
  return `<section class="cn-section" aria-labelledby="collection-unfabricate"><div class="cn-section-intro"><div><h2 id="collection-unfabricate">UNFABRICATE</h2><p>${es?'La novela gráfica completa, en inglés.':'An exploration of experience, dissatisfaction and freedom.'}</p></div></div><div class="cn-library-books"><article class="cn-library-book"><a class="cn-book" href="/tone_comics/unfabricate/"><img src="/tone_comics/unfabricate/assets/cover-thumb.webp" width="360" height="540" loading="lazy" decoding="async" alt=""><strong>UNFABRICATE</strong></a><p class="cn-book-meta">${es?'26 páginas · Solo en inglés':'26 pages · English edition'}</p><div class="cn-edition-links"><a href="/tone_comics/unfabricate/">${es?'Leer en inglés':'Read in English'}</a><a href="/tone_comics/unfabricate/UNFABRICATE_Final_Graphic_Novel.pdf" download>${es?'Descargar PDF':'Download PDF'} · 38 MB</a></div></article></div></section>`;
 }
+function sotaHaikuShelf(lang){const es=lang==='es';return `<section class="cn-section" aria-labelledby="collection-sota-haiku"><div class="cn-section-intro"><div><h2 id="collection-sota-haiku">SOTA Haiku</h2><p>The Art of Seeing Clearly · ${es?'Edición original en inglés':'An illustrated journey through insight and meditation'}</p></div></div><div class="cn-library-books"><article class="cn-library-book"><a class="cn-book" href="/tone_comics/sota-haiku/"><img src="/tone_comics/sota-haiku/assets/cover.webp" width="480" height="640" alt="The Art of Seeing Clearly — original SOTA Haiku cover" loading="lazy"><strong>The Art of Seeing Clearly</strong></a><p class="cn-book-meta">${es?'24 páginas · Solo en inglés':'24 pages · English edition'}</p><div class="cn-edition-links"><a href="/tone_comics/sota-haiku/">${es?'Leer en inglés':'Read the book'}</a><a href="/tone_comics/sota-haiku/SOTA_Haiku_Logo_Corrected.pdf" download>PDF · 14 MB</a></div><a class="g-app-inline" href="/sota_haiku/"><span class="g-logo-mount" style="--logo-surface:#f6f1e7"><img class="g-app-logo" src="/sota_haiku/icon.svg" alt="Sota Haiku original logo"></span><span>Sota Haiku app</span></a></article></div></section>`;}
 function ambientShelf(lang){
   const es=lang==='es';
   return `<section class="cn-section" aria-labelledby="collection-ambient"><div class="cn-section-intro"><div><h2 id="collection-ambient" lang="en">The Ambient</h2><p>${es?'Cinco números en sus ediciones originales en inglés. La edición en español llegará más adelante.':'Five issues in their original English editions. A Spanish edition will follow later.'}</p></div></div><div class="cn-library-books">${ambientManifest.issues.map(issue=>{
@@ -66,6 +68,7 @@ async function renderLibrary(){
     // Avoid replacing a newer route if a fetch finished after navigation.
     if(legacyRequested()||document.documentElement.lang!==lang||new URLSearchParams(location.search).get('series')!==requested)return;
     shelves.innerHTML=collections.filter(([id])=>!active||id===active).map(([id,enTitle,esTitle,enCopy,esCopy])=>{
+      if(id==='sota-haiku')return sotaHaikuShelf(lang);
       if(id==='ambient')return ambientShelf(lang);
       if(id==='unfabricate')return unfabricateShelf(lang);
       const editions=manifest.editions.filter(item=>item.series===id&&item.language===lang&&item.issue>0).sort((a,b)=>a.issue-b.issue);

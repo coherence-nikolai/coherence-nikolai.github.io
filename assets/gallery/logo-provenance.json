@@ -1,0 +1,168 @@
+[
+  {
+    "app": "field",
+    "original": "/Users/liaaguilar/Documents/New project/Artifacts/ToneWebsiteFamilyReview_2026-09-07/execution/project-sites/field/icon-512.png",
+    "publishedAsset": "/assets/gallery/logos/field.png",
+    "sha256": "56d25f1bfc1e6a1dde3db7b9d920938681e848976aeaeae72137c6cb1ae9cc20",
+    "method": "Unmodified original PNG copied from existing project archive."
+  },
+  {
+    "app": "resonance",
+    "original": "/Users/liaaguilar/Documents/New project/Artifacts/ToneWebsiteFamilyReview_2026-09-07/execution/project-sites/resonance/icon-512.png",
+    "publishedAsset": "/assets/gallery/logos/resonance.png",
+    "sha256": "1f0057fc82d51b992087cba5062475bf9ef2626a9e58074fa87000a64132f971",
+    "method": "Unmodified original PNG copied from existing project archive."
+  },
+  {
+    "app": "clear-path",
+    "original": "/Users/liaaguilar/Documents/New project/coherence-nikolai.github.io/clear-path/index.html",
+    "method": "Exact existing inline app-logo SVG extracted; no drawing, colour or proportion changes."
+  },
+  {
+    "app": "sovereign",
+    "original": "/Users/liaaguilar/Documents/New project/coherence-nikolai.github.io/tone_sovereign/sword-mark.png",
+    "publishedAsset": "/tone_sovereign/sword-mark.png",
+    "sha256": "1ef30213039693e16c2b02be36442b45ca0a73846e04dc6eb997667ff9c56bf2",
+    "method": "Existing authentic asset, displayed without filters, recolouring or cropping."
+  },
+  {
+    "app": "recall",
+    "original": "/Users/liaaguilar/Documents/New project/coherence-nikolai.github.io/assets/tone-recall-mark.svg",
+    "publishedAsset": "/assets/tone-recall-mark.svg",
+    "sha256": "a153c2c573578a6a8c605ad6e1489cc8d5600e11ff28cf0199e03badb8f4062e",
+    "method": "Existing original vector mark, replacing the white-edged PNG presentation; SVG unchanged."
+  },
+  {
+    "app": "tone-steady",
+    "original": "/Users/liaaguilar/Documents/New project/coherence-nikolai.github.io/assets/tone-steady-icon.png",
+    "publishedAsset": "/assets/tone-steady-icon.png",
+    "sha256": "dd15024095e59a77542d39cbdf14895d11c8f25a04c9414a3f0420a18278dd5f",
+    "method": "Existing authentic asset, displayed without filters, recolouring or cropping."
+  },
+  {
+    "app": "ritual",
+    "original": "/Users/liaaguilar/Documents/New project/coherence-nikolai.github.io/assets/tone-ritual-icon.png",
+    "publishedAsset": "/assets/tone-ritual-icon.png",
+    "sha256": "97fb39bff16a10bdb41ccdba81963c21934f57c2d16088f1d7ed277458371e5e",
+    "method": "Existing authentic asset, displayed without filters, recolouring or cropping."
+  },
+  {
+    "app": "tone-threshold",
+    "original": "/Users/liaaguilar/Documents/New project/coherence-nikolai.github.io/assets/tone-threshold-icon.png",
+    "publishedAsset": "/assets/tone-threshold-icon.png",
+    "sha256": "058cc4225503555761d182c5e4ef15b14f111f1888d63e382adaf5ceeaad226d",
+    "method": "Existing authentic asset, displayed without filters, recolouring or cropping."
+  },
+  {
+    "app": "mirror",
+    "original": "/Users/liaaguilar/Documents/New project/coherence-nikolai.github.io/tone-mirror/icon.svg",
+    "publishedAsset": "/tone-mirror/icon.svg",
+    "sha256": "7bd53981e863fe87c475ab8dab811addb77e60d4178c6f427b5865054fb8b02e",
+    "method": "Existing authentic asset, displayed without filters, recolouring or cropping."
+  },
+  {
+    "app": "glyph",
+    "original": "/Users/liaaguilar/Documents/New project/coherence-nikolai.github.io/toneglyph/icon.svg",
+    "publishedAsset": "/toneglyph/icon.svg",
+    "sha256": "47f2485900a3f90e52983edebfcd28809b879390d3bd184f930894d5346ce13e",
+    "method": "Existing authentic asset, displayed without filters, recolouring or cropping."
+  },
+  {
+    "app": "paradox",
+    "original": "/Users/liaaguilar/Documents/New project/coherence-nikolai.github.io/toneparadox/toneparadox-icon.svg",
+    "publishedAsset": "/toneparadox/toneparadox-icon.svg",
+    "sha256": "846c13c0c4db0048aa3d4699f4835fdbe9d950fed5d37f280149b9b49361f8c5",
+    "method": "Existing authentic asset, displayed without filters, recolouring or cropping."
+  },
+  {
+    "app": "compass",
+    "original": "/Users/liaaguilar/Documents/New project/coherence-nikolai.github.io/tonecompass/icon.svg",
+    "publishedAsset": "/tonecompass/icon.svg",
+    "sha256": "cc5434f48652f8957c93621552fb7dfacb7cf5c14b9ff133e994ac869cf2818d",
+    "method": "Existing authentic asset, displayed without filters, recolouring or cropping."
+  },
+  {
+    "app": "loom",
+    "original": "/Users/liaaguilar/Documents/New project/coherence-nikolai.github.io/tone_loom/icon.svg",
+    "publishedAsset": "/tone_loom/icon.svg",
+    "sha256": "b39327a4a944c0726915baec3d9381207f6d22518fc86b7e2affe85e0140f186",
+    "method": "Existing authentic asset, displayed without filters, recolouring or cropping."
+  },
+  {
+    "app": "inner-orbit",
+    "original": "/Users/liaaguilar/Documents/New project/coherence-nikolai.github.io/innerorbit/favicon.svg",
+    "publishedAsset": "/innerorbit/favicon.svg",
+    "sha256": "c8ab3bea7739257b4896fd7de200246d5f6ef982034c4d1d75f504cc9460a3e2",
+    "method": "Existing authentic asset, displayed without filters, recolouring or cropping."
+  },
+  {
+    "app": "hidden-worlds",
+    "original": "/Users/liaaguilar/Documents/Codex/2026-09-25/referenced-chatgpt-conversation-this-is-an/work/redesign/site/hidden_worlds/assets/app-icon.png",
+    "publishedAsset": "/hidden_worlds/assets/app-icon.png",
+    "sha256": "2115c976b79dd2844eea188db6a1c8b64bc9ae09233bb9a2637c877aa67c7113",
+    "method": "Existing authentic asset, displayed without filters, recolouring or cropping."
+  },
+  {
+    "app": "tone-hidden-worlds",
+    "original": "/Users/liaaguilar/Documents/Codex/2026-09-25/referenced-chatgpt-conversation-this-is-an/work/redesign/site/tone_hidden_worlds/assets/app-icon.png",
+    "publishedAsset": "/tone_hidden_worlds/assets/app-icon.png",
+    "sha256": "2115c976b79dd2844eea188db6a1c8b64bc9ae09233bb9a2637c877aa67c7113",
+    "method": "Existing authentic asset, displayed without filters, recolouring or cropping."
+  },
+  {
+    "app": "sota",
+    "original": "/Users/liaaguilar/Documents/New project/coherence-nikolai.github.io/assets/sota-mark-transparent.png",
+    "publishedAsset": "/assets/sota-mark-transparent.png",
+    "sha256": "70b3e2138e158d38d020d82080faf5ff947e8e3e9df67fa44f37af2f5ccad7de",
+    "method": "Existing authentic asset, displayed without filters, recolouring or cropping."
+  },
+  {
+    "app": "haiku",
+    "original": "/Users/liaaguilar/Documents/New project/coherence-nikolai.github.io/sota_haiku/icon.svg",
+    "publishedAsset": "/sota_haiku/icon.svg",
+    "sha256": "a2d96e5894739a234ce9f1e7615300f929744276b89f1c1085cc40fef0006eed",
+    "method": "Existing authentic asset, displayed without filters, recolouring or cropping."
+  },
+  {
+    "app": "unfabricate",
+    "original": "/Users/liaaguilar/Documents/New project/coherence-nikolai.github.io/unfabricate/icon.svg",
+    "publishedAsset": "/unfabricate/icon.svg",
+    "sha256": "81a0410efc9e560a536352ff1de4fd39d416dffcd7ee2a66df95b3b3e1ddbf53",
+    "method": "Existing authentic asset, displayed without filters, recolouring or cropping."
+  },
+  {
+    "app": "i-sense",
+    "original": "/Users/liaaguilar/Documents/New project/coherence-nikolai.github.io/i-sense_observatory/icon.png",
+    "publishedAsset": "/i-sense_observatory/icon.png",
+    "sha256": "40a8bd0c8621fc1937ffed5892d132642dbe63c6c619bcf9d7d0536f54d5e7ad",
+    "method": "Existing authentic asset, displayed without filters, recolouring or cropping."
+  },
+  {
+    "app": "northstar",
+    "original": "/Users/liaaguilar/Documents/New project/coherence-nikolai.github.io/northstar/icon.svg",
+    "publishedAsset": "/northstar/icon.svg",
+    "sha256": "99029cf590b9f1f9237e26470b0f2ce42f124e434c333921bcb5d8b7be5fe489",
+    "method": "Existing authentic asset, displayed without filters, recolouring or cropping."
+  },
+  {
+    "app": "scaffold",
+    "original": "/Users/liaaguilar/Documents/New project/coherence-nikolai.github.io/scaffold/app-icon.svg",
+    "publishedAsset": "/scaffold/app-icon.svg",
+    "sha256": "4a98ee6adb2a8beddff9356e2fde87020755df1d57b9bb8dba33c32129e7e882",
+    "method": "Existing authentic asset, displayed without filters, recolouring or cropping."
+  },
+  {
+    "app": "catastic",
+    "original": "/Users/liaaguilar/Documents/New project/coherence-nikolai.github.io/catastic/catastic-icon.svg",
+    "publishedAsset": "/catastic/catastic-icon.svg",
+    "sha256": "608e65bc65c3451abc55cc42d57597baa234d06df21292eba67fc0093f10f164",
+    "method": "Existing authentic asset, displayed without filters, recolouring or cropping."
+  },
+  {
+    "app": "mirrorgate",
+    "original": "/Users/liaaguilar/Documents/New project/coherence-nikolai.github.io/mirrorgate/icons/mirrorgate-icon-512.png",
+    "publishedAsset": "/mirrorgate/icons/mirrorgate-icon-512.png",
+    "sha256": "7a8f69603f981ddb92dfd62eb4449a9176f942be9a476473bf26315bf4553b18",
+    "method": "Existing authentic asset, displayed without filters, recolouring or cropping."
+  }
+]
