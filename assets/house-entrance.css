@@ -8,3 +8,18 @@
 @media(max-width:1000px){.house-first-light .house-entrance-collections{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:480px){.house-first-light .house-entrance-collections{grid-template-columns:1fr}.house-first-light .house-entrance-collections a{min-height:0;padding:1rem 1.25rem}}
 @media(prefers-reduced-motion:reduce){.house-first-light .house-entrance-collections a{transition:none}}
+
+/* Matching family colours on the entrance and collection navigation. */
+.house-entrance-collections a[href$="#practice-hall"],.house-collection-nav [data-collection-link="tone"]{--family-bg:#67451c;--family-hover:#795323;--family-edge:#d9aa58;--family-copy:#ffe8bc}
+.house-entrance-collections a[href$="#quiet-garden"],.house-collection-nav [data-collection-link="insight"]{--family-bg:#194e4b;--family-hover:#21625d;--family-edge:#74c6b9;--family-copy:#d4f5ed}
+.house-entrance-collections a[href$="#workshop"],.house-collection-nav [data-collection-link="study"]{--family-bg:#294866;--family-hover:#355c80;--family-edge:#8cb9e4;--family-copy:#e1efff}
+.house-entrance-collections a[href$="#observatory"],.house-collection-nav [data-collection-link="explore"]{--family-bg:#58385e;--family-hover:#6c4673;--family-edge:#cc9bd5;--family-copy:#f7e1fa}
+.house-first-light .house-entrance-collections a{background:var(--family-bg);border:1px solid var(--family-edge);border-top-width:4px;box-shadow:0 5px 18px #0002}
+.house-first-light .house-entrance-collections a strong{color:#fff9ef}
+.house-first-light .house-entrance-collections a span{color:var(--family-copy)}
+.house-first-light .house-entrance-collections a:hover{background:var(--family-hover);border-color:var(--family-edge)}
+.house-first-light .house-entrance-collections a:hover strong{color:#fff9ef}
+.house-first-light .house-entrance-collections a:focus-visible{outline-color:var(--family-edge)}
+.house-first-light .house-collection-nav a[data-collection-link]:not(.house-utility):not([data-collection-link="stories"]){background:var(--family-bg);border:1px solid var(--family-edge);border-radius:8px;padding:.65rem 1rem;color:#fff9ef}
+.house-first-light .house-collection-nav a[data-collection-link]:not(.house-utility):not([data-collection-link="stories"]):hover{background:var(--family-hover);color:#fff9ef}
+.house-first-light .house-collection-nav a[data-collection-link][aria-current="true"]:not(.house-utility):not([data-collection-link="stories"]){box-shadow:inset 0 -3px var(--family-edge);text-decoration:underline;text-underline-offset:.3em}
