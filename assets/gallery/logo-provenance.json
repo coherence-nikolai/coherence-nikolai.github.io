@@ -164,5 +164,29 @@
     "publishedAsset": "/mirrorgate/icons/mirrorgate-icon-512.png",
     "sha256": "7a8f69603f981ddb92dfd62eb4449a9176f942be9a476473bf26315bf4553b18",
     "method": "Existing authentic asset, displayed without filters, recolouring or cropping."
+  },
+  {
+    "app": "breath",
+    "publishedAsset": "/assets/gallery/logos/breath.svg",
+    "sha256": "260ae33b529d160fde291310f31cadc4a71c6d18f432c92b6ca5909ad94f24e3",
+    "method": "New custom SVG icon created at the user\u2019s explicit request; existing app logos untouched."
+  },
+  {
+    "app": "see",
+    "publishedAsset": "/assets/gallery/logos/see.svg",
+    "sha256": "4229c89f4d4abd3d150d3be257b8e31ab315282ed0557cc33fab40f261390a1d",
+    "method": "New custom SVG icon created at the user\u2019s explicit request; existing app logos untouched."
+  },
+  {
+    "app": "kasina",
+    "publishedAsset": "/assets/gallery/logos/kasina.svg",
+    "sha256": "60367f4461ae92024fe0da82f9c2d42da6745a2f211055fcaa3e5e1f0eee1b9f",
+    "method": "New custom SVG icon created at the user\u2019s explicit request; existing app logos untouched."
+  },
+  {
+    "app": "threshold",
+    "publishedAsset": "/assets/gallery/logos/threshold.svg",
+    "sha256": "e49b455581698731a216b12a155a18e708b55b0cb91e747829acfeb3d17215d7",
+    "method": "New custom SVG icon created at the user\u2019s explicit request; existing app logos untouched."
   }
 ]

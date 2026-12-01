@@ -371,9 +371,11 @@
       "description": "Explore guided breath patterns.",
       "collection": "laboratory",
       "tagline": "Find a rhythm you can return to.",
-      "logo": null,
+      "logo": "/assets/gallery/logos/breath.svg",
       "platform": "Browser",
-      "webAvailable": true
+      "webAvailable": true,
+      "logoSurface": "#101019",
+      "logoOrigin": "Custom icon commissioned for the Laboratory gallery, December 2026"
     },
     {
       "id": "see",
@@ -384,9 +386,11 @@
       "description": "Web preview currently unavailable. Simple noting of present experience.",
       "collection": "laboratory",
       "tagline": "Notice what is here.",
-      "logo": null,
+      "logo": "/assets/gallery/logos/see.svg",
       "platform": "Browser",
-      "webAvailable": false
+      "webAvailable": false,
+      "logoSurface": "#101019",
+      "logoOrigin": "Custom icon commissioned for the Laboratory gallery, December 2026"
     },
     {
       "id": "kasina",
@@ -395,9 +399,11 @@
       "description": "A visual object for concentration.",
       "collection": "laboratory",
       "tagline": "Give concentration an object.",
-      "logo": null,
+      "logo": "/assets/gallery/logos/kasina.svg",
       "platform": "Browser",
-      "webAvailable": true
+      "webAvailable": true,
+      "logoSurface": "#101019",
+      "logoOrigin": "Custom icon commissioned for the Laboratory gallery, December 2026"
     },
     {
       "id": "field",
@@ -436,9 +442,11 @@
       "description": "Web preview currently unavailable. The standalone question and reflection experiment.",
       "collection": "laboratory",
       "tagline": "Meet a question at your own pace.",
-      "logo": null,
+      "logo": "/assets/gallery/logos/threshold.svg",
       "platform": "Browser",
-      "webAvailable": false
+      "webAvailable": false,
+      "logoSurface": "#101019",
+      "logoOrigin": "Custom icon commissioned for the Laboratory gallery, December 2026"
     },
     {
       "id": "catastic",
