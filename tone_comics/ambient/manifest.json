@@ -1,0 +1,685 @@
+{
+  "version": 1,
+  "title": "The Ambient",
+  "language": "en",
+  "spanishAvailable": false,
+  "sourceNote": "Original English artwork supplied by the creator. Printed page order preserved; original PNG files remain untouched.",
+  "issues": [
+    {
+      "number": 1,
+      "title": "The Ambient — Issue 1",
+      "subtitle": "Out of Step",
+      "expectedStoryPages": 10,
+      "suppliedStoryPages": 10,
+      "missingPages": [],
+      "status": "supplied-edition",
+      "pages": [
+        {
+          "number": 1,
+          "kind": "story",
+          "src": "/tone_comics/ambient/assets/issue-01/page-01.webp",
+          "width": 1024,
+          "height": 1536,
+          "sourceFilename": "EB7230CC-E7CE-47EA-840F-9E80CB2D0BD1.PNG",
+          "sourceSha256": "4792ad845a9c1987162c9ac7385ac63d6f95000983716f0915f5e58a781eeaab",
+          "derivativeSha256": "2d4c8d4053e05dc36a19b9aa7cae887d6070d7861c98f6e1f58c4fdf03f52437",
+          "bytes": 2762122
+        },
+        {
+          "number": 2,
+          "kind": "story",
+          "src": "/tone_comics/ambient/assets/issue-01/page-02.webp",
+          "width": 1024,
+          "height": 1536,
+          "sourceFilename": "65BFA15F-87AF-4D66-BD3E-031395D1266D.PNG",
+          "sourceSha256": "e85ab003d1542661044a1ed75e80cf88ec6621bc354822ab41074bd9d55ade1c",
+          "derivativeSha256": "107d404138afdb99fce9eac15f88fa3d010e8d2e0334bebd6f512a8607e6600b",
+          "bytes": 3029830
+        },
+        {
+          "number": 3,
+          "kind": "story",
+          "src": "/tone_comics/ambient/assets/issue-01/page-03.webp",
+          "width": 1024,
+          "height": 1536,
+          "sourceFilename": "240D84FA-3857-4317-9218-CB7A17E2084A.PNG",
+          "sourceSha256": "892ac86da4d0dbb4a56c001dbce7677a469f9084f806ebe066055e6cc0cf5071",
+          "derivativeSha256": "ae3bba9803f1bc963ed43c984844e693c60ed636499a48a3ee014fa11fe0ff03",
+          "bytes": 2688164
+        },
+        {
+          "number": 4,
+          "kind": "story",
+          "src": "/tone_comics/ambient/assets/issue-01/page-04.webp",
+          "width": 1024,
+          "height": 1536,
+          "sourceFilename": "FCDAD232-85A7-464D-AFDB-AE209035EB65.PNG",
+          "sourceSha256": "245838eae53032f87151c58a633370ab6be7263b3722bdc2e9bea934ac9e4f90",
+          "derivativeSha256": "f02349a03a45dba210ad5190aeb4e040ab3af32c38d72be8bf748f253e08918c",
+          "bytes": 2804684
+        },
+        {
+          "number": 5,
+          "kind": "story",
+          "src": "/tone_comics/ambient/assets/issue-01/page-05.webp",
+          "width": 1024,
+          "height": 1536,
+          "sourceFilename": "C73376D0-0BEE-40D0-BD5A-157FEA4F1B1E.PNG",
+          "sourceSha256": "73635af67b3c2bee6455f7ee61fc9cb340e805f3e587a55adc07a43455e73641",
+          "derivativeSha256": "42ce6467e908133f7377fbd9cb0f5cd329c7ea12bbb78a8b24c97cbf8794a9fb",
+          "bytes": 2800730
+        },
+        {
+          "number": 6,
+          "kind": "story",
+          "src": "/tone_comics/ambient/assets/issue-01/page-06.webp",
+          "width": 1024,
+          "height": 1536,
+          "sourceFilename": "E591ECB0-3022-4EAB-AC3A-A9C44381B992.PNG",
+          "sourceSha256": "db17f152406d5fb4d691584c9a4d26306f524e8e56a7c28209acc71149ba676f",
+          "derivativeSha256": "e53b2a8ffe8219ce1a90cd0e682f9c0d02ede61074421a8e944e4bc5277e0663",
+          "bytes": 2056436
+        },
+        {
+          "number": 7,
+          "kind": "story",
+          "src": "/tone_comics/ambient/assets/issue-01/page-07.webp",
+          "width": 1024,
+          "height": 1536,
+          "sourceFilename": "FC4BC039-D9C3-4A0E-84FA-ADA1A48E889E.PNG",
+          "sourceSha256": "e49d6e84ff78aed0d2bbc9b1fd673302b553dcc0afda47d96050b1770f7d1618",
+          "derivativeSha256": "365b6223ae5351208f0ff26255a77399852c783e6dfeff9f731850c24a177ae2",
+          "bytes": 2673196
+        },
+        {
+          "number": 8,
+          "kind": "story",
+          "src": "/tone_comics/ambient/assets/issue-01/page-08.webp",
+          "width": 1024,
+          "height": 1536,
+          "sourceFilename": "12CC28F2-5368-4FE2-8F7D-5038888C66D9.PNG",
+          "sourceSha256": "bcf6fb0df78064575e902ef11b92f75cacd672abeedb5e57983119fd95606fd2",
+          "derivativeSha256": "6102e4c2674fa4fe48a30e798661a4091559b290144b400a178637d6227e5835",
+          "bytes": 2364582
+        },
+        {
+          "number": 9,
+          "kind": "story",
+          "src": "/tone_comics/ambient/assets/issue-01/page-09.webp",
+          "width": 1024,
+          "height": 1536,
+          "sourceFilename": "D6AD15B5-3668-4760-8F88-821DE950BE8D.PNG",
+          "sourceSha256": "9b59f346e8da9dab466224de36d2acc7c5db73fbd45fecf0d0156c5b540f9095",
+          "derivativeSha256": "0c61f789beda93109181abdbb5229327959b222f5b6097d371d6a7f4d77e3425",
+          "bytes": 2399010
+        },
+        {
+          "number": 10,
+          "kind": "story",
+          "src": "/tone_comics/ambient/assets/issue-01/page-10.webp",
+          "width": 1024,
+          "height": 1536,
+          "sourceFilename": "53089B46-EDE0-487A-8015-61EB24B82D89.PNG",
+          "sourceSha256": "5789d9b7d8043346b2859c3d4912df1f34ee34a876b086978016a05ce61e2f38",
+          "derivativeSha256": "be2a4eef19f2629dd736801a214f58a23651272c6fff74938bcf4e567937d1bf",
+          "bytes": 2561526
+        }
+      ],
+      "cover": {
+        "number": 0,
+        "kind": "cover",
+        "src": "/tone_comics/ambient/assets/issue-01/cover.webp",
+        "width": 1024,
+        "height": 1536,
+        "sourceFilename": "6732D1AC-DC5C-45E5-BBD2-3F69C7257BDC.PNG",
+        "sourceSha256": "eaf9288d67486761264dac25f6db0b5a6af1e0ddb0ceb1bd4f0b7439c9d40187",
+        "derivativeSha256": "b5869dd958197decab4cc1cd6e521032ad31aa3391f0893f3d214bac50d66b85",
+        "bytes": 2616138
+      },
+      "thumbnail": "/tone_comics/ambient/assets/issue-01/cover-thumb.webp"
+    },
+    {
+      "number": 2,
+      "title": "The Ambient — Issue 2",
+      "subtitle": "The Search Turns Inward",
+      "expectedStoryPages": 10,
+      "suppliedStoryPages": 10,
+      "missingPages": [],
+      "status": "supplied-edition",
+      "pages": [
+        {
+          "number": 1,
+          "kind": "story",
+          "src": "/tone_comics/ambient/assets/issue-02/page-01.webp",
+          "width": 1024,
+          "height": 1536,
+          "sourceFilename": "7F94F65E-1F8F-4194-A01E-B38E3CE77D94.PNG",
+          "sourceSha256": "52b8eed92d5fbbf2f629eeb5394ef41481e5b23d07b8e5afa139ceb11285789e",
+          "derivativeSha256": "a570f7398c843bc9bdedefc344274923b500f5adb184661276aaca3d6d0a964c",
+          "bytes": 2655820
+        },
+        {
+          "number": 2,
+          "kind": "story",
+          "src": "/tone_comics/ambient/assets/issue-02/page-02.webp",
+          "width": 1024,
+          "height": 1536,
+          "sourceFilename": "9D9C5F36-0584-4DF7-9F6F-06429D8DCF95.PNG",
+          "sourceSha256": "8f924dc5a7fb5dacc93df26577ff589eee39915ab69a5a7e21264fc46d963f42",
+          "derivativeSha256": "9cacec7d7d7e47bec7cddc21379f7f0d19cffbbb390eba0cba31086aaf939b7c",
+          "bytes": 2494370
+        },
+        {
+          "number": 3,
+          "kind": "story",
+          "src": "/tone_comics/ambient/assets/issue-02/page-03.webp",
+          "width": 1024,
+          "height": 1536,
+          "sourceFilename": "5A16F618-3785-4954-A3A1-7B45CD2D9119.PNG",
+          "sourceSha256": "2c6182625a42043381fe5df3525a615d6b30b19fc93fe7fcae49cd9be507bd4e",
+          "derivativeSha256": "8c7e2232eb5ee5501a916f2eacb6ef811bbb387499ff87a1ebb622687c44c25c",
+          "bytes": 2649190
+        },
+        {
+          "number": 4,
+          "kind": "story",
+          "src": "/tone_comics/ambient/assets/issue-02/page-04.webp",
+          "width": 1024,
+          "height": 1536,
+          "sourceFilename": "1A618F54-DEB7-4DF3-883F-9F1865C1C398.PNG",
+          "sourceSha256": "4d6fa7b59addd3bfd60d9d5eae8cc32df7109aba04f754d81eee143849a344c0",
+          "derivativeSha256": "6f96778aebaca07b8b9cee4daf0392e0b743456951520c9bcf9710fb79f0d6c3",
+          "bytes": 2631914
+        },
+        {
+          "number": 5,
+          "kind": "story",
+          "src": "/tone_comics/ambient/assets/issue-02/page-05.webp",
+          "width": 1024,
+          "height": 1536,
+          "sourceFilename": "C7E29153-0C61-4C04-9461-0776091E1F23.PNG",
+          "sourceSha256": "0ad1d4fd9ca413e2ad4cb3d7d6f2195cb15188253d6ea3ce7d22d039f04eed78",
+          "derivativeSha256": "cc53242c555943b821247a5fdc2c3c756e6c66ffcce5d0e98230faac337384d4",
+          "bytes": 2608594
+        },
+        {
+          "number": 6,
+          "kind": "story",
+          "src": "/tone_comics/ambient/assets/issue-02/page-06.webp",
+          "width": 1024,
+          "height": 1536,
+          "sourceFilename": "DC64FE9C-E783-4E5E-A174-FDA342958C18.PNG",
+          "sourceSha256": "6b51341b491c32a1e9c02358191a67fc13e5f572a7f8bdd7e07dd1b7fb9129d1",
+          "derivativeSha256": "c3bc43097cd01e2506cc8c7a7ab7cc391c627c742caccd574adf831a31394f6f",
+          "bytes": 2634418
+        },
+        {
+          "number": 7,
+          "kind": "story",
+          "src": "/tone_comics/ambient/assets/issue-02/page-07.webp",
+          "width": 1024,
+          "height": 1536,
+          "sourceFilename": "560322FE-9ABC-4472-8D36-6A9420AA56CE.PNG",
+          "sourceSha256": "f754ebcfc3be2f9e6f65b8fd18e3e5d444113132bf782b4cf4f09565c504018f",
+          "derivativeSha256": "2058a8ce96cce899b9228e2fbe325366d5128772f4fdb025f2115e857944ffea",
+          "bytes": 2794628
+        },
+        {
+          "number": 8,
+          "kind": "story",
+          "src": "/tone_comics/ambient/assets/issue-02/page-08.webp",
+          "width": 1024,
+          "height": 1536,
+          "sourceFilename": "B631763D-0075-4345-BEF9-F2A21376C106.PNG",
+          "sourceSha256": "5d976076c78f862b65922d566cf425263f68d9af7605ca8dad5c7b59b4b021c9",
+          "derivativeSha256": "574eedbbe293d96f6fb8244a9f13d83129318a77a712af7289fedc7565afedc3",
+          "bytes": 2432770
+        },
+        {
+          "number": 9,
+          "kind": "story",
+          "src": "/tone_comics/ambient/assets/issue-02/page-09.webp",
+          "width": 1024,
+          "height": 1536,
+          "sourceFilename": "B58A3866-23B6-47DF-9E4B-8F8F32A12A5A.PNG",
+          "sourceSha256": "f83ef5bf87d53c9ba42ed3e356feb935eb094aace53b420ac2f63a2baef9ebfe",
+          "derivativeSha256": "c5930f60d1c9b3aba2bc45b1a13a0f44ddf37374f6432bce332d65d4a46f7fef",
+          "bytes": 2533116
+        },
+        {
+          "number": 10,
+          "kind": "story",
+          "src": "/tone_comics/ambient/assets/issue-02/page-10.webp",
+          "width": 1024,
+          "height": 1536,
+          "sourceFilename": "FD35804D-CB7A-4B49-9A0B-6974F89E8AA6.PNG",
+          "sourceSha256": "9333c563204a3a8a2d97a97e4e64121ea35f6e55aa563ac8e99b8d0a207c59be",
+          "derivativeSha256": "780a19ab357370e7d6d2f1a2ec823425e034ffcdd02e0e78b7e59e3f494fee65",
+          "bytes": 2783816
+        }
+      ],
+      "cover": {
+        "number": 0,
+        "kind": "cover",
+        "src": "/tone_comics/ambient/assets/issue-02/cover.webp",
+        "width": 1024,
+        "height": 1536,
+        "sourceFilename": "0075178D-B9DD-4AEF-9E35-6D2D4A631F42.PNG",
+        "sourceSha256": "c7828335481e396533cbc0968416570ffabe412d1787c52dfa206e8167ccd17c",
+        "derivativeSha256": "912f4b2a5461bb688194a3e1bbc394c447d8673c808944ded7047059f3475bcd",
+        "bytes": 2754192
+      },
+      "thumbnail": "/tone_comics/ambient/assets/issue-02/cover-thumb.webp"
+    },
+    {
+      "number": 3,
+      "title": "The Ambient — Issue 3",
+      "subtitle": "Normal Life?",
+      "expectedStoryPages": 10,
+      "suppliedStoryPages": 10,
+      "missingPages": [],
+      "status": "supplied-edition",
+      "pages": [
+        {
+          "number": 1,
+          "kind": "story",
+          "src": "/tone_comics/ambient/assets/issue-03/page-01.webp",
+          "width": 1024,
+          "height": 1536,
+          "sourceFilename": "852D3532-77E8-498A-AE6D-6ED9B8FB274C.PNG",
+          "sourceSha256": "17aa3d5054ee611c6415dae90a3b6764d8c4dd714a5c3b47095ebf588066cc2b",
+          "derivativeSha256": "e734dcff4049d2ea2fecfa66a5206e3aaf064987ce9ec6c496cbb691b2a4fdb4",
+          "bytes": 2409316
+        },
+        {
+          "number": 2,
+          "kind": "story",
+          "src": "/tone_comics/ambient/assets/issue-03/page-02.webp",
+          "width": 1024,
+          "height": 1536,
+          "sourceFilename": "1B4D5C17-FDE2-4B8B-BB7A-D30F0827925D.PNG",
+          "sourceSha256": "4bd9b55a5e8c97a3ce0fe66e86a6a66e2533f909f641be84ee3441b796f3def2",
+          "derivativeSha256": "f3066ba736f977de962d3a3718ce15bd18b28aa7e6a52865bd6ed81acc8fc44f",
+          "bytes": 2408208
+        },
+        {
+          "number": 3,
+          "kind": "story",
+          "src": "/tone_comics/ambient/assets/issue-03/page-03.webp",
+          "width": 1024,
+          "height": 1536,
+          "sourceFilename": "B8A5960F-BD71-403E-9C86-B736A3F73CAF.PNG",
+          "sourceSha256": "4fd9ddf7ac77adae458fb7c748a8b163660ebba4c9ac91396c5f050fadbb471b",
+          "derivativeSha256": "71cc5a9baa83a47092cb0ebce5b662bb1af6c9e7f01e1f3e44c8d0f4491a7846",
+          "bytes": 2504606
+        },
+        {
+          "number": 4,
+          "kind": "story",
+          "src": "/tone_comics/ambient/assets/issue-03/page-04.webp",
+          "width": 1024,
+          "height": 1536,
+          "sourceFilename": "B4E7FFB8-9584-4031-AB30-74A7E1E84249.PNG",
+          "sourceSha256": "c0558035f1242ada5d1ddf0e0d0fe88dcdc942a189fc2caab035b9f6c650e4a2",
+          "derivativeSha256": "715bebe2078dfd1a7dc6c11df4ae1e94692f0f9fab4dc58c539d6cdb4fa44d75",
+          "bytes": 2476488
+        },
+        {
+          "number": 5,
+          "kind": "story",
+          "src": "/tone_comics/ambient/assets/issue-03/page-05.webp",
+          "width": 1024,
+          "height": 1536,
+          "sourceFilename": "EE43E362-5818-451D-B3AD-7B47EA89FB33.PNG",
+          "sourceSha256": "f48c51e126a6f347aed2bdc49b011e266c2eda14b3c58f3e366bc650308d4e13",
+          "derivativeSha256": "e823b8aca1e5b92f2bd25b611a29083db9f2dd915cb007b1a9a2e551a6d95214",
+          "bytes": 2435112
+        },
+        {
+          "number": 6,
+          "kind": "story",
+          "src": "/tone_comics/ambient/assets/issue-03/page-06.webp",
+          "width": 1024,
+          "height": 1536,
+          "sourceFilename": "269C1F5B-0A99-4E27-A8B6-3E86EBB60C82.PNG",
+          "sourceSha256": "b33bb725bdada40bae3ac1e64feb5ac713c096a2c44ca3a1a3c759b14bbe6759",
+          "derivativeSha256": "0e43efdceaeac50a86d9965043a3a56be53851fdeb2f3e83fcd270fcbfb04419",
+          "bytes": 2569106
+        },
+        {
+          "number": 7,
+          "kind": "story",
+          "src": "/tone_comics/ambient/assets/issue-03/page-07.webp",
+          "width": 1024,
+          "height": 1536,
+          "sourceFilename": "5A80F7D1-5442-4385-93B9-741CBA539E71.PNG",
+          "sourceSha256": "60784057b9193426950a4e3c321f2b6ffd9dcf28cee8ec21cce5277b237bd1b1",
+          "derivativeSha256": "8e7d62c2cf7edf1733781d4ddc02caacaee0f6877d5f6b21fd9b36d33c9ae707",
+          "bytes": 2441132
+        },
+        {
+          "number": 8,
+          "kind": "story",
+          "src": "/tone_comics/ambient/assets/issue-03/page-08.webp",
+          "width": 1024,
+          "height": 1536,
+          "sourceFilename": "1140A234-C932-4C8B-BF3F-C765B394EDF6.PNG",
+          "sourceSha256": "9fb73f46d4ed2c6407877a686a3062af60760a220f8ac4a303e754786f5922b8",
+          "derivativeSha256": "655de93f7bd282a4c6396473d6347a5933477236d942dbd8dcfea2c3d354b106",
+          "bytes": 2317318
+        },
+        {
+          "number": 9,
+          "kind": "story",
+          "src": "/tone_comics/ambient/assets/issue-03/page-09.webp",
+          "width": 1024,
+          "height": 1536,
+          "sourceFilename": "A9C48486-5135-40F9-80BA-95EFB535534B.PNG",
+          "sourceSha256": "3869a15fa7c94ec4bc4900a7bf47832659290344e8555de185f627a6451c3577",
+          "derivativeSha256": "f4d7537e5d9b0430c7dc3cbe4e5b82b178cfe8d6c7a93412df955c1be34758b0",
+          "bytes": 2407304
+        },
+        {
+          "number": 10,
+          "kind": "story",
+          "src": "/tone_comics/ambient/assets/issue-03/page-10.webp",
+          "width": 1024,
+          "height": 1536,
+          "sourceFilename": "3C9E2395-EC0F-460A-B906-CB97B8FC1A7A.PNG",
+          "sourceSha256": "b618af1dbdc26e3a39c1ab62ae2693c5e10e6c2c74c0375f2e117f47d2846949",
+          "derivativeSha256": "5be1cb86a89303f140d3577cf2208460d3d902fca6ba572c8b480e59b75f1d89",
+          "bytes": 2352858
+        }
+      ],
+      "cover": {
+        "number": 0,
+        "kind": "cover",
+        "src": "/tone_comics/ambient/assets/issue-03/cover.webp",
+        "width": 1024,
+        "height": 1536,
+        "sourceFilename": "65372B1A-C0E4-42BA-B389-57133540BAA0.PNG",
+        "sourceSha256": "a6f7e76db784550ea24642d5086be2840b4b3d6a9ce2b2157c46a71bb28c3aa4",
+        "derivativeSha256": "218fa61b649805c5bb91f2943cc3ca47086aaf8bb70eadb2b6f2fdac99d00bc3",
+        "bytes": 2423978
+      },
+      "thumbnail": "/tone_comics/ambient/assets/issue-03/cover-thumb.webp"
+    },
+    {
+      "number": 4,
+      "title": "The Ambient — Issue 4",
+      "subtitle": null,
+      "expectedStoryPages": 10,
+      "suppliedStoryPages": 10,
+      "missingPages": [],
+      "status": "supplied-edition",
+      "pages": [
+        {
+          "number": 1,
+          "kind": "story",
+          "src": "/tone_comics/ambient/assets/issue-04/page-01.webp",
+          "width": 1024,
+          "height": 1536,
+          "sourceFilename": "FEFC63C7-3DA0-47C7-9A5F-85A115954E59.PNG",
+          "sourceSha256": "021fdd1190bf59a3dac8988736517424c4ab32475d2fd8c627e5a9d97acf0274",
+          "derivativeSha256": "831186932df9bc8f90368d58eb12a5c7e023ef72f2cdfaca5e12393b1f72456f",
+          "bytes": 2442740
+        },
+        {
+          "number": 2,
+          "kind": "story",
+          "src": "/tone_comics/ambient/assets/issue-04/page-02.webp",
+          "width": 1024,
+          "height": 1536,
+          "sourceFilename": "406BD59F-BE05-45F5-A9F1-52031C33CF31.PNG",
+          "sourceSha256": "7d5e51eb764eb9531af3164b0034a71c9b7b0821037c5fcf8133f836e88234c3",
+          "derivativeSha256": "18864d0055bfd891f5045e541405c609b8c02d769a1133206ffbb95fb837a930",
+          "bytes": 2454558
+        },
+        {
+          "number": 3,
+          "kind": "story",
+          "src": "/tone_comics/ambient/assets/issue-04/page-03.webp",
+          "width": 1024,
+          "height": 1536,
+          "sourceFilename": "E497EA92-12CB-4FDC-A38C-4234424D5474.PNG",
+          "sourceSha256": "e9e7b1c410d65e34076f08f189734a1b1432abfd7532b0707619559ea1bc3628",
+          "derivativeSha256": "d87a2151ded90ac46092cca580d8c5fad7d5fa3024e77db3acea093aec5c0712",
+          "bytes": 2648192
+        },
+        {
+          "number": 4,
+          "kind": "story",
+          "src": "/tone_comics/ambient/assets/issue-04/page-04.webp",
+          "width": 1024,
+          "height": 1536,
+          "sourceFilename": "5B8E9958-360C-4666-81AE-90897B4D542C.PNG",
+          "sourceSha256": "2ec9103857df719f45dd9a77bdef07c3445ca0b5f8f6a08b0fd3fc8b6b350c4b",
+          "derivativeSha256": "9fd2810a797c8e215561358316834b1a8c6dae745db9ee70d9aa80eaf31a89b1",
+          "bytes": 2366304
+        },
+        {
+          "number": 5,
+          "kind": "story",
+          "src": "/tone_comics/ambient/assets/issue-04/page-05.webp",
+          "width": 1024,
+          "height": 1536,
+          "sourceFilename": "05778F42-94D3-4B48-914D-B907E228ECD2.PNG",
+          "sourceSha256": "8df4a71c48a632f09d3d6173ab3dace2bd9e800c6b3d2d15eae0069a8e6af46d",
+          "derivativeSha256": "e8d3e567d649a74fbb86dc6ed5f2a6c338d4928f5ee4af84db9009a59e33b36c",
+          "bytes": 2552560
+        },
+        {
+          "number": 6,
+          "kind": "story",
+          "src": "/tone_comics/ambient/assets/issue-04/page-06.webp",
+          "width": 1024,
+          "height": 1536,
+          "sourceFilename": "494A0495-73CA-4F11-9BDF-402D0C5F5BBF.PNG",
+          "sourceSha256": "984ba0f4c1efa619ed5b7d3f1bb4c405d41cfef761967f7d8904c67aa84252e5",
+          "derivativeSha256": "d38855cad60fc74fa05ac0bbe95434bc0356c02c48155f8effa254fd85be4014",
+          "bytes": 2670738
+        },
+        {
+          "number": 7,
+          "kind": "story",
+          "src": "/tone_comics/ambient/assets/issue-04/page-07.webp",
+          "width": 1024,
+          "height": 1536,
+          "sourceFilename": "D7D91584-53A8-4285-A655-03CF0490CEBC.PNG",
+          "sourceSha256": "006282b630a2dedd9e3556c9e6d9dc837de3c796b2a88b9cbe79990d335ae8c3",
+          "derivativeSha256": "a621ea0142ee6b23626d8de6d48057071b9e4c7f7969b4f616b375116fa66a87",
+          "bytes": 2467614
+        },
+        {
+          "number": 8,
+          "kind": "story",
+          "src": "/tone_comics/ambient/assets/issue-04/page-08.webp",
+          "width": 1024,
+          "height": 1536,
+          "sourceFilename": "A97ED0A5-3F8E-4629-BB93-5FB01971C048.PNG",
+          "sourceSha256": "9749278471d554bcda7dc90c3cf702faee210b1ce088e7bba9b7ab3a15b1576d",
+          "derivativeSha256": "ec947f1df8a00ae267255c3e942e6b907858c7f68b5b21e8bb9e6857c76f0b48",
+          "bytes": 2511354
+        },
+        {
+          "number": 9,
+          "kind": "story",
+          "src": "/tone_comics/ambient/assets/issue-04/page-09.webp",
+          "width": 1024,
+          "height": 1536,
+          "sourceFilename": "53AE92EF-2F6B-4B91-8BE8-1532166E4DD9.PNG",
+          "sourceSha256": "6a8cf080d633a543c523f66f4301bb3bdbd449daa56119b49508b5f487323cda",
+          "derivativeSha256": "f22eca869b45ab8c5020515e13a4b50609c4f7af890c54823f5ae35d3e888b95",
+          "bytes": 2416820
+        },
+        {
+          "number": 10,
+          "kind": "story",
+          "src": "/tone_comics/ambient/assets/issue-04/page-10.webp",
+          "width": 1024,
+          "height": 1536,
+          "sourceFilename": "AD91E316-F6A8-4A7E-AEA6-D90B2AE0A7EE.PNG",
+          "sourceSha256": "e1f4a69eb7ca2b134bee5a365ba3683e4039defe79d74616c865cc1db35d1631",
+          "derivativeSha256": "7d1e015150c477541580e238b334d84ea206c8bc21af64c9866eec24c46021a8",
+          "bytes": 2459320
+        }
+      ],
+      "cover": {
+        "number": 0,
+        "kind": "cover",
+        "src": "/tone_comics/ambient/assets/issue-04/cover.webp",
+        "width": 1024,
+        "height": 1536,
+        "sourceFilename": "227F67FB-B07B-4BBF-B561-9EF1C155DF13.PNG",
+        "sourceSha256": "626fed3ee78228bedf1cd41eb07c8c10fb9e39f90981d294ad50468df18a987d",
+        "derivativeSha256": "3d4a39d3faa2c34bc40d2a18731250716d480c64e4113ece002fb05288ce0381",
+        "bytes": 2685762
+      },
+      "thumbnail": "/tone_comics/ambient/assets/issue-04/cover-thumb.webp"
+    },
+    {
+      "number": 5,
+      "title": "The Ambient — Issue 5",
+      "subtitle": "Too Many Maps",
+      "expectedStoryPages": 11,
+      "suppliedStoryPages": 11,
+      "missingPages": [],
+      "status": "supplied-edition",
+      "pages": [
+        {
+          "number": 1,
+          "kind": "story",
+          "src": "/tone_comics/ambient/assets/issue-05/page-01.webp",
+          "width": 1024,
+          "height": 1536,
+          "sourceFilename": "85A687D7-8618-4663-9991-6B47C8845968.PNG",
+          "sourceSha256": "f960330c0ae0a9154169cb1585e707564d9d0881e4a7b2632f1d071c51a95fdd",
+          "derivativeSha256": "a5be31b988989d5af585b64d7ef99d50c1af3c38437b7cf8fbf1fd002b0fc417",
+          "bytes": 2524788
+        },
+        {
+          "number": 2,
+          "kind": "story",
+          "src": "/tone_comics/ambient/assets/issue-05/page-02.webp",
+          "width": 1024,
+          "height": 1536,
+          "sourceFilename": "8BBCEB6E-818C-436B-9DB1-547E9A58067D.PNG",
+          "sourceSha256": "2e39efde684e0af39ffeb0a0dde143e32e6cdcc3e1ef535f64930b89ea19b11b",
+          "derivativeSha256": "6152f56f2a35b4d07c8370c9b586194562ab3245d018f37c00d5be6549d96447",
+          "bytes": 2372798
+        },
+        {
+          "number": 3,
+          "kind": "story",
+          "src": "/tone_comics/ambient/assets/issue-05/page-03.webp",
+          "width": 1024,
+          "height": 1536,
+          "sourceFilename": "3D7A26EC-165E-44B8-B466-4A1B5D63991A.PNG",
+          "sourceSha256": "c944f9dcca0d262c93ff251d94c462bbd33a6d2bf8c4ddc110cec68a0ee1c1db",
+          "derivativeSha256": "20396d5902148c2967b4c5e4cf4cceff396551289ba2d35d705fe59b06b87243",
+          "bytes": 2403962
+        },
+        {
+          "number": 4,
+          "kind": "story",
+          "src": "/tone_comics/ambient/assets/issue-05/page-04.webp",
+          "width": 1024,
+          "height": 1536,
+          "sourceFilename": "F9C6BC42-C080-49B1-9344-94D4386B62BF.PNG",
+          "sourceSha256": "b2f5db3e2b17480c49da325728b0d84ffb1102b986ae4b6075b6253f85f03105",
+          "derivativeSha256": "6c039d424762e155ca24726df67a2d5d0a3a762b3ed6049975318fb021f9ab78",
+          "bytes": 2471794
+        },
+        {
+          "number": 5,
+          "kind": "story",
+          "src": "/tone_comics/ambient/assets/issue-05/page-05.webp",
+          "width": 1024,
+          "height": 1536,
+          "sourceFilename": "F0F1CFC3-9A8E-41E4-8312-703AA858C681.PNG",
+          "sourceSha256": "f7db60d478a84ea795e2e0ccf588a888478fd54c74eb35c82273e79cac4b4e11",
+          "derivativeSha256": "c300f87feecb9d72c31b9810c4cbf755c7b02ece9a050af5ef2550a6f81dc489",
+          "bytes": 2308728
+        },
+        {
+          "number": 6,
+          "kind": "story",
+          "src": "/tone_comics/ambient/assets/issue-05/page-06.webp",
+          "width": 1024,
+          "height": 1536,
+          "sourceFilename": "E201A12C-D8FE-418D-8CA4-876C63EF99CC.PNG",
+          "sourceSha256": "c050be48359841d942d0a4a7d5b08fb02ebf88f20ba6a3d9442ba57bfb1ff52f",
+          "derivativeSha256": "3b13a7baab8ecdfbc7a45ab830d01ae2d6d691e38c4106a57e35756072cef0a6",
+          "bytes": 2529146
+        },
+        {
+          "number": 7,
+          "kind": "story",
+          "src": "/tone_comics/ambient/assets/issue-05/page-07.webp",
+          "width": 1024,
+          "height": 1536,
+          "sourceFilename": "55B47F2A-8A58-49BB-ABB7-E4497871CC84.PNG",
+          "sourceSha256": "ea6be066a1d9aa1ee00d2d27bf00ccb1c1df0f1fcd80ae7dfcf94e707c110ae5",
+          "derivativeSha256": "d26aee254d8c7b5be515c0298287f14c613cf75952500d37ef2dfacc63dee16e",
+          "bytes": 2438926
+        },
+        {
+          "number": 8,
+          "kind": "story",
+          "src": "/tone_comics/ambient/assets/issue-05/page-08.webp",
+          "width": 1024,
+          "height": 1536,
+          "sourceFilename": "E16123F4-5FA5-49DD-B995-162ADE6D6DF1.PNG",
+          "sourceSha256": "6b336964a98ff0487060478800207d2cc84d2497ee01c4ecc9e8ee3727e3af7a",
+          "derivativeSha256": "f798d9d84918de07c427506c03234c145c6c33a28b3ce90f35243875a3a74fb3",
+          "bytes": 2527666
+        },
+        {
+          "number": 9,
+          "kind": "story",
+          "src": "/tone_comics/ambient/assets/issue-05/page-09.webp",
+          "width": 1024,
+          "height": 1536,
+          "sourceFilename": "8A211B34-16F6-476A-BC02-DFFCBA3FF11D.PNG",
+          "sourceSha256": "edac7e855fe749756f49d03da7ed4e4aad7eb3b8a32975e8971605458bcac210",
+          "derivativeSha256": "b31bc9f7a26f124611f5266c5f32326239a5b6331d97c6f7c5981b17cf2d0c15",
+          "bytes": 2520416
+        },
+        {
+          "number": 10,
+          "kind": "story",
+          "src": "/tone_comics/ambient/assets/issue-05/page-10.webp",
+          "width": 1024,
+          "height": 1536,
+          "sourceFilename": "6CA052BC-BBE3-488E-80B8-B6128795705E.PNG",
+          "sourceSha256": "06d073b97278bc107376ce9dab8a9ef686007476c8e04169ca93a9068befabd0",
+          "derivativeSha256": "46e6ddb14be6bd98baeed2d824ed6c15cbd65c4e3cac89536c6a5e916d360da5",
+          "bytes": 2376114
+        },
+        {
+          "number": 11,
+          "kind": "story",
+          "src": "/tone_comics/ambient/assets/issue-05/page-11.webp",
+          "width": 1024,
+          "height": 1536,
+          "sourceFilename": "5EF97ED8-F0A9-4B5F-A671-BC22AA4D7910.PNG",
+          "sourceSha256": "104cff7258d8008b9aabd3497911106bec6c8faeeedbb2c9dee5ae8d6ad7cb38",
+          "derivativeSha256": "dc250fcd3ea5ecd774efc8bef347953df5aba630e61c14830df43871c5fb5557",
+          "bytes": 2569056
+        }
+      ],
+      "cover": {
+        "number": 0,
+        "kind": "cover",
+        "src": "/tone_comics/ambient/assets/issue-05/cover.webp",
+        "width": 1024,
+        "height": 1536,
+        "sourceFilename": "F7C2827E-975E-43CD-96D0-CF1B33CC38F0.PNG",
+        "sourceSha256": "d66ef4d000814073ce561fec438427b46cf6ab8f85108a1e10e9b4b6264b6e44",
+        "derivativeSha256": "45c09a7950d6f7d8a6d8adbdc2d833d266c9ff0a4733355e1767424f8218288e",
+        "bytes": 2659292
+      },
+      "thumbnail": "/tone_comics/ambient/assets/issue-05/cover-thumb.webp"
+    }
+  ]
+}

@@ -21,9 +21,9 @@ export const appGroups = [
     {id:'unfabricate', name:'Unfabricate', href:'/unfabricate/', description:'A sutta-based companion for direct practice.'},
     {id:'i-sense', name:'I-Sense Observatory', href:'/i-sense_observatory/', description:'Observe the felt sense of being me.'}
   ]},
-  {id:'study-support', title:'Study & getting started', description:'Practical support for starting, focusing and returning.', apps:[
-    {id:'northstar', name:'Northstar', href:'/northstar/', description:'A calmer academic-skills companion.', logo:'/northstar/icon.svg'},
-    {id:'scaffold', name:'Scaffold', href:'/scaffold/', description:'Turn a stuck task into one next physical action.'},
+  {id:'study-support', title:'Neurodivergent study & support', description:'Northstar leads a collection of practical study, focus and getting-started tools.', apps:[
+    {id:'northstar', name:'Northstar', href:'/northstar/', description:'A calmer study companion for neurodivergent students.', logo:'/northstar/icon.svg'},
+    {id:'scaffold', name:'Scaffold', href:'/scaffold/', description:'In development. A tool for turning a stuck task into one next physical action.'},
     {id:'study-steady', name:'Steady', href:'/steady/', description:'Short grounding prompts for intense or stuck moments.'},
     {id:'spark', name:'Spark', href:'/spark/', description:'Find a first step when starting feels hard.'},
     {id:'pattern', name:'Pattern', href:'/pattern/', description:'Explore learning and work patterns, with practical strategies.'},
@@ -32,11 +32,11 @@ export const appGroups = [
   ]},
   {id:'experiments', title:'Exploration & play', description:'Small instruments for attention, curiosity and making.', apps:[
     {id:'breath', name:'Breath', href:'/breath/', description:'Explore guided breath patterns.'},
-    {id:'see', name:'See', href:'/see/', description:'Simple noting of present experience.'},
+    {id:'see', name:'See', href:'/see/', action:'Availability', status:'unavailable', description:'Web preview currently unavailable. Simple noting of present experience.'},
     {id:'kasina', name:'Kasina', href:'/kasina/', description:'A visual object for concentration.'},
-    {id:'field', name:'Field', href:'/field/', description:'Explore awareness and experience.'},
-    {id:'resonance', name:'Resonance', href:'/resonance/', description:'An experiment with sound and presence.'},
-    {id:'threshold', name:'Threshold', href:'/threshold/', description:'The standalone question and reflection experiment.'},
+    {id:'field', name:'Field', href:'/field/', action:'Availability', status:'unavailable', description:'Web preview currently unavailable. Explore awareness and experience.'},
+    {id:'resonance', name:'Resonance', href:'/resonance/', action:'Availability', status:'unavailable', description:'Web preview currently unavailable. An experiment with sound and presence.'},
+    {id:'threshold', name:'Threshold', href:'/threshold/', action:'Availability', status:'unavailable', description:'Web preview currently unavailable. The standalone question and reflection experiment.'},
     {id:'catastic', name:'Catastic!', href:'/catastic/', description:'A playful studio for creating and saving cats.'},
     {id:'mirrorgate', name:'MirrorGate', href:'/mirrorgate/', action:'Availability', description:'Currently unavailable. Its beta is private.', status:'unavailable'}
   ]}

@@ -1,19 +1,36 @@
-import {publicURL,libraryURL,CAPACITY_BOOKS} from '../tone_sovereign/public-routes.mjs';
+import {publicURL,libraryURL as toneLibraryURL,CAPACITY_BOOKS} from '../tone_sovereign/public-routes.mjs';
 const current=document.querySelector('#current-library');
 const archive=document.querySelector('#archive-library');
 const esc=value=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const collections=[
+  ['unfabricate','UNFABRICATE','UNFABRICATE','The complete graphic novel.','La novela gráfica completa.'],
+  ['ambient','The Ambient','The Ambient','Five issues, in their original English editions.','Cinco números en sus ediciones originales en inglés.'],
   ['mainline','The Sovereign / Tone Sovereign','El Soberano / Tone Sovereign','The original six issues.','Los seis números originales.'],
   ['practice-compendium','The seven practice books','Los siete libros de práctica','A book for each capacity. Read in any order.','Un libro para cada capacidad. Lee en cualquier orden.'],
   ['hall','Villain arcs','Arcos de los adversarios','The Hall of Inner Adversaries.','El Salón de los Adversarios Interiores.'],
   ['specials','Special stories','Historias especiales','THE LOCK and the longer stories.','EL BLOQUEO y las historias largas.'],
   ['insight','Insight','Insight','A separate illustrated exploration.','Una exploración ilustrada independiente.']
 ];
+function libraryURL(series,lang){
+  return ['ambient','unfabricate'].includes(series)?`/tone_comics/?lang=${lang}&series=${series}`:toneLibraryURL(series,lang);
+}
+function unfabricateShelf(lang){
+ const es=lang==='es';
+ return `<section class="cn-section" aria-labelledby="collection-unfabricate"><div class="cn-section-intro"><div><h2 id="collection-unfabricate">UNFABRICATE</h2><p>${es?'La novela gráfica completa, en inglés.':'An exploration of experience, dissatisfaction and freedom.'}</p></div></div><div class="cn-library-books"><article class="cn-library-book"><a class="cn-book" href="/tone_comics/unfabricate/"><img src="/tone_comics/unfabricate/assets/cover-thumb.webp" width="360" height="540" loading="lazy" decoding="async" alt=""><strong>UNFABRICATE</strong></a><p class="cn-book-meta">${es?'26 páginas · Solo en inglés':'26 pages · English edition'}</p><div class="cn-edition-links"><a href="/tone_comics/unfabricate/">${es?'Leer en inglés':'Read in English'}</a><a href="/tone_comics/unfabricate/UNFABRICATE_Final_Graphic_Novel.pdf" download>${es?'Descargar PDF':'Download PDF'} · 38 MB</a></div></article></div></section>`;
+}
+function ambientShelf(lang){
+  const es=lang==='es';
+  return `<section class="cn-section" aria-labelledby="collection-ambient"><div class="cn-section-intro"><div><h2 id="collection-ambient" lang="en">The Ambient</h2><p>${es?'Cinco números en sus ediciones originales en inglés. La edición en español llegará más adelante.':'Five issues in their original English editions. A Spanish edition will follow later.'}</p></div></div><div class="cn-library-books">${ambientManifest.issues.map(issue=>{
+    const link=`/tone_comics/ambient/?issue=${issue.number}`;
+    return `<article class="cn-library-book"><a class="cn-book" href="${link}" lang="en"><img src="${esc(issue.thumbnail)}" width="360" height="540" loading="lazy" decoding="async" alt=""><strong>${esc(issue.title)}</strong></a>${issue.subtitle?`<p class="cn-book-meta" lang="en">${esc(issue.subtitle)}</p>`:''}<p class="cn-book-meta">${issue.suppliedStoryPages} ${es?'páginas + portada · Solo en inglés':'pages + cover · English only'}</p><div class="cn-edition-links"><a href="${link}">${es?'Leer en inglés':'Read in English'}</a></div></article>`;
+  }).join('')}</div></section>`;
+}
 function interactiveStoryCard(lang){
   const es=lang==='es';
   return `<article class="cn-library-book cn-interactive-book"><a class="cn-book" href="/tone_comics/one-gong/?lang=${lang}"><span class="cn-interactive-cover"><img src="/tone_comics/one-gong/assets/station-field.jpg" width="320" height="400" loading="lazy" decoding="async" alt=""><span>${es?'Cómic interactivo':'Interactive Tone Comic'}</span><strong>ONE GONG</strong></span></a><p class="cn-book-meta">${es?'Una experiencia breve · sonido opcional':'A short experience · optional sound'}</p><div class="cn-edition-links"><a href="/tone_comics/one-gong/?lang=${lang}">${es?'Leer en español':'Read in English'}</a><a href="/tone_comics/one-gong/?lang=${es?'en':'es'}" lang="${es?'en':'es'}">${es?'English':'Español'}</a></div></article>`;
 }
 let manifest;
+let ambientManifest;
 let archiveLoaded=false;
 function legacyRequested(){
   // Preserve old issue hashes without stealing the current library's skip link.
@@ -45,9 +62,12 @@ async function renderLibrary(){
   const shelves=current.querySelector('#current-shelves');
   try{
     if(!manifest){const response=await fetch('/tone_sovereign/comic-editions.json',{cache:'no-cache'});if(!response.ok)throw Error('manifest');manifest=await response.json();if(manifest.version!==1||!Array.isArray(manifest.editions))throw Error('format');}
+    if(!ambientManifest){const response=await fetch('/tone_comics/ambient/manifest.json',{cache:'no-cache'});if(!response.ok)throw Error('ambient manifest');ambientManifest=await response.json();if(ambientManifest.version!==1||!Array.isArray(ambientManifest.issues))throw Error('ambient format');}
     // Avoid replacing a newer route if a fetch finished after navigation.
     if(legacyRequested()||document.documentElement.lang!==lang||new URLSearchParams(location.search).get('series')!==requested)return;
     shelves.innerHTML=collections.filter(([id])=>!active||id===active).map(([id,enTitle,esTitle,enCopy,esCopy])=>{
+      if(id==='ambient')return ambientShelf(lang);
+      if(id==='unfabricate')return unfabricateShelf(lang);
       const editions=manifest.editions.filter(item=>item.series===id&&item.language===lang&&item.issue>0).sort((a,b)=>a.issue-b.issue);
       return `<section class="cn-section" aria-labelledby="collection-${id}"><div class="cn-section-intro"><div><h2 id="collection-${id}">${esc(es?esTitle:enTitle)}</h2><p>${esc(es?esCopy:enCopy)}</p></div></div><div class="cn-library-books">${id==='specials'?interactiveStoryCard(lang):''}${editions.map(edition=>{
         const other=manifest.editions.find(item=>item.series===id&&item.issue===edition.issue&&item.language!==(lang));
@@ -58,6 +78,7 @@ async function renderLibrary(){
     }).join('');
   }catch{
     manifest=null;
+    ambientManifest=null;
     shelves.innerHTML=`<p role="alert">${es?'No se pudo cargar el catálogo. Puedes volver a intentarlo o abrir el archivo original.':'The catalogue could not load. Please retry or open the original archive.'}</p><a class="cn-button" href="${libraryURL(active,lang)}">${es?'Volver a intentar':'Try again'}</a>`;
   }
 }

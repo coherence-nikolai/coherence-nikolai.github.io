@@ -1,0 +1,191 @@
+{
+  "title": "UNFABRICATE",
+  "language": "en",
+  "sourceFilename": "UNFABRICATE_Final_Graphic_Novel.pdf",
+  "sourceSha256": "200e4e4fecc4b9ec2363f674179d4ad4d9c490b816edf7863d97ced1e54c12cc",
+  "pageCount": 26,
+  "pages": [
+    {
+      "pdfPage": 1,
+      "src": "assets/page-01.webp",
+      "width": 1024,
+      "height": 1536,
+      "sha256": "1cf81c4598a3505395b8deead71390967de9b1606de678c4520e85b806e66702"
+    },
+    {
+      "pdfPage": 2,
+      "src": "assets/page-02.webp",
+      "width": 1024,
+      "height": 1536,
+      "sha256": "2fd0ce05cea4525639184c7feb6d5e22353b309be4cd689202cbcff331cbdadc"
+    },
+    {
+      "pdfPage": 3,
+      "src": "assets/page-03.webp",
+      "width": 1024,
+      "height": 1536,
+      "sha256": "3d8b79cf49f8c8ec7aaf04ee31cea2634cd4b29ba63bfad8c6d6ffa2b0ec3a7c"
+    },
+    {
+      "pdfPage": 4,
+      "src": "assets/page-04.webp",
+      "width": 1024,
+      "height": 1536,
+      "sha256": "bd032d5c7df18e1e8485a2c87702b25005ed0112e4b28687434e1eb3da94b6a7"
+    },
+    {
+      "pdfPage": 5,
+      "src": "assets/page-05.webp",
+      "width": 1024,
+      "height": 1536,
+      "sha256": "4c2be0ba96cb190adbb815780c42b4d513bfe7950c542a90ab8e9cbf0177703e"
+    },
+    {
+      "pdfPage": 6,
+      "src": "assets/page-06.webp",
+      "width": 1024,
+      "height": 1536,
+      "sha256": "1023d61fdf3edc1322811311e103bf060ab505c96343ea56652daad2cf604f5f"
+    },
+    {
+      "pdfPage": 7,
+      "src": "assets/page-07.webp",
+      "width": 1024,
+      "height": 1536,
+      "sha256": "669edf6c9c701ab0a108523223fd5875f6848e037fb3a6293cf0038103e93ece"
+    },
+    {
+      "pdfPage": 8,
+      "src": "assets/page-08.webp",
+      "width": 1024,
+      "height": 1536,
+      "sha256": "70f0c65fd191569e8311dec10117c20cf78ca40977841cd3ebf322691e3597e2"
+    },
+    {
+      "pdfPage": 9,
+      "src": "assets/page-09.webp",
+      "width": 1024,
+      "height": 1536,
+      "sha256": "b0e8842470c5d93ea0b42cec8ed5f8d6e9fc596c9ba4ab4f17e640d1b50850af"
+    },
+    {
+      "pdfPage": 10,
+      "src": "assets/page-10.webp",
+      "width": 1024,
+      "height": 1536,
+      "sha256": "fbac371a3396431e83e5e5fdc41fdb77cfa14948a987b87790ce8f67b7c63433"
+    },
+    {
+      "pdfPage": 11,
+      "src": "assets/page-11.webp",
+      "width": 1024,
+      "height": 1536,
+      "sha256": "d65743471902117a1022ccea31e9cbd7067f05f3e3e707a7c601678865f236da"
+    },
+    {
+      "pdfPage": 12,
+      "src": "assets/page-12.webp",
+      "width": 1024,
+      "height": 1536,
+      "sha256": "2f24c0386d7cac81ff6d51fe888d2a3f2d781219df7893791024ffeacfbba4ed"
+    },
+    {
+      "pdfPage": 13,
+      "src": "assets/page-13.webp",
+      "width": 1024,
+      "height": 1536,
+      "sha256": "a8f30c4b9edb877b6bd2ed3d512dc435dd4f7d1aeaf5c148523f62e3bc1db468"
+    },
+    {
+      "pdfPage": 14,
+      "src": "assets/page-14.webp",
+      "width": 1024,
+      "height": 1536,
+      "sha256": "0f859a84de436962da2c59ed78fc25631032fe1d5fb9a555b0adae96de391478"
+    },
+    {
+      "pdfPage": 15,
+      "src": "assets/page-15.webp",
+      "width": 1024,
+      "height": 1536,
+      "sha256": "1f4d00e626df44626c6fbb54940db1821439aef07f2590ac5f760a13cafda5fc"
+    },
+    {
+      "pdfPage": 16,
+      "src": "assets/page-16.webp",
+      "width": 1024,
+      "height": 1536,
+      "sha256": "6c3f12dd6cc25b0a2eadee482c04dfdb0f01260d5fd0147e7563dc47b3d8f5e6"
+    },
+    {
+      "pdfPage": 17,
+      "src": "assets/page-17.webp",
+      "width": 1024,
+      "height": 1536,
+      "sha256": "befa5b120c22ca0221b041f9b2014db5f1e5e08dfd6f682035e37761ed7f8834"
+    },
+    {
+      "pdfPage": 18,
+      "src": "assets/page-18.webp",
+      "width": 1024,
+      "height": 1536,
+      "sha256": "3082c5780784bc9ce817888619819b6407ad77adb0a9288d7b1fb83fc1ab1bd7"
+    },
+    {
+      "pdfPage": 19,
+      "src": "assets/page-19.webp",
+      "width": 1024,
+      "height": 1536,
+      "sha256": "4e50679954a6d06024dfaf5fa5bcc693347e6f0d78aea06c643cc96e39a8044b"
+    },
+    {
+      "pdfPage": 20,
+      "src": "assets/page-20.webp",
+      "width": 1024,
+      "height": 1536,
+      "sha256": "f6de7497903a49d96f100a5a5488b082b444a5e2bc46361cf8b8fdd51fe8fce4"
+    },
+    {
+      "pdfPage": 21,
+      "src": "assets/page-21.webp",
+      "width": 1024,
+      "height": 1536,
+      "sha256": "fc239c05a13fda254d0900959c0abd5bd0bcd72739f1f6cdbca4fa1d6fe8af98"
+    },
+    {
+      "pdfPage": 22,
+      "src": "assets/page-22.webp",
+      "width": 1024,
+      "height": 1536,
+      "sha256": "8819bfb87e849583f4e885bc6f87996111a194df0aa6813df9d8b9a928c3739b"
+    },
+    {
+      "pdfPage": 23,
+      "src": "assets/page-23.webp",
+      "width": 1024,
+      "height": 1536,
+      "sha256": "68d270d04cccf4001bff8dee225fa7d8d29d601246bc2fb29bcadad988f571e7"
+    },
+    {
+      "pdfPage": 24,
+      "src": "assets/page-24.webp",
+      "width": 1024,
+      "height": 1536,
+      "sha256": "d0029c6d844960c9b5ebcd2ad19298141b14f059ddedfba6e81fc82b1a23af97"
+    },
+    {
+      "pdfPage": 25,
+      "src": "assets/page-25.webp",
+      "width": 1024,
+      "height": 1536,
+      "sha256": "42791d29b7b5370a395e833fbe42c1f83c93115482baf0fc7c9cfa2a27ba5b5b"
+    },
+    {
+      "pdfPage": 26,
+      "src": "assets/page-26.webp",
+      "width": 1024,
+      "height": 1536,
+      "sha256": "94fe175de74a4a113ec474eca75e224f705abdb4cd8e20093515bff9097d5b8b"
+    }
+  ]
+}
