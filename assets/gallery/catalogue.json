@@ -192,43 +192,6 @@
       "logoSurface": "#070202"
     },
     {
-      "id": "inner-orbit",
-      "name": "Inner Orbit",
-      "href": "/innerorbit/",
-      "description": "Another instrument for holding both sides of an experience.",
-      "collection": "tone",
-      "tagline": "Hold more than one perspective.",
-      "logo": "/innerorbit/favicon.svg",
-      "platform": "Browser",
-      "webAvailable": true,
-      "logoSurface": "#05080d"
-    },
-    {
-      "id": "hidden-worlds",
-      "name": "Hidden Worlds",
-      "href": "/hidden_worlds/app/",
-      "about": "/hidden_worlds/",
-      "description": "Consider what may lie behind visible behaviour.",
-      "collection": "tone",
-      "tagline": "Look beyond visible behaviour.",
-      "logo": "/hidden_worlds/assets/app-icon.png",
-      "platform": "Browser",
-      "webAvailable": true,
-      "logoSurface": "#17191d"
-    },
-    {
-      "id": "tone-hidden-worlds",
-      "name": "Tone: Hidden Worlds",
-      "href": "/tone_hidden_worlds/",
-      "description": "The Tone edition of the empathy practice.",
-      "collection": "tone",
-      "tagline": "Practise a wider view of others.",
-      "logo": "/tone_hidden_worlds/assets/app-icon.png",
-      "platform": "Browser",
-      "webAvailable": true,
-      "logoSurface": "#17191d"
-    },
-    {
       "id": "sota",
       "name": "Sota",
       "href": "/sota/",
