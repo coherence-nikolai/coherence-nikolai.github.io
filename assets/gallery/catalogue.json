@@ -163,21 +163,6 @@
       "logoSurface": "#070404"
     },
     {
-      "id": "compass",
-      "name": "Harmonic Compass",
-      "href": "/harmonic_compass/",
-      "description": "Daily gates, practice and reflection. Also known as Tone Compass.",
-      "aliases": [
-        "/tonecompass/"
-      ],
-      "collection": "tone",
-      "tagline": "Orient your day.",
-      "logo": "/tonecompass/icon.svg",
-      "platform": "Browser",
-      "webAvailable": true,
-      "logoSurface": "#020303"
-    },
-    {
       "id": "loom",
       "name": "Tone Loom",
       "href": "/tone_loom/",
