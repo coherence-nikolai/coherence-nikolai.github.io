@@ -31,6 +31,11 @@ function interactiveStoryCard(lang){
   const es=lang==='es';
   return `<article class="cn-library-book cn-interactive-book"><a class="cn-book" href="/tone_comics/one-gong/?lang=${lang}"><span class="cn-interactive-cover"><img src="/tone_comics/one-gong/assets/station-field.jpg" width="320" height="400" loading="lazy" decoding="async" alt=""><span>${es?'Cómic interactivo':'Interactive Tone Comic'}</span><strong>ONE GONG</strong></span></a><p class="cn-book-meta">${es?'Una experiencia breve · sonido opcional':'A short experience · optional sound'}</p><div class="cn-edition-links"><a href="/tone_comics/one-gong/?lang=${lang}">${es?'Leer en español':'Read in English'}</a><a href="/tone_comics/one-gong/?lang=${es?'en':'es'}" lang="${es?'en':'es'}">${es?'English':'Español'}</a></div></article>`;
 }
+function insightFilmShelf(lang){
+  const es=lang==='es';
+  const acts=[['I','luDnVPrj9NI'],['II','Xxt_FE647zw'],['III','MM69DjL6Ano']];
+  return `<div class="cn-insight-films" style="margin-top:2rem"><h3>${es?'INSIGHT · La película':'INSIGHT · The film'}</h3><p class="cn-muted" lang="en">An experiential journey through the knowledges of clear seeing.</p><p class="cn-muted">${es?'Tres actos · Audio original en inglés':'Three acts · Watch in order'}</p><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:1.25rem">${acts.map(([act,id])=>`<article class="cn-library-book" style="min-width:0"><h4 lang="en">INSIGHT — Act ${act}</h4><iframe src="https://www.youtube-nocookie.com/embed/${id}" title="INSIGHT — Act ${act}" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen style="display:block;width:100%;height:auto;aspect-ratio:16/9;border:0;border-radius:8px;background:#111"></iframe><div class="cn-edition-links"><a href="https://www.youtube.com/watch?v=${id}">${es?'Ver en YouTube':'Watch on YouTube'}</a></div></article>`).join('')}</div></div>`;
+}
 let manifest;
 let ambientManifest;
 let archiveLoaded=false;
@@ -77,7 +82,7 @@ async function renderLibrary(){
         const link=publicURL({kind:'book',series:id,issue:edition.issue,lang});
         const relation=id==='practice-compendium'?CAPACITY_BOOKS.find(item=>item.issue===edition.issue):null;
         return `<article class="cn-library-book"><a class="cn-book" href="${link}"><img src="${esc(resolvedAsset(edition.thumbnail||edition.paths[0]))}" width="320" height="480" loading="lazy" decoding="async" alt=""><strong>${esc(edition.title)}</strong></a><p class="cn-book-meta">${edition.hasSeparateCover?`${edition.storyPageCount} ${es?'páginas + portada':'pages + cover'}`:`${edition.imageCount} ${es?'páginas':'pages'}`}</p><div class="cn-edition-links"><a href="${link}">${es?'Leer en español':'Read in English'}</a>${other?`<a href="${publicURL({kind:'book',series:id,issue:edition.issue,lang:other.language})}" lang="${other.language}">${es?'English':'Español'}</a>`:''}</div>${relation?`<a class="cn-link cn-book-practice" href="${publicURL({kind:'capacity',id:relation.capacity,lang})}">${es?'Explorar esta capacidad':'Explore this capacity'} →</a>`:''}</article>`;
-      }).join('')}</div></section>`;
+      }).join('')}</div>${id==='insight'?insightFilmShelf(lang):''}</section>`;
     }).join('');
   }catch{
     manifest=null;
