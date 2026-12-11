@@ -22,7 +22,7 @@ def optimize(pair):
     src, dst = pair
     original = src.stat().st_size
     with Image.open(src) as source:
-        if source.is_animated:
+        if getattr(source, "is_animated", False):
             return original, original
         fmt = source.format
         if fmt not in ("JPEG", "WEBP"):

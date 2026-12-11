@@ -33,6 +33,39 @@ jobs:
           python3 -m venv "$RUNNER_TEMP/pages-venv"
           "$RUNNER_TEMP/pages-venv/bin/pip" install Pillow==12.0.0
 
+      - name: Smoke test JPEG and WebP optimisation
+        run: |
+          "$RUNNER_TEMP/pages-venv/bin/python" - <<'PY'
+          import hashlib
+          import runpy
+          import shutil
+          import tempfile
+          from pathlib import Path
+          from PIL import Image
+
+          optimise = runpy.run_path("tools/optimise-pages.py")["optimize"]
+          with tempfile.TemporaryDirectory() as tmp:
+              for suffix in (".jpg", ".webp"):
+                  candidates = sorted(
+                      (p for p in Path("tone_comics").rglob("*")
+                       if p.is_file() and p.suffix.lower() == suffix
+                       and p.stat().st_size >= 500_000),
+                      key=lambda p: p.stat().st_size, reverse=True)
+                  assert candidates, f"No representative {suffix} file"
+                  src = candidates[0]
+                  dst = Path(tmp) / ("sample" + suffix)
+                  digest = hashlib.sha256(src.read_bytes()).digest()
+                  shutil.copy2(src, dst)
+                  before, after = optimise((src, dst))
+                  assert 0 < after <= before
+                  assert dst.stat().st_size == after
+                  assert hashlib.sha256(src.read_bytes()).digest() == digest
+                  with Image.open(src) as a, Image.open(dst) as b:
+                      assert a.size == b.size and a.format == b.format
+                      b.load()
+                  print(f"{suffix}: {before:,} -> {after:,} bytes; source unchanged")
+          PY
+
       - name: Prepare optimised deployment copy
         run: |
           mkdir -p "$RUNNER_TEMP/pages-site"
