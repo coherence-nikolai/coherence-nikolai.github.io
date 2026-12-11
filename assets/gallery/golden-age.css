@@ -13,3 +13,17 @@
 /* Existing comic library and support pages retain their own content and controls. */
 [data-gallery-shell],.g-site{--g-bg:#100e0c;--g-deep:#0d0b09;--g-panel:#1a1713;--g-ink:#f8f1e5;--g-muted:#cec1ad;--g-gold:#e5c27b;--g-line:#55442e}
 [data-gallery-shell] .g-header nav a,.g-site .g-header nav a{min-height:44px;display:inline-flex;align-items:center;padding:9px 14px;border:1px solid #55442e;border-radius:5px}
+
+/* Five worlds: consistent navigation, original Ambient artwork. */
+.ga-world-grid,.ga-tabs{grid-template-columns:repeat(5,minmax(0,1fr))}
+.ga-world-ambient .ga-world-art{background:radial-gradient(ellipse,#293653 0%,#10141f 78%)}
+.ga-world-ambient .ga-world-label{background:#1a1c26}
+.ga-ambient .ga-intro{background:radial-gradient(ellipse at 80% 0%,#28334b88,transparent 75%);padding:24px 16px 30px;border-radius:8px}
+.ga-ambient .ga-book{background:#171b26;border-color:#495064}
+.ga-ambient .ga-book:hover{border-color:var(--ga-gold)}
+.ga-ambient-books{grid-template-columns:repeat(5,minmax(0,1fr))}
+.ga-issue-number{color:var(--ga-gold);font-size:.88rem}
+.ga-ambient-special{display:grid;grid-template-columns:minmax(130px,210px) minmax(0,1fr);align-items:center;gap:22px}
+.ga-ambient-special p{color:var(--ga-muted);margin-bottom:14px}
+@media(max-width:900px){.ga-world-grid,.ga-tabs{grid-template-columns:repeat(3,minmax(0,1fr))}.ga-ambient-books{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){.ga-world-grid,.ga-tabs,.ga-ambient-books{grid-template-columns:repeat(2,minmax(0,1fr))}.ga-world-grid>.ga-world:last-child,.ga-tabs>a:last-child{grid-column:1/-1}.ga-world-grid>.ga-world:last-child .ga-world-art{height:90px}.ga-ambient-special{grid-template-columns:minmax(105px,38%) minmax(0,1fr);gap:12px}}
