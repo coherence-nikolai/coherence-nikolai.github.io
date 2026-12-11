@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#100e0c"><meta name="description" content="A quiet place in the Golden Age. Four animated environments, optional sound and a meditation timer."><title>The Golden Age Sanctuary — Coherence Nikolai</title><link rel="canonical" href="https://coherence-nikolai.app/sanctuary/"><link rel="icon" href="/assets/favicon.svg"><link rel="stylesheet" href="/assets/gallery/golden-age.css?v=2"><link rel="stylesheet" href="/sanctuary/sanctuary.css?v=1"></head>
+<body class="ga sanctuary">
+<a class="ga-skip" href="#main">Skip to content</a>
+<header class="san-header ga-shell"><a class="ga-brand" href="/" aria-label="Coherence Nikolai home">coherence<span>NIKOLAI</span></a><a class="ga-button ga-secondary" href="/">← Return to the worlds</a></header>
+<main id="main" class="ga-shell san-main">
+<div class="san-intro"><h1>The Golden Age Sanctuary</h1><p>Choose an environment and simply be.</p></div>
+<section class="san-stage" id="stage" aria-label="Sanctuary environment">
+<div class="san-backdrop" id="backdrop" aria-hidden="true"></div>
+<img id="poster" class="san-media" src="/assets/golden-age/golden-age-01-dawn.webp" alt="The Dawn — golden light over a peaceful city" width="1672" height="941" fetchpriority="high">
+<video id="motion" class="san-media" muted playsinline loop preload="none" hidden aria-hidden="true"></video>
+<div class="san-overlay" id="overlay"><div class="san-scene"><span id="scene-name">The Dawn</span><span id="stage-time" hidden></span></div>
+<div class="san-stage-buttons"><button type="button" id="motion-toggle" class="san-control" aria-pressed="false">Pause motion</button><button type="button" id="fullscreen" class="san-control">Full screen</button><button type="button" id="hide" class="san-control">Hide controls</button></div></div>
+<button type="button" class="san-reveal" id="reveal" hidden>Show controls</button>
+<div id="completion" class="san-completion" hidden role="status">Your time is complete.<br><span>Stay as long as you wish.</span></div>
+</section>
+<section class="san-settings" id="settings" aria-label="Sanctuary settings">
+<h2>Environments</h2>
+<div class="san-scenes" role="group" aria-label="Choose an environment"><button type="button" class="san-tile" data-scene="0" aria-pressed="true"><img src="/assets/golden-age/golden-age-01-dawn.webp" alt="" loading="lazy" width="320" height="180"><span>The Dawn</span></button><button type="button" class="san-tile" data-scene="1" aria-pressed="false"><img src="/assets/golden-age/golden-age-02-seven-fields.webp" alt="" loading="lazy" width="320" height="180"><span>Seven Living Fields</span></button><button type="button" class="san-tile" data-scene="2" aria-pressed="false"><img src="/assets/golden-age/golden-age-03-beautiful-city.webp" alt="" loading="lazy" width="320" height="180"><span>The Beautiful City</span></button><button type="button" class="san-tile" data-scene="3" aria-pressed="false"><img src="/assets/golden-age/golden-age-04-together-we-build.webp" alt="" loading="lazy" width="320" height="180"><span>Together, We Build</span></button></div>
+<div class="san-setting-grid"><section class="san-panel"><h2>Sound</h2><div class="san-sound"><button class="ga-button ga-secondary" type="button" id="sound" aria-pressed="false">Sound off</button><label class="san-volume">Volume <input id="volume" type="range" min="0" max="100" value="25" aria-label="Sound volume"></label></div><p id="sound-status" class="san-note" aria-live="polite">Gentle, synthesized water-like ambience.</p></section>
+<section class="san-panel"><h2>Time</h2><div class="san-presets" role="group" aria-label="Session length"><button type="button" class="san-control" data-minutes="0" aria-pressed="true">Untimed</button><button type="button" class="san-control" data-minutes="5" aria-pressed="false">5 min</button><button type="button" class="san-control" data-minutes="10" aria-pressed="false">10 min</button><button type="button" class="san-control" data-minutes="20" aria-pressed="false">20 min</button></div><div class="san-timer-row"><span id="timer-display" role="timer">Untimed</span><button type="button" class="ga-button" id="timer-toggle" disabled>Start</button><button type="button" class="ga-button ga-secondary" id="timer-reset" disabled>Reset</button></div><p class="san-note" id="timer-status" aria-live="polite">No time limit.</p></section></div>
+<p id="media-status" class="san-note" role="status"></p>
+</section>
+<noscript><p>The still artwork is available above. Enable JavaScript for animation, sound and the timer.</p></noscript>
+</main>
+<footer class="san-footer">Not for me. For all.</footer>
+<script defer src="/sanctuary/sanctuary.js?v=1"></script></body></html>
