@@ -1,8 +1,8 @@
 (()=>{"use strict";
 const scenes=[{"name":"The Dawn","poster":"/assets/golden-age/golden-age-01-dawn.webp","video":"/assets/golden-age/dawn-locked-camera-loop.mp4"},{"name":"Seven Living Fields","poster":"/assets/golden-age/golden-age-02-seven-fields.webp","video":"/assets/golden-age/seven-living-fields-vivid-loop.mp4"},{"name":"The Beautiful City","poster":"/assets/golden-age/golden-age-03-beautiful-city.webp","video":"/assets/golden-age/beautiful-city-loop.mp4"},{"name":"Together, We Build","poster":"/assets/golden-age/golden-age-04-together-we-build.webp","video":"/assets/golden-age/together-we-build-loop.mp4"}];
-const $=id=>document.getElementById(id),stage=$("stage"),poster=$("poster"),video=$("motion"),backdrop=$("backdrop"),overlay=$("overlay"),reveal=$("reveal"),motion=$("motion-toggle"),fullscreen=$("fullscreen"),mediaStatus=$("media-status"),sound=$("sound"),volume=$("volume"),timerDisplay=$("timer-display"),stageTime=$("stage-time"),timerToggle=$("timer-toggle"),timerReset=$("timer-reset"),timerStatus=$("timer-status"),completion=$("completion");
-const reduced=matchMedia("(prefers-reduced-motion: reduce)"),tiles=[...document.querySelectorAll("[data-scene]")],presets=[...document.querySelectorAll("[data-minutes]")];
-let scene=0,paused=reduced.matches,mediaVersion=0,immersive=false,hiddenControls=false,hideTimer=null;
+const $=id=>document.getElementById(id),stage=$("stage"),poster=$("poster"),video=$("motion"),backdrop=$("backdrop"),overlay=$("overlay"),reveal=$("reveal"),motion=$("motion-toggle"),fullscreen=$("fullscreen"),mediaStatus=$("media-status"),sound=$("sound"),volume=$("volume");
+const reduced=matchMedia("(prefers-reduced-motion: reduce)"),tiles=[...document.querySelectorAll("[data-scene]")];
+let scene=0,paused=reduced.matches,mediaVersion=0,immersive=false,hiddenControls=false;
 function updateMotion(){motion.textContent=paused?"Play motion":"Pause motion";motion.setAttribute("aria-pressed",String(paused))}
 async function play(){const version=mediaVersion;if(paused||document.hidden)return;try{await video.play();if(version!==mediaVersion)return;if(!paused&&!document.hidden){video.hidden=false;mediaStatus.textContent=""}else video.pause()}catch{if(version===mediaVersion){video.hidden=true;paused=true;updateMotion();mediaStatus.textContent="Still artwork is available. Tap Play motion to try again."}}}
 function setScene(index){if(!scenes[index])return;scene=index;mediaVersion++;video.pause();video.hidden=true;const s=scenes[index];poster.src=s.poster;poster.alt=s.name+" — Golden Age artwork";backdrop.style.backgroundImage="url("+s.poster+")";$("scene-name").textContent=s.name;tiles.forEach((b,i)=>b.setAttribute("aria-pressed",String(i===index)));video.src=s.video;video.load();mediaStatus.textContent="";if(!paused)play()}
@@ -10,7 +10,7 @@ video.addEventListener("error",()=>{video.hidden=true;paused=true;updateMotion()
 motion.onclick=()=>{paused=!paused;updateMotion();if(paused)video.pause();else play()};
 tiles.forEach(b=>b.onclick=()=>setScene(Number(b.dataset.scene)));
 reduced.addEventListener?.("change",e=>{if(e.matches){paused=true;video.pause();updateMotion()}});
-function showControls(focus=false){hiddenControls=false;clearTimeout(hideTimer);overlay.hidden=false;reveal.hidden=true;if(focus)$("hide").focus()}
+function showControls(focus=false){hiddenControls=false;overlay.hidden=false;reveal.hidden=true;if(focus)$("hide").focus()}
 function hideControls(){hiddenControls=true;overlay.hidden=true;reveal.hidden=false;reveal.focus()}
 $("hide").onclick=hideControls;reveal.onclick=()=>showControls(true);
 stage.addEventListener("click",e=>{if(hiddenControls&&!e.target.closest("button"))showControls()});
@@ -22,16 +22,7 @@ let ctx=null,master=null,noise=null,sounding=false;
 function audioGain(){return Math.pow(Number(volume.value)/100,1.6)*.24}
 async function turnSound(on){if(!on){sounding=false;if(ctx&&master){master.gain.cancelScheduledValues(ctx.currentTime);master.gain.setTargetAtTime(0,ctx.currentTime,.08);try{await ctx.suspend()}catch{}}sound.textContent="Sound off";sound.setAttribute("aria-pressed","false");return}try{const Audio=window.AudioContext||window.webkitAudioContext;if(!Audio)throw Error("No audio");if(!ctx){ctx=new Audio();master=ctx.createGain();master.gain.value=0;master.connect(ctx.destination);const rate=ctx.sampleRate,buffer=ctx.createBuffer(1,rate*6,rate),a=buffer.getChannelData(0);let last=0;for(let i=0;i<a.length;i++){last=.965*last+.035*(Math.random()*2-1);a[i]=last*3}for(let i=0;i<rate*.08;i++){const w=i/(rate*.08);a[i]*=w;a[a.length-1-i]*=w}noise=ctx.createBufferSource();noise.buffer=buffer;noise.loop=true;const filter=ctx.createBiquadFilter();filter.type="lowpass";filter.frequency.value=950;filter.Q.value=.3;noise.connect(filter);filter.connect(master);noise.start()}await ctx.resume();master.gain.cancelScheduledValues(ctx.currentTime);master.gain.setTargetAtTime(audioGain(),ctx.currentTime,.12);sounding=true;sound.textContent="Sound on";sound.setAttribute("aria-pressed","true");$("sound-status").textContent="Gentle, synthesized water-like ambience."}catch{sounding=false;sound.textContent="Sound off";sound.setAttribute("aria-pressed","false");$("sound-status").textContent="Audio is unavailable in this browser."}}
 sound.onclick=()=>turnSound(!sounding);volume.oninput=()=>{if(sounding&&ctx&&master)master.gain.setTargetAtTime(audioGain(),ctx.currentTime,.08)};
-let minutes=0,remaining=0,deadline=0,running=false,tick=null,completeTimer=null;
-function fmt(ms){const s=Math.max(0,Math.ceil(ms/1000));return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")}
-function renderTimer(){const value=minutes===0?"Untimed":fmt(remaining);timerDisplay.textContent=value;stageTime.hidden=minutes===0;stageTime.textContent=value;timerToggle.disabled=minutes===0;timerReset.disabled=minutes===0;timerToggle.textContent=running?"Pause":remaining===0?"Restart":remaining<minutes*60000?"Resume":"Start"}
-function finish(){running=false;clearInterval(tick);remaining=0;renderTimer();timerStatus.textContent="Your time is complete. Stay as long as you wish.";completion.hidden=false;clearTimeout(completeTimer);completeTimer=setTimeout(()=>completion.hidden=true,6000)}
-function refresh(){if(!running)return;remaining=Math.max(0,deadline-Date.now());if(!remaining)finish();else renderTimer()}
-function setMinutes(n){clearInterval(tick);clearTimeout(completeTimer);completion.hidden=true;running=false;minutes=n;remaining=n*60000;presets.forEach(b=>b.setAttribute("aria-pressed",String(Number(b.dataset.minutes)===n)));timerStatus.textContent=n?"Ready when you are.":"No time limit.";renderTimer()}
-presets.forEach(b=>b.onclick=()=>setMinutes(Number(b.dataset.minutes)));
-timerToggle.onclick=()=>{if(!minutes)return;if(running){remaining=Math.max(0,deadline-Date.now());if(!remaining){finish();return}running=false;clearInterval(tick);timerStatus.textContent="Timer paused.";renderTimer();return}if(!remaining)remaining=minutes*60000;completion.hidden=true;clearTimeout(completeTimer);deadline=Date.now()+remaining;running=true;timerStatus.textContent="Your quiet time has begun.";renderTimer();tick=setInterval(refresh,250)};
-timerReset.onclick=()=>setMinutes(minutes);
-document.addEventListener("visibilitychange",()=>{if(document.hidden){video.pause();if(sounding&&ctx)ctx.suspend().catch(()=>{})}else{if(!paused)play();if(sounding&&ctx)ctx.resume().catch(()=>turnSound(false));refresh()}});
+document.addEventListener("visibilitychange",()=>{if(document.hidden){video.pause();if(sounding&&ctx)ctx.suspend().catch(()=>{})}else{if(!paused)play();if(sounding&&ctx)ctx.resume().catch(()=>turnSound(false))}});
 window.addEventListener("pagehide",()=>{video.pause();if(ctx)ctx.suspend().catch(()=>{})});
-updateMotion();setMinutes(0);setScene(0);syncFull();
+updateMotion();setScene(0);syncFull();
 })();
