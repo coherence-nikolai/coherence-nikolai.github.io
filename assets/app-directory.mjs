@@ -30,13 +30,13 @@ export const appGroups = [
     {id:'flux-notes', name:'Flux Notes', href:'/flux-notes/', description:'Capture notes in words, voice, images or sketches.'},
     {id:'clear-path', name:'Clear Path', href:'/clear-path/', description:'Clarify the task and what comes next.'}
   ]},
-  {id:'experiments', title:'Exploration & play', description:'Small instruments for attention, curiosity and making.', apps:[
+  {id:'experiments', title:'Experiential', description:'Small instruments for attention, curiosity and making.', apps:[
     {id:'breath', name:'Breath', href:'/breath/', description:'Explore guided breath patterns.'},
-    {id:'see', name:'See', href:'/see/', action:'Availability', status:'unavailable', description:'Web preview currently unavailable. Simple noting of present experience.'},
+    {id:'see', name:'See', href:'/see/', description:'Simple noting of present experience.', logo:'/assets/gallery/logos/see.svg'},
     {id:'kasina', name:'Kasina', href:'/kasina/', description:'A visual object for concentration.'},
-    {id:'field', name:'Field', href:'/field/', action:'Availability', status:'unavailable', description:'Web preview currently unavailable. Explore awareness and experience.'},
-    {id:'resonance', name:'Resonance', href:'/resonance/', action:'Availability', status:'unavailable', description:'Web preview currently unavailable. An experiment with sound and presence.'},
-    {id:'threshold', name:'Threshold', href:'/threshold/', action:'Availability', status:'unavailable', description:'Web preview currently unavailable. The standalone question and reflection experiment.'},
+    {id:'field', name:'Field', href:'/field/', description:'Explore awareness and experience.', logo:'/assets/gallery/logos/field.png'},
+    {id:'resonance', name:'Resonance', href:'/resonance/', description:'Explore sound and presence.', logo:'/assets/gallery/logos/resonance.png'},
+    {id:'threshold', name:'Threshold', href:'/threshold/', description:'Explore questions and reflection.', logo:'/assets/gallery/logos/threshold.svg'},
     {id:'catastic', name:'Catastic!', href:'/catastic/', description:'A playful studio for creating and saving cats.'},
     {id:'mirrorgate', name:'MirrorGate', href:'/mirrorgate/', action:'Availability', description:'Currently unavailable. Its beta is private.', status:'unavailable'}
   ]}
