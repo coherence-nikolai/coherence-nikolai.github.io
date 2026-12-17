@@ -81,6 +81,10 @@ jobs:
           path: ${{ runner.temp }}/pages-site
           name: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
 
+      # The upload can finish before Pages can see this run's new artifact.
+      - name: Allow the Pages upload to become visible
+        run: sleep 20
+
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
