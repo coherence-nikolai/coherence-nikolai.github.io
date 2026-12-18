@@ -1,430 +1,383 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8"/>
-  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
-  <meta name="apple-mobile-web-app-capable" content="yes"/>
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
-  <title>Spark</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com"/>
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-  <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;600;700&display=swap" rel="stylesheet"/>
-  <style>
-    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-    :root{
-      --bg:#0d0d12;--text:#f0eee8;--dim:rgba(240,238,232,.50);
-      --border:rgba(255,255,255,.10);
-      --spark:#FFD166;--spark-dim:rgba(255,209,102,.12);
-      --go:#78f0b1;--go-dim:rgba(120,240,177,.12);
-      --stuck:#a78bfa;--stuck-dim:rgba(167,139,250,.12);
-      --font:'Lexend',system-ui,sans-serif;
-    }
-    html,body{height:100%;background:var(--bg);color:var(--text);
-      font-family:var(--font);overflow:hidden;-webkit-font-smoothing:antialiased;
-      font-size:18px;line-height:1.6}
-
-    /* SCREENS */
-    .screen{position:fixed;inset:0;display:flex;flex-direction:column;
-      align-items:center;justify-content:center;
-      padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);
-      opacity:0;pointer-events:none;transition:opacity .4s ease;z-index:10}
-    .screen.active{opacity:1;pointer-events:all}
-
-    /* CANVAS */
-    #rippleCanvas{position:fixed;inset:0;pointer-events:none;z-index:0}
-
-    /* CHROME */
-    #chrome{position:fixed;top:0;left:0;right:0;
-      padding:max(env(safe-area-inset-top),18px) 20px 12px;
-      display:none;align-items:center;z-index:100}
-    .back-btn{background:none;border:none;cursor:pointer;
-      color:rgba(240,238,232,.40);font-size:26px;padding:8px;
-      font-family:var(--font);-webkit-tap-highlight-color:transparent}
-
-    /* HOME */
-    #s-home{gap:0;justify-content:center;padding:40px 32px}
-    .home-title{font-size:clamp(60px,18vw,90px);font-weight:700;
-      letter-spacing:.08em;text-align:center;
-      color:var(--spark);margin-bottom:10px;
-      text-shadow:0 0 60px rgba(255,209,102,.30)}
-    .home-sub{font-size:clamp(16px,4vw,20px);font-weight:300;
-      color:var(--dim);text-align:center;
-      letter-spacing:.08em;margin-bottom:60px}
-    .mode-btns{display:flex;flex-direction:column;gap:16px;width:100%;max-width:340px}
-    .mode-btn{padding:22px 28px;border-radius:18px;border:none;
-      font-family:var(--font);font-size:clamp(20px,5vw,24px);font-weight:600;
-      cursor:pointer;-webkit-tap-highlight-color:transparent;
-      display:flex;align-items:center;gap:16px;
-      transition:transform .15s,box-shadow .15s}
-    .mode-btn:active{transform:scale(.97)}
-    .mode-btn.start{background:var(--go-dim);border:1.5px solid rgba(120,240,177,.35);color:var(--go)}
-    .mode-btn.start:active{box-shadow:0 0 40px rgba(120,240,177,.20)}
-    .mode-btn.stuck{background:var(--stuck-dim);border:1.5px solid rgba(167,139,250,.35);color:var(--stuck)}
-    .mode-btn.stuck:active{box-shadow:0 0 40px rgba(167,139,250,.20)}
-    .mode-btn-icon{font-size:28px;flex-shrink:0}
-    .mode-btn-text{display:flex;flex-direction:column;gap:2px;text-align:left}
-    .mode-btn-label{font-size:clamp(20px,5vw,24px);font-weight:600}
-    .mode-btn-hint{font-size:clamp(13px,3.2vw,15px);opacity:.65;font-weight:300}
-
-    /* ── START MODE ── */
-    #s-start-input{gap:24px;padding:80px 32px 40px}
-    .screen-title{font-size:clamp(26px,6.5vw,34px);font-weight:600;
-      text-align:center;line-height:1.3;max-width:320px}
-    .screen-title span{color:var(--go)}
-    .task-input{width:100%;max-width:360px;
-      background:rgba(255,255,255,.06);border:1.5px solid var(--border);
-      border-radius:16px;padding:18px 20px;
-      font-family:var(--font);font-size:clamp(18px,4.5vw,22px);
-      font-weight:400;color:var(--text);outline:none;
-      resize:none;min-height:100px;
-      transition:border-color .2s}
-    .task-input:focus{border-color:rgba(120,240,177,.45)}
-    .task-input::placeholder{color:rgba(240,238,232,.28)}
-    .next-btn{width:100%;max-width:360px;
-      padding:20px;border-radius:16px;border:none;
-      font-family:var(--font);font-size:clamp(18px,4.5vw,22px);font-weight:600;
-      cursor:pointer;-webkit-tap-highlight-color:transparent;
-      transition:transform .15s,box-shadow .2s}
-    .next-btn:active{transform:scale(.97)}
-    .next-btn.go{background:rgba(120,240,177,.15);
-      border:1.5px solid rgba(120,240,177,.40);color:var(--go)}
-    .next-btn.go:active{box-shadow:0 0 40px rgba(120,240,177,.25)}
-
-    /* FIRST STEP */
-    #s-start-step{gap:20px;padding:80px 32px 40px}
-    .step-label{font-size:clamp(12px,3vw,14px);letter-spacing:.18em;
-      text-transform:uppercase;color:var(--dim);font-weight:400}
-    .step-box{width:100%;max-width:360px;
-      background:var(--go-dim);border:1.5px solid rgba(120,240,177,.30);
-      border-radius:20px;padding:28px 24px;text-align:center}
-    .step-text{font-size:clamp(22px,5.5vw,28px);font-weight:600;
-      color:var(--go);line-height:1.4}
-    .countdown-ring{width:120px;height:120px;position:relative;cursor:pointer;
-      -webkit-tap-highlight-color:transparent}
-    .countdown-ring svg{transform:rotate(-90deg)}
-    .countdown-ring circle{fill:none;stroke-width:4}
-    .ring-bg{stroke:rgba(255,255,255,.08)}
-    .ring-fill{stroke:var(--go);stroke-linecap:round;
-      transition:stroke-dashoffset .9s linear}
-    .countdown-num{position:absolute;inset:0;display:flex;align-items:center;
-      justify-content:center;font-size:42px;font-weight:700;color:var(--go)}
-    .go-text{font-size:clamp(14px,3.5vw,16px);color:var(--dim);text-align:center;
-      max-width:280px}
-
-    /* DONE */
-    #s-done{gap:20px;padding:60px 32px}
-    .done-icon{font-size:64px;animation:pop .4s var(--ease-spring) both}
-    @keyframes pop{0%{transform:scale(0)}70%{transform:scale(1.2)}100%{transform:scale(1)}}
-    .done-title{font-size:clamp(28px,7vw,36px);font-weight:700;
-      color:var(--go);text-align:center}
-    .done-sub{font-size:clamp(16px,4vw,20px);font-weight:300;
-      color:var(--dim);text-align:center;max-width:300px}
-    .done-btns{display:flex;flex-direction:column;gap:12px;width:100%;max-width:320px;margin-top:8px}
-    .done-btn{padding:18px;border-radius:14px;border:1.5px solid var(--border);
-      background:transparent;font-family:var(--font);
-      font-size:clamp(16px,4vw,18px);font-weight:600;
-      color:var(--text);cursor:pointer;-webkit-tap-highlight-color:transparent;
-      transition:background .2s}
-    .done-btn:active{background:rgba(255,255,255,.06)}
-    .done-btn.primary{border-color:rgba(120,240,177,.35);color:var(--go);
-      background:var(--go-dim)}
-
-    /* ── STUCK MODE ── */
-    #s-stuck-q{gap:20px;padding:80px 32px 40px}
-    .q-title{font-size:clamp(24px,6vw,30px);font-weight:600;
-      text-align:center;line-height:1.35;max-width:320px}
-    .q-title span{color:var(--stuck)}
-    .blocker-grid{display:flex;flex-direction:column;gap:11px;width:100%;max-width:380px}
-    .blocker-btn{padding:18px 20px;border-radius:16px;
-      border:1.5px solid var(--border);background:rgba(255,255,255,.04);
-      font-family:var(--font);font-size:clamp(17px,4.2vw,20px);font-weight:400;
-      color:var(--text);cursor:pointer;text-align:left;
-      -webkit-tap-highlight-color:transparent;
-      display:flex;align-items:center;gap:14px;
-      transition:border-color .2s,background .2s}
-    .blocker-btn:active{border-color:rgba(167,139,250,.55);background:var(--stuck-dim)}
-    .blocker-icon{font-size:24px;flex-shrink:0}
-
-    /* STRATEGY */
-    #s-strategy{gap:20px;padding:80px 32px 40px}
-    .strategy-box{width:100%;max-width:380px;
-      background:var(--stuck-dim);border:1.5px solid rgba(167,139,250,.28);
-      border-radius:20px;padding:28px 24px}
-    .strategy-name{font-size:clamp(13px,3.2vw,15px);letter-spacing:.16em;
-      text-transform:uppercase;color:var(--stuck);font-weight:600;margin-bottom:12px}
-    .strategy-text{font-size:clamp(17px,4.2vw,20px);font-weight:300;
-      color:var(--text);line-height:1.7}
-    .strategy-action{margin-top:20px;padding-top:16px;
-      border-top:1px solid rgba(255,255,255,.08)}
-    .strategy-action-label{font-size:clamp(12px,3vw,14px);letter-spacing:.14em;
-      text-transform:uppercase;color:var(--dim);font-weight:400;margin-bottom:8px}
-    .strategy-action-text{font-size:clamp(18px,4.5vw,22px);font-weight:600;
-      color:var(--go);line-height:1.4}
-
-    /* ANIMATIONS */
-    :root{--ease-spring:cubic-bezier(.34,1.56,.64,1)}
-    .chip-fade{animation:fadeIn .35s ease forwards}
-    @keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
-  </style>
-<link rel="stylesheet" href="/assets/tool-context.css?v=20260907-r2">
-<script defer src="/assets/tool-context.js?v=20260907-r2"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Spark · One small step</title>
+<meta name="theme-color" content="#151322">
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--gold:#ffda92;--muted:#c4bed6;--line:#494359;--panel:#242134}
+body{margin:0;background:radial-gradient(ellipse at 50% 0,#322746,transparent 620px),#151322;color:#fffaf2;font:17px/1.5 system-ui,sans-serif;min-height:100svh}
+main{width:min(100% - 36px,550px);margin:auto;padding:max(20px,env(safe-area-inset-top)) 0 30px}
+header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+header{margin-bottom:clamp(18px,4vh,42px)}
+.brand{display:flex;align-items:center;gap:8px;font-size:23px;letter-spacing:-1px;font-weight:700}
+.brand svg{width:28px;fill:var(--gold)}
+button,input,textarea{font:inherit;color:inherit}
+button,a{cursor:pointer;touch-action:manipulation}
+button{background:var(--panel);border:1px solid var(--line);border-radius:16px;min-height:52px;padding:12px 16px;width:100%;font-weight:550}
+button:disabled{opacity:.5;cursor:default}
+button:hover{border-color:var(--gold);filter:brightness(1.1)}
+button:active{filter:brightness(.92)}
+:focus-visible{outline:3px solid #ccb4ff;outline-offset:3px}
+.plain,a{width:auto;background:none;border:0;font-size:15px;color:var(--muted);padding:8px 0;min-height:44px;text-decoration:none}
+a:hover,.plain:hover{text-decoration:underline}
+.hero{position:relative;isolation:isolate;overflow:hidden;border-radius:24px;margin-bottom:24px;background:#392d50}
+.hero svg{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+h1,h2,p{margin:0}
+h1,h2{font:normal clamp(34px,7vw,46px)/1.08 Georgia,serif;letter-spacing:-.035em;}
+h1{padding:clamp(20px,5vw,32px) 0 68px 6%;text-shadow:0 2px 16px #291f44}
+h1 em{color:var(--gold)}
+h2:focus,h1:focus{outline:none}
+label{display:block;font-weight:600;margin-bottom:10px}
+textarea,input{width:100%;display:block;border-radius:16px;background:#1b1929;border:1px solid #655e77;padding:15px;resize:vertical}
+::placeholder{color:#ada5bd;opacity:1}
+.primary{background:var(--gold);color:#292032;border:0;font-weight:700;min-height:56px}
+.stack{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+.alt{color:#e1d2ff;background:#302845;border-color:#584971}
+.small,footer,.task{color:var(--muted);font-size:15px}
+footer{margin-top:28px;border-top:1px solid #ffffff1c;padding-top:12px;justify-content:center;gap:20px}
+.examples{display:flex;flex-wrap:wrap;gap:8px}
+.examples button{font-size:14px;min-height:40px;border-radius:30px;padding:7px 13px;width:auto;font-weight:450}
+.card{background:linear-gradient(145deg,#352c49,#242133);border:1px solid #554863;border-radius:24px;padding:clamp(20px,5vw,32px);margin:6px 0}
+.kicker{color:var(--gold);font-size:13px;font-weight:bold;letter-spacing:.12em;text-transform:uppercase}
+.step{font-size:clamp(23px,5vw,29px);line-height:1.35;letter-spacing:-.02em}
+.task,.step{overflow-wrap:anywhere;white-space:pre-wrap}
+.row button{flex:1}
+.choice{text-align:left;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.choice:after{content:'›';color:var(--gold);font-size:23px}
+#clock{font:500 60px/1.2 system-ui;font-variant-numeric:tabular-nums;text-align:center;color:var(--gold)}
+[hidden]{display:none!important}
+</style>
 </head>
 <body>
-<canvas id="rippleCanvas"></canvas>
-
-<div id="chrome">
-  <button class="back-btn" onclick="goHome()">←</button>
-</div>
-
-<!-- HOME -->
-<div class="screen active" id="s-home">
-  <div class="home-title">Spark</div>
-  <div class="home-sub">let's get you moving</div>
-  <div class="mode-btns">
-    <button class="mode-btn start" onclick="startMode()">
-      <span class="mode-btn-icon">▶</span>
-      <div class="mode-btn-text">
-        <div class="mode-btn-label">I have a task</div>
-        <div class="mode-btn-hint">help me just start</div>
-      </div>
-    </button>
-    <button class="mode-btn stuck" onclick="stuckMode()">
-      <span class="mode-btn-icon">🌀</span>
-      <div class="mode-btn-text">
-        <div class="mode-btn-label">I'm stuck</div>
-        <div class="mode-btn-hint">find out what's blocking me</div>
-      </div>
-    </button>
-  </div>
-</div>
-
-<!-- START: task input -->
-<div class="screen" id="s-start-input">
-  <div class="screen-title">What's the <span>task?</span></div>
-  <textarea class="task-input" id="taskInput" placeholder="e.g. start my essay intro&#10;email my tutor&#10;read chapter 3" rows="3"></textarea>
-  <button class="next-btn go" onclick="showFirstStep()">Show me my first step →</button>
-</div>
-
-<!-- START: first step + countdown -->
-<div class="screen" id="s-start-step">
-  <div class="step-label">your only job right now</div>
-  <div class="step-box">
-    <div class="step-text" id="firstStepText"></div>
-  </div>
-  <div class="countdown-ring" id="countdownRing" onclick="ringTapped()">
-    <svg width="120" height="120" viewBox="0 0 120 120">
-      <circle class="ring-bg" cx="60" cy="60" r="54" stroke-dasharray="339.3" stroke-dashoffset="0"/>
-      <circle class="ring-fill" id="ringFill" cx="60" cy="60" r="54" stroke-dasharray="339.3" stroke-dashoffset="0"/>
-    </svg>
-    <div class="countdown-num" id="countdownNum">5</div>
-  </div>
-  <div class="go-text">tap the circle to start — or wait for it</div>
-</div>
-
-<!-- DONE -->
-<div class="screen" id="s-done">
-  <div class="done-icon">✓</div>
-  <div class="done-title">You started.</div>
-  <div class="done-sub">That's the hardest part. Keep going — even slowly.</div>
-  <div class="done-btns">
-    <button class="done-btn primary" onclick="startMode()">Another task</button>
-    <button class="done-btn" onclick="goHome()">Back to home</button>
-  </div>
-</div>
-
-<!-- STUCK: blocker picker -->
-<div class="screen" id="s-stuck-q">
-  <div class="q-title">What's <span>actually</span> stopping you?</div>
-  <div class="blocker-grid">
-    <button class="blocker-btn chip-fade" onclick="showStrategy('big')" style="animation-delay:.05s">
-      <span class="blocker-icon">🏔</span>It feels too big
-    </button>
-    <button class="blocker-btn chip-fade" onclick="showStrategy('wrong')" style="animation-delay:.10s">
-      <span class="blocker-icon">😬</span>Scared of getting it wrong
-    </button>
-    <button class="blocker-btn chip-fade" onclick="showStrategy('unclear')" style="animation-delay:.15s">
-      <span class="blocker-icon">🌫</span>I don't know what's expected
-    </button>
-    <button class="blocker-btn chip-fade" onclick="showStrategy('wontstart')" style="animation-delay:.20s">
-      <span class="blocker-icon">🧱</span>Brain just won't engage
-    </button>
-    <button class="blocker-btn chip-fade" onclick="showStrategy('overwhelmed')" style="animation-delay:.25s">
-      <span class="blocker-icon">🌪</span>Too many thoughts at once
-    </button>
-    <button class="blocker-btn chip-fade" onclick="showStrategy('flat')" style="animation-delay:.30s">
-      <span class="blocker-icon">🪫</span>Low energy, feel flat
-    </button>
-    <button class="blocker-btn chip-fade" onclick="showStrategy('avoiding')" style="animation-delay:.35s">
-      <span class="blocker-icon">👀</span>I'm avoiding it
-    </button>
-  </div>
-</div>
-
-<!-- STRATEGY -->
-<div class="screen" id="s-strategy">
-  <div class="strategy-box">
-    <div class="strategy-name" id="stratName"></div>
-    <div class="strategy-text" id="stratText"></div>
-    <div class="strategy-action">
-      <div class="strategy-action-label">try this now</div>
-      <div class="strategy-action-text" id="stratAction"></div>
-    </div>
-  </div>
-  <button class="next-btn go" onclick="startMode()" style="max-width:380px;margin-top:4px">
-    I'm ready — give me a first step →
-  </button>
-  <button class="next-btn" onclick="stuckMode()"
-    style="max-width:380px;background:transparent;border:1.5px solid var(--border);color:var(--dim);margin-top:0">
-    That's not it — try again
-  </button>
-</div>
-
+<main>
+<header><div class="brand"><svg aria-hidden="true" viewBox="0 0 32 32"><path d="M16 0Q17 15 32 16Q17 17 16 32Q15 17 0 16Q15 15 16 0M26 0Q26 5 31 5Q26 5 26 10Q26 5 21 5Q26 5 26 0"/></svg>Spark</div><button class="plain" id="back" hidden>← Back</button></header>
+<section id="home" class="stack">
+<div class="hero" style="margin-bottom:6px">
+<svg aria-hidden="true" viewBox="0 0 500 200" preserveAspectRatio="xMaxYMid slice">
+<defs>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#332952"/><stop offset=".6" stop-color="#82567c"/><stop offset="1" stop-color="#ffb477"/></linearGradient>
+<linearGradient id="shade"><stop stop-color="#302547"/><stop offset=".45" stop-color="#342749" stop-opacity=".82"/><stop offset=".78" stop-color="#39274c" stop-opacity="0"/></linearGradient>
+<radialGradient id="glow"><stop stop-color="#ffe19d"/><stop offset="1" stop-color="#ff9945" stop-opacity="0"/></radialGradient>
+<path id="star" d="M0 -8Q0 0 6 0Q0 0 0 8Q0 0 -6 0Q0 0 0 -8" fill="#ffebbf"/>
+</defs>
+<path fill="url(#sky)" d="M0 0H500V200H0Z"/>
+<circle cx="423" cy="136" r="106" fill="url(#glow)"/>
+<g fill="none" stroke="#ffdfa4" opacity=".32"><circle cx="423" cy="136" r="69"/><circle cx="423" cy="136" r="87"/></g>
+<circle cx="423" cy="136" r="39" fill="#ffe3a6"/>
+<use href="#star" x="363" y="39"/><use href="#star" x="459" y="23"/><use href="#star" x="293" y="73"/>
+<path fill="#855378" d="M0 136L226 129 286 109 359 139 388 131 431 150 500 117V200H0Z"/>
+<path fill="#503960" d="M0 200V140Q164 126 291 158T500 141V200"/>
+<path fill="url(#shade)" d="M0 0H500V200H0Z"/>
+<path fill="#211d38" d="M0 170Q91 132 240 177T500 158V200H0Z"/>
+<path fill="#dba98c" d="M405 158Q354 163 391 171T350 200H392Q450 181 398 170T405 158"/>
+</svg>
+<h1 tabindex="-1">One small<br><em>first step.</em></h1></div>
+<form autocomplete="off" id="entry" class="stack">
+<div><label for="task">What do you want to start?</label><textarea id="task" rows="2" maxlength="500" placeholder="e.g. Email my tutor about an extension" required></textarea></div>
+<div class="examples" aria-label="Try an example"><button type="button">Finish my essay</button><button type="button">Do the dishes</button></div>
+<button class="primary">Find my first step →</button>
+</form>
+<button class="alt" id="stuck">I’m stuck. Help me work out why</button>
+<p class="small" style="text-align:center">Your task stays on this device.</p>
+</section>
+<section class="stack" id="view" hidden></section>
+<footer><a href="/">Home</a><a href="/collection/">All apps</a><a href="/tone_comics/">Comics</a><a href="/about/">About</a></footer>
+</main>
 <script>
-// RIPPLE
-const rc=document.getElementById('rippleCanvas');
-const rx=rc.getContext('2d');
-let rW,rH,ripples=[];
-function rsz(){const d=devicePixelRatio||1;rW=innerWidth;rH=innerHeight;rc.width=rW*d;rc.height=rH*d;rc.style.width=rW+'px';rc.style.height=rH+'px';rx.setTransform(1,0,0,1,0,0);rx.scale(d,d);}
-window.addEventListener('resize',rsz);rsz();
-function spawnRipple(x,y,rgb,size){const m=Math.max(rW,rH);const maxR=size==='xl'?m*.85:size==='large'?m*.55:m*.30;ripples.push({x,y,r:2,maxR,rgb,alpha:.70});}
-(function loop(){requestAnimationFrame(loop);rx.clearRect(0,0,rW,rH);ripples=ripples.filter(r=>r.alpha>0.004);ripples.forEach(rp=>{rp.r+=(rp.maxR-rp.r)*.018;rp.alpha=Math.max(0,rp.alpha-.005);for(let i=0;i<3;i++){const ringR=rp.r*(1-i*.20);if(ringR<1)return;const a=rp.alpha*(1-i*.28);rx.save();rx.beginPath();rx.arc(rp.x,rp.y,ringR,0,Math.PI*2);rx.strokeStyle=`rgba(${rp.rgb},${a.toFixed(3)})`;rx.lineWidth=Math.max(1.5,4-i*1.2);rx.shadowColor=`rgba(${rp.rgb},${(a*.5).toFixed(3)})`;rx.shadowBlur=14;rx.stroke();rx.restore();}});})();
-
-// SCREENS
-function showScreen(id){
-  document.querySelectorAll('.screen').forEach(s=>{s.style.opacity='0';s.style.pointerEvents='none';s.classList.remove('active');});
-  const next=document.getElementById(id);
-  if(!next)return;
-  setTimeout(()=>{next.classList.add('active');next.style.opacity='';next.style.pointerEvents='';},50);
-}
-function goHome(){
-  clearCountdown();
-  showScreen('s-home');
-  document.getElementById('chrome').style.display='none';
-  spawnRipple(rW/2,rH/2,'240,238,232','large');
-}
-function showChrome(){document.getElementById('chrome').style.display='flex';}
-
-// START MODE
-function startMode(){
-  showScreen('s-start-input');
-  showChrome();
-  document.getElementById('taskInput').value='';
-  spawnRipple(rW/2,rH/2,'120,240,177','large');
-}
-
-// FIRST STEP GENERATOR
-function getFirstStep(task){
-  const t=task.toLowerCase().trim();
-  // Essay / writing
-  if(/essay|writ|draft|paragraph|intro|conclusion|assignment|report/.test(t))
-    return 'Open a blank document and type the title. Nothing else.';
-  // Reading
-  if(/read|chapter|article|journal|textbook/.test(t))
-    return 'Open the reading. Read just the first paragraph.';
-  // Email
-  if(/email|message|reply|contact|tutor|lecturer/.test(t))
-    return 'Open a new email. Type "Hi [name]," — that\'s it for now.';
-  // Research
-  if(/research|find|search|look up|google/.test(t))
-    return 'Open one tab. Search one thing. Don\'t click more than 2 results.';
-  // Study / revision
-  if(/study|revise|review|notes|flashcard/.test(t))
-    return 'Open your notes. Read the first heading only.';
-  // Presentation / slides
-  if(/slides|presentation|powerpoint|keynote/.test(t))
-    return 'Open the app. Create one blank slide with a title.';
-  // Default
-  return 'Open whatever you need for this task. Nothing else yet — just open it.';
-}
-
-function showFirstStep(){
-  const task=document.getElementById('taskInput').value.trim();
-  if(!task)return;
-  const step=getFirstStep(task);
-  document.getElementById('firstStepText').textContent=step;
-  showScreen('s-start-step');
-  startCountdown();
-}
-
-// COUNTDOWN
-let countTimer=null,countVal=30;
-const CIRC=2*Math.PI*54;
-function startCountdown(){
-  clearCountdown();
-  countVal=30;
-  updateRing(5);
-  countTimer=setInterval(()=>{
-    countVal--;
-    updateRing(countVal);
-    if(countVal<=0){clearCountdown();launchGo();}
-  },1000);
-}
-function updateRing(n){
-  document.getElementById('countdownNum').textContent=n<=0?'GO!':n;
-  const pct=n/30;
-  document.getElementById('ringFill').style.strokeDashoffset=CIRC*(1-pct);
-  if(n<=0){document.getElementById('countdownNum').style.color='var(--go)';}
-}
-function clearCountdown(){clearInterval(countTimer);countTimer=null;}
-function ringTapped(){clearCountdown();launchGo();}
-function launchGo(){
-  spawnRipple(rW/2,rH/2,'120,240,177','xl');
-  setTimeout(()=>showScreen('s-done'),400);
-}
-
-// STUCK MODE
-function stuckMode(){
-  showScreen('s-stuck-q');
-  showChrome();
-  spawnRipple(rW/2,rH/2,'167,139,250','large');
-}
-
-// STRATEGIES
-const STRATEGIES={
-  big:{
-    name:'It feels too big',
-    text:'Big tasks overwhelm the brain before you even start.\n\nYour brain isn\'t broken — it\'s doing exactly what brains do with big things.',
-    action:'Write down just ONE part of this task. The smallest possible piece. Start there only.'
-  },
-  wrong:{
-    name:'Scared of getting it wrong',
-    text:'Perfectionism often shows up as procrastination.\n\nYou can\'t edit a blank page. A messy start is still a start.',
-    action:'Give yourself permission to write or do something bad first. Call it a rough draft. That\'s its whole job.'
-  },
-  unclear:{
-    name:'Don\'t know what\'s expected',
-    text:'When the task is unclear, the brain stalls — it\'s not laziness, it\'s confusion.\n\nClarity is the first task.',
-    action:'Write down what you DO know about the task. Then write one question you need answered. Ask it — to a person, your notes, or Google.'
-  },
-  wontstart:{
-    name:'Brain won\'t engage',
-    text:'ADHD brains often need a spark to activate — interest, urgency, novelty, or challenge.\n\nForce doesn\'t work. Spark does.',
-    action:'Change one thing: location, music, body position, or time. Even moving to a different seat can shift brain state.'
-  },
-  overwhelmed:{
-    name:'Too many thoughts at once',
-    text:'When everything feels urgent, nothing gets done.\n\nYour brain needs to offload before it can focus.',
-    action:'Grab a piece of paper. Write every single thought that\'s competing for attention. Don\'t organise it — just dump it. Then pick ONE thing.'
-  },
-  flat:{
-    name:'Low energy, feeling flat',
-    text:'Low dopamine makes starting feel impossible.\n\nThis is physiological, not a character flaw.',
-    action:'Do 2 minutes of movement first — walk, stretch, shake it out. Then come back. Even small movement shifts brain chemistry.'
-  },
-  avoiding:{
-    name:'Avoiding it',
-    text:'Avoidance usually means something about this task feels threatening — hard, boring, scary, or tied to something bigger.\n\nThe task isn\'t the enemy. The feeling is.',
-    action:'Ask yourself: what\'s the worst that actually happens if this isn\'t perfect? Write your answer. Then take the smallest possible action.'
+// Each row offers three independent ways in. All matching stays on this device.
+function suggestSteps(task) {
+  const t = String(task || '').toLowerCase().replace(/[’‘]/g, "'").replace(/[-–—\s]+/g, ' ').trim();
+  if (!t) return [];
+  const steps = {
+    inbox: ['Open your inbox.', 'Find the message you want to read.', 'Read just the subject line.'],
+    reply: ['Open the message you need to answer.', 'Highlight the one question you need to answer.', 'Type a rough reply in your notes. Leave it unsent.'],
+    email: ['Open a new email and leave the recipient blank.', 'Type just the subject line.', 'In your notes, finish “I’m writing because…”'],
+    extension: ['Find the due date for this task.', 'Write down the new date you want to request.', 'Draft “Could I please request an extension until…”'],
+    call: ['Look up the number. No need to dial yet.', 'Write your opening line for the call.', 'Jot down the one thing you want to ask.'],
+    book: ['Find the booking page or phone number.', 'Find one free time in your calendar.', 'Write down the day that would suit you best.'],
+    brief: ['Find the sentence that says what to submit.', 'Circle the first instruction word in the question.', 'Write one question about the part that feels unclear.'],
+    submit: ['Open the submission page.', 'Find the file you intend to submit.', 'Check the filename against the submission instructions.'],
+    edit: ['Read one sentence of your draft aloud.', 'Mark one sentence that feels unclear.', 'Choose one paragraph to check. Leave the rest for later.'],
+    resume: ['Find the spot where you stopped.', 'Read just the last sentence you wrote.', 'Put a note beside the next gap saying what belongs there.'],
+    conclusion: ['Copy your main argument into the conclusion as a placeholder.', 'Finish “The main thing this shows is…”', 'List one point you want the reader to remember.'],
+    intro: ['Finish “This paper will explore…” in rough words.', 'Write a one-line answer to the question.', 'Put the topic at the top of the page.'],
+    paragraph: ['Write one point this paragraph needs to make.', 'Paste one piece of evidence under the heading.', 'Finish “This matters because…”'],
+    outline: ['Put the task question at the top of a page.', 'Type one rough section heading.', 'Write down one idea that belongs in the middle.'],
+    essay: ['Paste the question into your document.', 'Finish “I think the answer is…” in your own words.', 'Write one bullet point you might use.'],
+    reflect: ['Name one moment you want to reflect on.', 'Finish “What surprised me was…”', 'Write down one feeling you noticed at the time.'],
+    references: ['Find the author of one source.', 'Check the year on one reference.', 'Match one in-text citation to your reference list.'],
+    research: ['Type two keywords into your library search.', 'Write one question you want a source to answer.', 'Choose one search term from the task description.'],
+    read: ['Read just the first sentence of the next paragraph.', 'Scan the next heading.', 'Put your finger on the line where you want to start.'],
+    summary: ['Write one thing you remember from the reading.', 'Find the sentence that states the main argument.', 'Finish “In a nutshell…” in your own words.'],
+    study: ['Choose one topic to review.', 'Turn one heading into a question.', 'Write one fact you remember without checking your notes.'],
+    maths: ['Copy just the first question.', 'Underline what you need to find.', 'Write down one value the question gives you.'],
+    slides: ['Give one slide a rough title.', 'Write one thing you want your audience to remember.', 'Sketch one slide on paper.'],
+    practise: ['Say your opening line out loud.', 'Talk through one slide without timing yourself.', 'Write a cue word for your first point.'],
+    watch: ['Open the recording at the point you left off.', 'Play just ten seconds.', 'Write down one question you want the recording to answer.'],
+    laundry: ['Put one item of clothing in the hamper.', 'Bring the basket to the washing machine.', 'Put one item in the machine.'],
+    fold: ['Fold one item of clothing.', 'Pair up two socks.', 'Put away one clean item.'],
+    dishes: ['Put one dirty dish by the sink.', 'Rinse one cup.', 'Wash one spoon.'],
+    clean: ['Put one thing back where it belongs.', 'Pick one small surface to clear.', 'Put one piece of rubbish in the bin.'],
+    shower: ['Put a towel within reach.', 'Choose one clean item to wear afterwards.', 'Walk to the bathroom.'],
+    teeth: ['Pick up your toothbrush.', 'Put toothpaste on the brush.', 'Brush just the front teeth to begin.'],
+    bed: ['Put your phone on charge away from the bed.', 'Dim one light.', 'Turn down the covers.'],
+    move: ['Put on your shoes.', 'Stand by the door for a moment.', 'Pick a nearby point to walk to.'],
+    food: ['Choose one ingredient you already have.', 'Put one plate or bowl on the bench.', 'Look in the fridge for one easy option.'],
+    shop: ['Write down one thing you need to buy.', 'Check whether you still have one staple at home.', 'Put a shopping bag by the door.'],
+    bill: ['Find the bill you need to pay.', 'Check the due date.', 'Find the amount owing.'],
+    form: ['Open the form at the first unanswered field.', 'Read just the first instruction.', 'Find one document the form asks for.'],
+    plan: ['Write down one thing on your mind.', 'Mark one thing that has a deadline.', 'Pick one thing that can wait until tomorrow.'],
+    video: ['Put one clip on the timeline.', 'Play the first five seconds of the footage.', 'Mark one place where you might cut.'],
+    code: ['Open the project folder.', 'Write one line describing what should happen.', 'Find the file you last worked on.']
+  };
+  // Prefer the earliest action. More specific actions win ties.
+  const rules = [
+    [/\b(?:reply(?:ing)?|respond(?:ing)?|answer(?:ing)? (?:an? |the |my )?(?:email|message))\b/, 'reply'],
+    [/\b(?:read(?:ing)?|check(?:ing)?) (?:my |an? |the )?(?:emails?|messages?|inbox)\b/, 'inbox'],
+    [/\b(?:email(?:ing)?|e mail|message|messaging|contact(?:ing)?|send(?:ing)? (?:an? |the |my )?(?:email|message))\b/, 'email'],
+    [/\b(?:call(?:ing)?|phone(?= (?:my|the|a|mum|dad|home)\b)|ring|phoning)\b/, 'call'],
+    [/\b(?:book(?:ing)?|schedule|make|reschedule) .{0,25}\b(?:appointment|doctor|dentist|gp|meeting|haircut|visit)\b/, 'book'],
+    [/\b(?:submit(?:ting)?|upload(?:ing)?|hand(?:ing)? in|turn in)\b/, 'submit'],
+    [/\b(?:edit(?:ing)?|cut|trim)\b.{0,22}\b(?:film|video|footage|clip|reel)\b/, 'video'],
+    [/\b(?:proof ?read(?:ing)?|edit(?:ing)?|rewrite|rewriting|polish|revise|review|check)\b.{0,25}\b(?:draft|essay|assignment|report|paper|writing|paragraph|intro|conclusion)\b/, 'edit'],
+    [/\b(?:reference list|referencing|references|citations?|bibliography|apa ?7|cite|citing)\b/, 'references'],
+    [/\b(?:summari[sz](?:e|ing)|summary|take notes|making notes)\b/, 'summary'],
+    [/\b(?:find(?:ing)?|search(?:ing)? for|look(?:ing)? for|locate)\b.{0,32}\b(?:sources?|articles?|papers?|research|evidence|journals?|studies)\b|\bresearch(?:ing)?\b(?! (?:papers*|essay|report|assignment|proposal)\b)/, 'research'],
+    [/\b(?:read(?:ing)?|skim|skimming)\b.{0,25}\b(?:instructions?|rubric|brief|criteria|assignment question)\b/, 'brief'],
+    [/\b(?:read(?:ing)?|skim|skimming)\b/, 'read'],
+    [/\b(?:study(?:ing)?|revis(?:e|ing)|review(?:ing)?|memorise|prepare for)\b/, 'study'],
+    [/\b(?:practise|practice|rehearse|rehearsing|practising)\b.{0,25}\b(?:talk|speech|presentation|slides)\b/, 'practise'],
+    [/\b(?:fold(?:ing)?|put(?:ting)? away)\b.{0,22}\b(?:clothes|washing|laundry)\b/, 'fold'],
+    [/\b(?:wash(?:ing)? up|dishes|dishwasher)\b/, 'dishes'],
+    [/\b(?:cook(?:ing)?|meal prep|prepare food)\b/, 'food'],
+    [/\b(?:tidy(?:ing)?|clean(?:ing)?|declutter(?:ing)?|vacuum(?:ing)?)\b/, 'clean'],
+    [/\b(?:watch(?:ing)?|listen to)\b.{0,24}\b(?:recording|lecture|video|webinar|tutorial)\b/, 'watch']
+  ];
+  let key, pos = Infinity;
+  for (const [pattern, name] of rules) {
+    const i = (name === "study" ? t.replace(/literature review/g, "                 ") : t).search(pattern);
+    if (i >= 0 && i < pos) { key = name; pos = i; }
   }
-};
+  if (/\bextension\b/.test(t) && (key === 'email' || /\b(?:ask|apply|request|need)\b/.test(t) && !key)) key = 'extension';
+  if (!key) {
+    const topics = [
+      [/\b(?:appointment|dentist)\b/, 'book'],
+      [/\b(?:rubric|task instructions|assignment brief|marking criteria)\b/, 'brief'],
+      [/\b(?:slides?|presentation|power ?point|speech)\b/, 'slides'],
+      [/\b(?:conclusion|concluding paragraph)\b/, 'conclusion'],
+      [/\b(?:intro|introduction|opening paragraph)\b/, 'intro'],
+      [/\b(?:body paragraph|paragraphs?)\b/, 'paragraph'],
+      [/\b(?:outline|essay plan|plan my essay)\b/, 'outline'],
+      [/\b(?:reflection|reflective)\b/, 'reflect'],
+      [/\b(?:essay|assignment|report|draft|paper|proposal|thesis|dissertation|literature review|discussion post)\b/, /\b(?:finish|continue|complete|resume|get back to|keep writing|already started)\b/.test(t) ? 'resume' : 'essay'],
+      [/\b(?:maths?|equations?|algebra|statistics|problem set)\b/, 'maths'],
+      [/\b(?:exam|test|quiz|revision|flashcards?|homework|study notes)\b/, 'study'],
+      [/\b(?:article|chapter|textbook|book)\b/, 'read'],
+      [/\b(?:laundry|washing|wash clothes)\b/, 'laundry'],
+      [/\b(?:shower|bathe)\b/, 'shower'],
+      [/\b(?:brush|brushing) (?:my )?teeth\b/, 'teeth'],
+      [/\b(?:go to bed|get ready for bed|bedtime)\b/, 'bed'],
+      [/\b(?:exercise|go for a (?:walk|run)|gym|work out|workout)\b/, 'move'],
+      [/\b(?:groceries|grocery|shopping|supermarket)\b/, 'shop'],
+      [/\b(?:dinner|lunch|breakfast|meal|snack)\b/, 'food'],
+      [/\b(?:bills?|invoice|rent)\b/, 'bill'],
+      [/\b(?:form|application|paperwork)\b/, 'form'],
+      [/\b(?:to do list|todo list|plan (?:my |the )?(?:week|day)|organise my day)\b/, 'plan'],
+      [/\b(?:video editing|film editing)\b/, 'video'],
+      [/\b(?:coding|code|debug|programming)\b/, 'code']
+    ];
+    key = topics.find(([pattern]) => pattern.test(t))?.[1];
+  }
+  return steps[key] || [];
+}
 
-function showStrategy(key){
-  const s=STRATEGIES[key];
-  document.getElementById('stratName').textContent=s.name;
-  document.getElementById('stratText').textContent=s.text;
-  document.getElementById('stratAction').textContent=s.action;
-  showScreen('s-strategy');
-  spawnRipple(rW/2,rH/2,'167,139,250','medium');
+</script>
+<script>
+const $=id=>document.getElementById(id);
+const view=$('view'), task=$('task');
+let historyStack=[], current=home, timer, step='', options=[], index=0;
+function home(){
+  $('home').hidden=false;
+  view.hidden=true;
+  $('back').hidden=true;
+}
+function display(render,push=true){
+  clearInterval(timer);
+  if(push)historyStack.push(current);
+  current=render;
+  view.replaceChildren();
+  $('home').hidden=true;
+  view.hidden=false;
+  $('back').hidden=false;
+  render();
+  window.scrollTo(0,0);
+  document.querySelector('section:not([hidden]) [tabindex="-1"]')?.focus({preventScroll:true});
+}
+$('back').onclick=()=>display(historyStack.pop()||home,false);
+function add(tag,text,cls='',parent=view){
+  const node=document.createElement(tag);
+  node.className=cls;
+  node.textContent=text;
+  parent.append(node);
+  return node;
+}
+function heading(text){add('h2',text).tabIndex=-1}
+function button(text,action,cls='',parent=view){
+  const b=add('button',text,cls,parent);
+  b.onclick=action;
+  return b;
+}
+function reset(){
+  historyStack=[];
+  task.value='';
+  step='';
+  options=[];
+  display(home,false);
+}
+for(const b of document.querySelectorAll('.examples button')) b.onclick=()=>{
+  task.value=b.textContent;
+  task.setCustomValidity('');
+  task.focus();
+};
+task.oninput=()=>task.setCustomValidity('');
+$('entry').onsubmit=e=>{
+  e.preventDefault();
+  if(!task.value.trim()){
+    task.setCustomValidity('Type a task or choose an example.');
+    task.reportValidity();
+    return;
+  }
+  const ideas=suggestSteps(task.value.trim());
+  if(ideas.length)offer(ideas);
+  else display(clarify);
+};
+function offer(ideas){
+  const previous={step,options,index};
+  const from=current;
+  current=()=>{
+    ({step,options,index}=previous);
+    from();
+  };
+  options=ideas;
+  index=0;
+  step=ideas[0];
+  display(review);
+}
+function clarify(){
+  heading('What would help you begin?');
+  add('p',task.value,'task');
+  for(const [name,idea] of [
+    ['Get something ready','Put one thing you’ll need within reach.'],
+    ['Make a decision','Name two options. Circle the easier one to try.'],
+    ['Ask someone','Pick one person and draft a message starting with “Could you help me with…”'],
+    ['Work out what to do','Finish this sentence in a few words. “I’ll know I’m done when…”']
+  ])button(name,()=>offer([idea]),'choice');
+  button('Write my own step',()=>display(()=>edit('')),'alt');
+}
+const blocks=[
+  ['It feels too big','Shrink the task','Choose one part you can see. Cover the rest or move it out of sight.','Set a limit of one item, one sentence or one minute. Pick the easiest.'],
+  ['I’m scared of getting it wrong','Make a practice version','Make a private draft and label it “rough”.','Say one messy version out loud. You can change it later.'],
+  ['I’m unsure what’s expected','Find one clue','Find the instructions and underline one action word.','Write one question you could ask to make the task clearer.'],
+  ['I can’t get going','Change one thing','Move to a different seat or change the light. Pick just one.','Ask someone to sit with you for two minutes while you start.'],
+  ['Too many thoughts at once','Make a little space','Jot down three things competing for your attention.','Put one unrelated tab, object or notification out of sight.'],
+  ['My energy is low','Reduce the effort','Choose a part you can do from where you are.','Take a break. Leave yourself a short note about where to restart.'],
+  ['I’m avoiding it','Find the hard part','Finish the sentence “The bit I’m avoiding is…”','Choose a reversible action, like drafting a message without sending it.']
+];
+$('stuck').onclick=()=>display(blockers);
+function blockers(){
+  heading('What’s getting in the way?');
+  add('p','Pick the closest one. You can change your mind.','small');
+  for(const [label,title,...ideas] of blocks)button(label,()=>{
+    let n=0;
+    display(()=>{
+      heading(title);
+      const copy=add('p',ideas[n],'card step');
+      button('Try another idea',()=>{n=1-n;copy.textContent=ideas[n]});
+      copy.setAttribute('aria-live','polite');
+      button('Use this step',()=>offer([ideas[n]]),'primary');
+      button('Go to my task',()=>{historyStack=[];display(home,false);task.focus()},'plain');
+    });
+  },'choice');
+}
+function review(){
+  heading('Try just this');
+  if(task.value.trim())add('p',task.value,'task');
+  const copy=add('p',step,'card step');
+  copy.setAttribute('aria-live','polite');
+  const row=add('div','','row');
+  if(options.length>1)button('Another idea',()=>{
+    index=(index+1)%options.length;
+    step=options[index];
+    copy.textContent=step;
+  },'',row);
+  button('Edit step',()=>display(()=>edit(step)),'',row);
+  button('Try for 2 minutes',()=>display(focusTime),'primary');
+  button('I’ve started',()=>display(done),'alt');
+  button('I’m still stuck',()=>display(blockers),'plain');
+}
+function edit(initial){
+  heading('Make it manageable');
+  if(task.value.trim())add('p',task.value,'task');
+  const label=add('label','What’s one thing you can do?');
+  const input=add('textarea',initial);
+  input.id=label.htmlFor='custom';
+  input.rows=4;
+  input.maxLength=400;
+  const save=button('Use this step',()=>{
+    const value=input.value.trim();
+
+    if(!initial){
+      current=historyStack.pop();
+      offer([value]);
+    }else{
+      step=value;
+      historyStack.pop();
+      display(review,false);
+    }
+  },'primary');
+  input.oninput=()=>save.disabled=!input.value.trim();
+  input.oninput();
+}
+function focusTime(){
+  heading('Just this step');
+  add('p',step,'step card');
+  const clock=add('div','2:00');
+  clock.id='clock';
+  clock.setAttribute('role','timer');
+  let remaining=120000, end=Date.now()+remaining, paused=false;
+  const pause=button('Pause',()=>{
+    if(!paused)tick();
+    if(remaining<=0)return;
+    paused=!paused;
+    if(!paused)end=Date.now()+remaining;
+    pause.textContent=paused?'Resume':'Pause';
+  });
+  function tick(){
+    if(paused)return;
+    remaining=Math.max(0,end-Date.now());
+    const seconds=Math.ceil(remaining/1000);
+    clock.textContent=Math.floor(seconds/60)+':'+String(seconds%60).padStart(2,'0');
+    if(!remaining)display(checkIn,false);
+  }
+  timer=setInterval(tick,250);
+  button('I’ve started',()=>display(done,false),'primary');
+  button('I need a different step',()=>$('back').click(),'plain');
+}
+function checkIn(){
+  heading('How did that go?');
+  add('p',step,'step card');
+  button('I’ve started',()=>display(done,false),'primary');
+  button('Try another 2 minutes',()=>display(focusTime,false));
+  button('Change my step',()=>$('back').click());
+}
+function done(){
+  heading('You’ve started.');
+  add('p','You can stop here or keep going at your own pace.');
+  button('Start another task',reset,'primary');
+  button('Keep going for 2 minutes',()=>display(focusTime,false));
 }
 </script>
 </body>
