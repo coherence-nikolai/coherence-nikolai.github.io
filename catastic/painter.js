@@ -1,6 +1,6 @@
-import {areas,markings,brushes,finishes,renderStroke} from './fur.js?v=11'
-import {paintGeometry} from './portrait.js?v=11'
-export {safePaint} from "./fur.js?v=11"
+import {areas,markings,brushes,finishes,renderStroke} from './fur.js?v=12'
+import {paintGeometry} from './portrait.js?v=12'
+export {safePaint} from "./fur.js?v=12"
 
 const palettes=[
  [['Snow','#fffdf5'],['Cream','#f6d69d'],['Ginger','#dd7727'],['Cinnamon','#a34825'],['Cocoa','#643629'],['Smoke','#8e9097'],['Midnight','#15121b']],

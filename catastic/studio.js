@@ -1,9 +1,9 @@
-import {portrait,eyes,tones,surface,bg,cutout} from './portrait.js?v=11'
-import {painterPanel,paintClick,bindBrush,safePaint} from './painter.js?v=11'
-import {dressPanel,bindDress,safeOutfit} from './dress.js?v=11'
-import {voicePanel,bindVoice,stopVoice,isMuted,toggleMute,playCat,safeVoice} from './voice.js?v=11'
-import {familyView} from './family.js?v=11'
-import {placesView,confirmLeavePhoto} from './places.js?v=11'
+import {portrait,eyes,tones,surface,bg,cutout} from './portrait.js?v=12'
+import {painterPanel,paintClick,bindBrush,safePaint} from './painter.js?v=12'
+import {dressPanel,bindDress,safeOutfit} from './dress.js?v=12'
+import {voicePanel,bindVoice,stopVoice,isMuted,toggleMute,playCat,safeVoice} from './voice.js?v=12'
+import {familyView} from './family.js?v=12'
+import {placesView,confirmLeavePhoto} from './places.js?v=12'
 const $=s=>document.querySelector(s)
 const names=['Ginger tabby','Silver tabby','Tuxedo','Calico','Siamese','Midnight','Snow white','Bengal','Maine Coon','British Shorthair','Tortoiseshell','Ragdoll','Sphynx','Abyssinian','Persian','Turkish Van','Tan Birman','Norwegian Forest','Egyptian Mau','Devon Rex']
 const order=[0,16,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,17,18,19]
@@ -153,7 +153,7 @@ function render(){
  document.body.classList.toggle('large',large);document.body.classList.toggle('quiet',quiet)
  $('#root').innerHTML=`<main><header><button class="brand" data-do="Studio"><img src="pocket.png" alt="">Catastic!</button>
  <nav>${Object.entries(sections).map(([k,label])=>btn(icon(k)+'<span>'+label+'</span>',k,k==='Studio'?single:k===view)).join('')}</nav>
- <button data-do="mute" class="ic"></button><button data-do="menu" aria-label="Settings" class="ic">${icon('menu')}</button></header>
+ ${single?btn('Save','save',false,'quickSave'):''}<button data-do="mute" class="ic"></button><button data-do="menu" aria-label="Settings" class="ic">${icon('menu')}</button></header>
  <div id="content"></div></main><div id="notice" role="status"></div>
  <footer><a href="./classic.html">Classic Studio &amp; saved cartoons</a><a href="/">Coherence</a></footer>`
  soundButton()
@@ -231,7 +231,7 @@ function settings(){
 async function pack(){
  const status=$('#packStatus')
  try{
-  const store=await caches.open('catastic-v11')
+  const store=await caches.open('catastic-v12')
   const files=[...names.map((_,i)=>'cat'+i+'.webp'),...scenes.map((_,i)=>i===4?'':'bg'+i+'.webp').filter(Boolean),...Array.from({length:20},(_,i)=>'acc'+i+'.webp')]
   for(let i=0;i<files.length;i+=4){
    status.textContent='Saving '+i+' of '+files.length+'…'

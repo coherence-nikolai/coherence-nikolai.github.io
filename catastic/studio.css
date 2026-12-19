@@ -181,3 +181,6 @@ body.quiet *{animation:none!important;transition:none!important}
  .large .modes button{font-size:15px!important}
  .large .tiles,.allCats{grid-template-columns:repeat(3,1fr)}
 }
+header .quickSave{display:none}
+@media(max-width:760px){header .quickSave{display:block;padding:6px 10px;font-size:14px;color:white;background:var(--red)}}
+@media(max-width:360px){header .brand{font-size:21px}header{gap:2px;padding-inline:2%}header .quickSave{padding-inline:6px}}
