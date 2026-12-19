@@ -3,16 +3,16 @@
 (() => {
   const route=location.pathname.replace(/index\.html$/,'');
   const hosts={
-    '/northstar/':[{selector:'main.main',at:'start'}],
-    '/spark/':[{selector:'#s-home',screen:true}],
-    '/pattern/':[{selector:'#s-home',screen:true}],
+    '/lantern/':[{selector:'main.main',at:'start'}],
+    '/unfurl/':[{selector:'#s-home',screen:true}],
+    '/mosaic/':[{selector:'#s-home',screen:true}],
     '/breath/':[{selector:'#s-home',screen:true}],
     '/kasina/':[{selector:'#s-home',screen:true}],
     '/see/':[{selector:'#s-home',screen:true}],
     '/field/':[{selector:'#s-home',screen:true}],
     '/resonance/':[{selector:'#s-home',screen:true}],
-    '/steady/':[{selector:'.container',at:'start'}],
-    '/flux-notes/':[{selector:'.topbar',at:'before'}],
+    '/breathing-room/':[{selector:'.container',at:'start'}],
+    '/thread/':[{selector:'.topbar',at:'before'}],
     '/threshold/':[{selector:'#landing',scroll:true}],
     '/clear-path/':[{selector:'#main',at:'start'}],
     '/harmonic_compass/':[{selector:'.workspace',at:'start'}],
