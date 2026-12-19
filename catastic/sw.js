@@ -1,7 +1,7 @@
-const CACHE_NAME = "catastic-v12";
+const CACHE_NAME = "catastic-v13";
 const ownMatch=request=>caches.open(CACHE_NAME).then(cache=>cache.match(request));
 const SCOPE = self.registration.scope;
-const CORE_ASSETS=[SCOPE,'classic.html','manifest.webmanifest','assets/index-CLYIcHqx.js','assets/index-DjQk9Ktd.css','/assets/tool-context.css?v=20260907-r2','/assets/tool-context.js?v=20260907-r2',...["index.html", "manifest.webmanifest?v=12", "pocket.png", "catastic-icon.svg", "studio.css?v=12", "paintplus.css?v=12", "voice.css?v=12", "places.css?v=12", "family.css?v=12", "dress.css?v=12", "studio.js?v=12", "portrait.js?v=12", "fur.js?v=12", "painter.js?v=12", "family.js?v=12", "voice.js?v=12", "dress.js?v=12", "places.js?v=12", "cat0.webp", "cat16.webp", "cat1.webp", "cat2.webp", "cat3.webp", "bg0.webp", "bg1.webp", "bg2.webp", "bg3.webp"]];
+const CORE_ASSETS=[SCOPE,'classic.html','manifest.webmanifest','assets/index-CLYIcHqx.js','assets/index-DjQk9Ktd.css','/assets/tool-context.css?v=20260907-r2','/assets/tool-context.js?v=20260907-r2',...["index.html", "manifest.webmanifest?v=13", "pocket.png", "catastic-icon.svg", "studio.css?v=13", "paintplus.css?v=13", "voice.css?v=13", "places.css?v=13", "family.css?v=13", "dress.css?v=13", "studio.js?v=13", "portrait.js?v=13", "fur.js?v=13", "painter.js?v=13", "family.js?v=13", "voice.js?v=13", "dress.js?v=13", "places.js?v=13", "kiki.webp", "luna.webp", "cat0.webp", "cat16.webp", "cat1.webp", "cat2.webp", "cat3.webp", "bg0.webp", "bg1.webp", "bg2.webp", "bg3.webp"]];
 self.addEventListener("install", (event) => {
   event.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.addAll(CORE_ASSETS)));
   self.skipWaiting();

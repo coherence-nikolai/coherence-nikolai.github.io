@@ -1,5 +1,5 @@
-import {paintFur} from './fur.js?v=12'
-import {dressArt} from './dress.js?v=12'
+import {paintFur} from './fur.js?v=13'
+import {dressArt} from './dress.js?v=13'
 // Landmark coordinates on each 600px portrait.
 const faces=[
  [[341,174],[418,164],383,293],
@@ -28,11 +28,12 @@ const faces=[
  [[283,154],[361,153],324,265],[[280,159],[364,158],324,270],
  [[319,156],[396,157],358,271],[[310,159],[391,157],352,273],
  [[300,166],[379,165],341,279],[[287,155],[365,152],326,267],
- [[325,166],[404,164],365,282],[[309,159],[385,157],349,272]
+ [[325,166],[404,164],365,282],[[309,159],[385,157],349,272],
+ [[342,174],[414,173],380,287],[[354,174],[425,173],391,287]
 ]
 // Separate nose heights account for flatter faces and longer muzzles.
 const noseY=[199,203,205,205,209,206,195,193,212,204,205,198,209,207,171,201,207,213,195,197,
- 218,214,215,214,205,207,204,208,201,201,201,191,201,199,194,191,215,211,209,212,204,203,202,202,203,205,209,199,209,203]
+ 218,214,215,214,205,207,204,208,201,201,201,191,201,199,194,191,215,211,209,212,204,203,202,202,203,205,209,199,209,203,213,213]
 function landmarks(c){
  const [l,r,x,y]=faces[c.coat],k=[1,.93,.86][c.age]||1
  return [[x+(l[0]-x)*k,l[1]],[x+(r[0]-x)*k,r[1]],x,y]
@@ -153,8 +154,9 @@ function decorate(c,img){
  }
  return p.canvas
 }
+export const coatFile=i=>i===50?'kiki.webp':i===51?'luna.webp':'cat'+i+'.webp'
 export async function cutout(c){
- const img=await load('cat'+c.coat+'.webp')
+ const img=await load(coatFile(c.coat))
  return dressArt(decorate(c,img),c,landmarks(c))
 }
 let callingAt=-10000,voiceLength=0
@@ -233,7 +235,7 @@ export async function portrait(canvas,c,animate=false){
   if(ms-last>=40){
    last=ms;p.drawImage(base.canvas,0,0,canvas.width,canvas.height)
    p.save();p.scale(canvas.width/900,canvas.height/900)
-   p.translate(c.coat%2?96:22,37);p.scale(1.35,1.35)
+   p.translate(c.coat<50&&c.coat%2?96:22,37);p.scale(1.35,1.35)
    if(c.still)p.drawImage(art,0,0);else puppet(p,art,c,ms?ms/1000+2:2,gaze,ms);p.restore()
   }
   if(animate&&(!ms||canvas.isConnected))requestAnimationFrame(frame)
@@ -243,5 +245,5 @@ export async function portrait(canvas,c,animate=false){
 async function decodePhoto(src){const i=new Image();i.src=src;await i.decode();return i}
 
 export function paintGeometry(c){
- return {x:faces[c.coat][2],offset:c.coat%2?96:22}
+ return {x:faces[c.coat][2],offset:c.coat<50&&c.coat%2?96:22}
 }

@@ -134,8 +134,8 @@ export async function familyView(view,container,c,api){
   const pool=[...cats]
   if(pool.length<2){
    const sample=(name,coat,eye,scene)=>({...api.newCat(),name,coat,eye,right:eye,scene,id:id(),fur:coat===16?1:0})
-   if(!pool.length)pool.push(sample('Mango',0,3,0))
-   pool.push(pool[0].coat===16?sample('Mango',0,3,0):sample('Luna',16,1,1))
+   if(!pool.length)pool.push(sample('Kiki',50,0,0))
+   pool.push(pool[0].coat===51?sample('Kiki',50,0,0):sample('Luna',51,0,1))
   }
   const chosen=[0,1],head=block('faLab'),book=block('faPage'),tree=block('faPair'),results=block('faResults')
   head.append(tree,book);body.append(head,results)

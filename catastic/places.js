@@ -15,7 +15,7 @@ function arrange(d){
  d.cats.forEach((t,j)=>Object.assign(t,{x:(j+.5)*100/n,y:95,size:Math.round(Math.min(86,126/n))}))
 }
 function geometry(w,h,t){
- const size=t.size*Math.min(w,h)/100,centre=t.cat.coat%2?.515:.57
+ const size=t.size*Math.min(w,h)/100,centre=t.cat.coat<50&&t.cat.coat%2?.515:.57
  return {x:t.x*w/100-size*(t.flip?1-centre:centre),y:t.y*h/100-size,size}
 }
 const surface=(w,h)=>Object.assign(document.createElement('canvas'),{width:w,height:h})

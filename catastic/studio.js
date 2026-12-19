@@ -1,19 +1,20 @@
-import {portrait,eyes,tones,surface,bg,cutout} from './portrait.js?v=12'
-import {painterPanel,paintClick,bindBrush,safePaint} from './painter.js?v=12'
-import {dressPanel,bindDress,safeOutfit} from './dress.js?v=12'
-import {voicePanel,bindVoice,stopVoice,isMuted,toggleMute,playCat,safeVoice} from './voice.js?v=12'
-import {familyView} from './family.js?v=12'
-import {placesView,confirmLeavePhoto} from './places.js?v=12'
+import {coatFile,portrait,eyes,tones,surface,bg,cutout} from './portrait.js?v=13'
+import {painterPanel,paintClick,bindBrush,safePaint} from './painter.js?v=13'
+import {dressPanel,bindDress,safeOutfit} from './dress.js?v=13'
+import {voicePanel,bindVoice,stopVoice,isMuted,toggleMute,playCat,safeVoice} from './voice.js?v=13'
+import {familyView} from './family.js?v=13'
+import {placesView,confirmLeavePhoto} from './places.js?v=13'
 const $=s=>document.querySelector(s)
-const names=['Ginger tabby','Silver tabby','Tuxedo','Calico','Siamese','Midnight','Snow white','Bengal','Maine Coon','British Shorthair','Tortoiseshell','Ragdoll','Sphynx','Abyssinian','Persian','Turkish Van','Tan Birman','Norwegian Forest','Egyptian Mau','Devon Rex']
-const order=[0,16,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,17,18,19]
+const names=['Ginger tabby','Silver tabby','Tuxedo','Calico','Siamese','Midnight','Snow white','Bengal','Maine Coon','British Shorthair','Tortoiseshell','Ragdoll','Sphynx','Abyssinian','Persian','Turkish Van','Seal Birman','Norwegian Forest','Egyptian Mau','Devon Rex']
+const order=[0,50,51,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,17,18,19]
 names.push('Russian blue','Cream tabby','Sable','Blue point','Ginger cloud','Snowshoe','Black smoke','Lilac point','Cinnamon tabby','Inky fluff','Apricot bib','White oriental','Dilute calico','Blue bicolour','Golden shaded','Silver chinchilla','Panther','Seal point','Ticked tabby','Flame point','Slate tuxedo','Savannah','Odd-eyed snow','Chocolate','Piebald','Champagne','Tortie bib','Mackerel','Forest brown','Blue mist')
 for(let i=20;i<names.length;i++)order.push(i)
+names.push('Kiki — Tan Birman','Luna — Black smoke')
 const scenes=['Window seat','Garden','Beach','Fireside','My photo']
 scenes.push('Blue Mountains','Snowy pines','Native garden','Autumn','Island','Cream sofa','Pink blanket','Library','Christmas','Verandah','Cherry blossoms','Lakeside','Lavender','Rainy lane','Waterfall','Golden Age','Mushroom forest','Pink clouds','Moon castle','Starship','Rose garden','Meadow','Kyoto garden','Sunrise','City lights','Honey studio')
 const tabs=['Coat','Shape','Eyes','Scene']
 const iris=['Natural','Blue','Green','Amber','Lilac']
-const fresh=()=>({id:crypto.randomUUID(),name:'Mango',breed:'',age:0,build:0,pupil:0,nose:0,coat:0,eye:0,right:0,tone:0,ear:0,tail:0,fur:0,tint:'',pattern:0,ink:'#42241c',extra:0,scene:0,stars:0,energy:3})
+const fresh=()=>({id:crypto.randomUUID(),name:'Kiki',breed:'',age:0,build:0,pupil:0,nose:0,coat:50,eye:0,right:0,tone:0,ear:0,tail:0,fur:0,tint:'',pattern:0,ink:'#42241c',extra:0,scene:0,stars:0,energy:3})
 let c=fresh(),view='Studio',tab='Coat',page=0,motion=!matchMedia('(prefers-reduced-motion: reduce)').matches
 const esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;')
 const title=()=>c.name.trim()||'Mystery Whiskers'
@@ -73,7 +74,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)flush()})
 function clean(row){
  const out=fresh()
  if(!Number.isInteger(row.coat)||row.coat<0||row.coat>=names.length)throw Error('Unknown kitten style.')
- for(const [k,v] of Object.entries({coat:49,age:2,build:2,pupil:2,nose:2,eye:4,right:4,tone:3,ear:3,tail:3,fur:2,pattern:3,extra:3,scene:30,energy:5,stars:1e9,date:1e15})){
+ for(const [k,v] of Object.entries({coat:names.length-1,age:2,build:2,pupil:2,nose:2,eye:4,right:4,tone:3,ear:3,tail:3,fur:2,pattern:3,extra:3,scene:30,energy:5,stars:1e9,date:1e15})){
   if(Number.isInteger(row[k])&&row[k]>=0&&row[k]<=v)out[k]=row[k]
  }
  for(const k of ['name','breed','personality'])if(typeof row[k]==='string')out[k]=row[k].slice(0,32)
@@ -111,8 +112,8 @@ const api={names,scenes,newCat:fresh,put,all:()=>storage('getAll'),clean,edit,sh
 function show(to){flush();view=to;render();window.scrollTo(0,0)}
 function controls(){
  if(tab==='Coat')return `<div class="pages"><h3>Choose your cat</h3>${btn('‹','prev')} ${page+1} / 13 ${btn('›','next')}</div>
- <div class="tiles">${order.slice(page*4,page*4+4).map(i=>btn('<img alt="" src="cat'+i+'.webp">'+names[i],'coat:'+i,c.coat===i)).join('')}</div>
- <div class="row jump">${btn('All 50 styles','browse')}${btn('Tan Birman','coat:16',c.coat===16)}</div>`+
+ <div class="tiles">${order.slice(page*4,page*4+4).map(i=>btn('<img alt="" src="'+coatFile(i)+'">'+names[i],'coat:'+i,c.coat===i)).join('')}</div>
+ <div class="row jump">${btn('All 52 styles','browse')}${btn('Kiki','coat:50',c.coat===50)}${btn('Luna','coat:51',c.coat===51)}</div>`+
  group('Coat colour','tone',tones)+`<div class="row"><label class="colour">Custom tint <input type="color" data-key="tint" value="${c.tint||'#e89255'}"></label>${btn('Clear tint','clear')}</div>`+group('Age','age',['Kitten','Teen','Adult'])
  if(tab==='Shape')return group('Ears','ear',['Natural','Wide','Upright','Short'])+group('Tail','tail',['Natural','Short','Long','Lifted'])+group('Fur volume','fur',['Natural','Fluffy','Sleek'])+group('Build','build',['Natural','Slender','Stocky'])+group('Nose','nose',['Natural','Pink','Brown'])
  if(tab==='Eyes')return ['eye','right'].map((key,k)=>group(k?'Right of picture':'Left of picture',key,iris.map((v,i)=>'<i style="--iris:'+(eyes[i]||'tan')+'"></i>'+v))).join('')+btn('Match both eyes','match')+group('Pupils','pupil',['Natural','Narrow','Round'])
@@ -231,8 +232,8 @@ function settings(){
 async function pack(){
  const status=$('#packStatus')
  try{
-  const store=await caches.open('catastic-v12')
-  const files=[...names.map((_,i)=>'cat'+i+'.webp'),...scenes.map((_,i)=>i===4?'':'bg'+i+'.webp').filter(Boolean),...Array.from({length:20},(_,i)=>'acc'+i+'.webp')]
+  const store=await caches.open('catastic-v13')
+  const files=[...names.map((_,i)=>coatFile(i)),...scenes.map((_,i)=>i===4?'':'bg'+i+'.webp').filter(Boolean),...Array.from({length:20},(_,i)=>'acc'+i+'.webp')]
   for(let i=0;i<files.length;i+=4){
    status.textContent='Saving '+i+' of '+files.length+'…'
    await Promise.all(files.slice(i,i+4).map(async file=>{if(!await store.match(file))await store.add(file)}))
@@ -254,7 +255,7 @@ document.addEventListener('click',async e=>{
   return
  }
  if(act==='browse'){
-  popup('<h2>Choose a starting cat</h2><div class="tiles allCats">'+order.map(i=>btn('<img loading="lazy" alt="" src="cat'+i+'.webp">'+names[i],'coat:'+i,c.coat===i)).join('')+'</div>');return
+  popup('<h2>Choose a starting cat</h2><div class="tiles allCats">'+order.map(i=>btn('<img loading="lazy" alt="" src="'+coatFile(i)+'">'+names[i],'coat:'+i,c.coat===i)).join('')+'</div>');return
  }
  if(act==='menu')return settings()
  if(act==='pack')return pack()
@@ -274,7 +275,7 @@ document.addEventListener('click',async e=>{
  if(act==='new')return edit(fresh())
  if(act==='surprise'){
   const r=m=>Math.floor(Math.random()*m)
-  const next={...fresh(),name:['Pepper','Milo','Mochi','Luna','Pip','Nori'][r(6)],coat:r(50),extra:r(4),scene:r(4),ear:r(4),tail:r(4),eye:r(5)}
+  const next={...fresh(),name:['Pepper','Milo','Mochi','Luna','Pip','Nori'][r(6)],coat:r(names.length),extra:r(4),scene:r(4),ear:r(4),tail:r(4),eye:r(5)}
   next.right=next.eye;return edit(next)
  }
  if(act==='paint'||Object.hasOwn(tools,act)||Object.hasOwn(sections,act)||act==='Card'){
@@ -289,7 +290,9 @@ document.addEventListener('click',async e=>{
   if(act==='match')c.right=c.eye
   else if(act==='clear')c.tint=''
   else if(value!==undefined&&Object.hasOwn(c,act)){
-   if(act==='coat'){b.closest('dialog')?.close();page=Math.floor(order.indexOf(n)/4)}
+   if(act==='coat'){b.closest('dialog')?.close();page=Math.floor(order.indexOf(n)/4)
+    if(!c.date&&((c.coat===50&&c.name==='Kiki')||(c.coat===51&&c.name==='Luna')||(c.coat===0&&c.name==='Mango')))c.name=n===50?'Kiki':n===51?'Luna':'Mango'
+   }
    c[act]=n
   }else return
   changed();draw()
