@@ -6,7 +6,7 @@ const rand=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296);
 const dust=Array.from({length:1700},()=>[rand(),rand()-.5,rand(),rand(),rand(),rand()]);
 const filaments=Array.from({length:86},(_,j)=>[j/85-.5,rand(),rand(),rand()]);
 const stars=dust.slice(0,620),sparks=dust.slice(0,950);
-const sprites=['#fc7133','#7a58ff','#ffca78','#c29aff','#fff4db','#60aaff'].map(col=>{
+const sprites=['#ff7018','#9945ff','#ffca78','#c29aff','#fff4db','#60aaff'].map(col=>{
  let q=document.createElement('canvas');q.width=q.height=150;let a=q.getContext('2d'),g=a.createRadialGradient(75,75,0,75,75,75);
  for(let [p,s] of [[0,'ff'],[.13,'ce'],[.32,'77'],[.6,'25'],[1,'00']])g.addColorStop(p,col+s);
  a.fillStyle=g;a.fillRect(0,0,150,150);return q
@@ -21,8 +21,16 @@ function mix(x,y,f){return x+(y-x)*f}
 function tint(a,b,f){return 'rgb('+a.map((v,i)=>Math.round(mix(v,b[i],f))).join(',')+')'}
 function draw(time){
  const n=Math.min(2,Math.floor(time/12.4)),t=time-12.4*n;
- const b=ease(0,5,t)-ease(6.2,11.7,t),theta=time*.44,twine=ease(7,17,time),nest=ease(20,30,time),gold=ease(24,35.6,time),fuse=ease(30.5,36.4,time),soft=ease(34,37.2,time);
- const c=ctx,dx=el.width/390,dy=Math.min(dx,el.height/742);
+ const b=ease(0,5,t)-ease(6.2,11.7,t),theta=time*.44,twine=ease(7,17,time),nest=ease(20,30,time),gold=0,fuse=ease(30.5,36.4,time),soft=ease(34,37.2,time);
+ // Both words travel on their own strand. They settle as a pair for Hold.
+ const meet=ease(2,5,t)*(1-ease(6.2,10,t));
+ const together=meet+(1-meet)*ease(30.9,35.9,time);
+ const anchors=[-1,1].map(sign=>{
+   const x=sign*(78+10*sin(.9*time+sign))*(1-.65*together);
+   const y=sign*mix(55+16*b+9*sin(time*.81+sign),30,together);
+   return [x,y]
+ });
+ const c=ctx,dx=el.width/390,dy=Math.min(dx,el.height/790);
  c.setTransform(dx,0,0,dy,el.width/2,el.height/2);c.globalCompositeOperation='source-over';c.globalAlpha=1;c.fillStyle='#0a0915';c.fillRect(-196,-1600,392,3200);c.globalCompositeOperation='lighter';
  glow(0,0,295,1,.09*(1-gold));glow(0,0,260,2,.06+.09*gold);
  for(let [i,j,z,a,h,k] of stars){
@@ -42,16 +50,33 @@ function draw(time){
   const amp=44+65*b;
   let x0=238*v,y0=sign*amp*(.82*sin(a)+.17*sin(2*a-theta+k*.35))+lateral;
   const rad=(87+53*b)*(1-.43*fuse)+lateral*.83+6*sin(3*s+sign*phase)*(1-fuse);
-  const orbitX=rad*sin(ang)-sign*32*(1-fuse);
+  const orbitX=rad*.84*sin(ang)+sign*(49-16*fuse);
   const orbitY=rad*cos(ang)*(1-.18*(1-fuse));
   const petal=sign*(.64+.25*b)*(86+48*b)*sin(2*s+sign*.36*sin(theta))+lateral;
   const x1=(139+24*b)*sin(s)+lateral*.37*cos(s)+sign*10*cos(2*s+phase);
   const y1=petal+sign*15*sin(s+theta);
   let x=mix(x0,mix(x1,orbitX,nest),loop),y=mix(y0,mix(y1,orbitY,nest),loop);
   let perspective=1+.095*depth;
-  return [x*perspective,y*perspective,depth]
+  x*=perspective;y*=perspective;
+  // Guide a short section of each sheet to its moving text, retaining the twist.
+  const offset=1-Math.abs(1-Math.abs(v-knots[k]));
+  const weight=exp(-offset*offset/(.033+.083*nest));
+  return [x+weight*shifts[k][0],y+weight*shifts[k][1],depth]
  }
- const bright=1-.30*loop-.41*fuse;
+ const shifts=[[0,0],[0,0]],knots=[-.23,.23];
+ for(let k=0;k<2;k++){
+  const sign=k?1:-1;
+  let [ax,ay]=anchors[k];
+  let angle=Math.atan2((ax-sign*(49-16*fuse))/.84,ay/(.82+.18*fuse));
+  let target=(angle-sign*turn*.35)/PI;
+  if(k===0 && angle>0)target-=2;
+  knots[k]=mix(knots[k],target,nest);
+  while(knots[k]>1)knots[k]-=2;
+  while(knots[k]< -1)knots[k]+=2;
+  let point=pos(knots[k],k,0,.5);
+  shifts[k]=anchors[k].map((v,i)=>v-point[i]);
+ }
+ const bright=1-.28*loop-.22*fuse;
  for(let k=0;k<2;k++){
   for(let j=0;j<73;j++){
    let [x,y,z]=pos(2*j/73-1,k,0,.5);
@@ -59,7 +84,7 @@ function draw(time){
   }
  }
  for(let k of [0,1]){
-  const col=[tint(k?[98,102,255]:[255,84,23],[246,153,51],gold),tint(k?[160,93,255]:[255,151,45],[255,204,100],gold),tint(k?[213,197,255]:[255,222,142],[255,244,204],gold)];
+  const col=[tint(k?[125,58,255]:[255,84,13],[246,153,51],gold),tint(k?[168,72,255]:[255,126,22],[255,204,100],gold),tint(k?[212,167,255]:[255,198,98],[255,244,204],gold)];
   for(let [p,q,a,h] of filaments){
    let strong=a>.89;
    c.beginPath();
@@ -85,15 +110,17 @@ function draw(time){
    glow(x,y,20,k,.56*vis*(1-gold));glow(x,y,9,2,vis*gold);glow(x,y,4,4,vis*.9)
   }
  }
- const light=.1+.33*twine+.55*fuse;
- glow(0,0,88,2,light*.48);glow(0,0,33,2,light*.69);glow(0,0,16,4,light*.88);glow(0,0,66,4,light*.45,.035);
- for(let [i,p,z,a,h,q] of sparks){
-  let r=14+z*z*135*(1-.84*fuse)+soft*105*h,ang=T*a+time*(.14+i*.15);
-  glow(r*cos(ang),r*sin(ang),.45+2.6*q*q,2,light*(.2+.5*h)*(.58+.42*sin(ang+turn)))
+ const light=.12+.18*twine+.43*together+.22*fuse;
+ glow(0,0,45,2,light*.38);glow(0,0,21,2,light*.55);glow(0,0,9,4,light*.85);
+ glow(0,0,33,4,light*.32,.05);
+ if(!el.hidden){
+  const labels=document.querySelectorAll('.threadWord');
+  labels.forEach((label,k)=>{
+   const [x,y]=anchors[k];
+   label.style.transform='translate(-50%,-50%) translate('+x*el.clientWidth/390+'px,'+y*Math.min(el.clientWidth/390,el.clientHeight/790)+'px)';
+  });
  }
- glow(0,0,115,2,.27*fuse);glow(0,0,31,4,.51*fuse);
 }
-
 let last=-Infinity;
 function reset(){resize();last=-Infinity}
 function show(ms,staticMode){
@@ -221,7 +248,18 @@ function startStep(n){
  step=n;render();window.scrollTo(0,0);
 }
 const chooseIds=[0,5,10,15,6,20],tileColors=['#ffd2ad','#ccc8ff','#b4dfd4','#f9bdce','#f4dc86','#bddbf3'];
+function placeWords(){
+ const words=[feeling(),quality()||truth].filter(Boolean);
+ const layer=document.createElement('div');layer.id='threadWords';
+ if(words.some(v=>v.length>16)||small||large)layer.className='extended';
+ words.forEach((word,k)=>{
+  const label=document.createElement('span');
+  label.className='threadWord';label.textContent=word;layer.append(label)
+ });
+ document.body.append(layer)
+}
 function render(){
+ $('#threadWords')?.remove();
  stopMic();cancelAnimationFrame(frame);stamp=null;layout();
  let title=tr('What are you <br><em>holding</em> right now?','¿Qué estás <br><em>sosteniendo</em> ahora?'),kicker='<div class="kicker">0'+(number()+1)+' &nbsp; / &nbsp; '+phases()[number()]+'</div>',html='';
  switch(step){
@@ -236,7 +274,7 @@ function render(){
  case 5:
  html=kicker+'<h1>'+tr('What would help?','¿Qué te ayudaría?')+'</h1><p>'+tr('Choose a quality to breathe with, or skip.','Elige una cualidad para acompañar la respiración o continúa sin elegir.')+'</p><div class="qualities">'+FREQUENCIES[lang].map((v,i)=>act('tone:'+i,v.name)).join('')+'</div><p id="hint">'+(tone<0?'':FREQUENCIES[lang][tone].hint)+'</p>'+next(tr('Begin breathing','Comenzar a respirar'))+act('skip',tr('Skip breathing','Omitir respiración'));break;
  case 6:
- html='<div class="kicker" id="count"></div><h1 aria-live="polite"></h1><div class="lower"><p>'+safe(quality()||tr('Follow your own pace.','Sigue tu propio ritmo.'))+'</p><div class="row">'+act('pause',paused?tr('Resume','Reanudar'):tr('Pause','Pausa'),'zone')+act('skip',tr('Skip','Omitir'))+'</div></div>';break;
+ html='<div class="kicker" id="count"></div><h1 aria-live="polite"></h1><div class="lower"><p>'+(quality()||truth?tr('Hold both together in your mind.','Mantén ambas experiencias juntas en la mente.'):tr('Keep this feeling in mind.','Mantén esta sensación en la mente.'))+'</p><div class="row">'+act('pause',paused?tr('Resume','Reanudar'):tr('Pause','Pausa'),'zone')+act('skip',tr('Skip','Omitir'))+'</div></div>';break;
  case 7:
  html=kicker+'<h1>'+(truth?tr('Both can be true.','Ambas pueden ser ciertas.'):tr('Room for what’s here.','Espacio para lo que hay.'))+'</h1><p>'+tr('What do you notice now?','¿Qué notas ahora?')+'</p><div class="circles">'+[feeling(),truth||quality()||tr('Still open','Sigue abierto')].map(v=>'<div><span class="'+(v.length>40?'long':'')+'">'+safe(v)+'</span></div>').join('')+'</div>'+next(tr('Reflect','Reflexionar'))+act('edit',tr('Change my words','Cambiar mis palabras'));break;
  case 8:
@@ -252,7 +290,7 @@ function render(){
  let input=$('textarea');input.oninput=()=>{if(step===4)truth=input.value;else note=input.value};
  if(window.SpeechRecognition||window.webkitSpeechRecognition){input.insertAdjacentHTML('afterend',act('speak',tr('Dictate','Dictar'),'voice'))}
  }
- paintScreen();if(step===6)tick(performance.now());
+ if(step===6)placeWords();paintScreen();if(step===6)tick(performance.now());
  if(!dialog.open){main.tabIndex=-1;main.focus({preventScroll:true})}
 }
 function markTone(){document.querySelectorAll('.qualities button').forEach((b,i)=>b.setAttribute('aria-pressed',i===tone))}
