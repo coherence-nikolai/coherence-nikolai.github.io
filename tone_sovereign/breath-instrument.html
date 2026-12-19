@@ -26,8 +26,9 @@
     }
     #label {
       max-width: min(82vw, 380px);
-      margin-bottom: 8px;
-      color: rgba(216,178,118,.72);
+      margin-bottom: 5px;
+      text-shadow: 0 1px 5px #000, 0 0 9px #000;
+      color: rgba(242,210,158,.96);
       font: 400 clamp(15px,3.7vw,22px) -apple-system, BlinkMacSystemFont, sans-serif;
       letter-spacing: .16em;
       line-height: 1.35;
@@ -36,7 +37,7 @@
     }
     #count {
       color: rgba(255,253,248,.76);
-      font: 200 clamp(72px,18vw,110px) -apple-system, BlinkMacSystemFont, sans-serif;
+      font: 200 clamp(36px,14vmin,96px) -apple-system, BlinkMacSystemFont, sans-serif;
       font-variant-numeric: tabular-nums;
       line-height: 1;
     }
@@ -116,7 +117,7 @@
 
     const PATTERNS = {
       physiological: { style: "fluid", phases: [
-        { l: "inhale", d: 2, t: "in", s: .90 },
+        { l: "inhale", d: 2, t: "in", s: .68 },
         { l: "inhale again", d: 1.5, t: "in2", s: .98 },
         { l: "exhale", d: 6, t: "out", s: .15 }
       ] },
@@ -166,19 +167,10 @@
     const cream = "255,253,248";
     const cycleDuration = cur.phases.reduce((sum, phase) => sum + phase.d, 0);
     const initialElapsed = Math.max(0, Number(params.get("elapsed")) || 0) % cycleDuration;
+    const loadedAt = performance.now();
     let phaseIdx = 0;
-    let phaseStart = 0;
-    let phaseProgress = 0;
-    let phaseEntryR = .15;
-    let phaseFromR = .15;
-    let holdTarget = null;
-    let orbR = .15;
-    let orbTarget = .5;
-    let sineT = 0;
+    let orbR = .52;
     let lightAngle = 0;
-    let shockR = 0;
-    let shockA = 0;
-    let lastDraw = 0;
     const mist = Array.from({ length: 82 }, () => ({
       x: (Math.random() * 2 - 1) * .8,
       y: (Math.random() * 2 - 1) * .8,
@@ -201,65 +193,35 @@
       });
     }
 
-    function alignElapsed(elapsed) {
-      const position = ((elapsed % cycleDuration) + cycleDuration) % cycleDuration;
-      let cursor = 0;
-      let previousScale = cur.phases[cur.phases.length - 1].s;
-      for (let index = 0; index < cur.phases.length; index += 1) {
-        const phase = cur.phases[index];
-        if (position < cursor + phase.d || index === cur.phases.length - 1) {
-          phaseIdx = index;
-          phaseProgress = Math.max(0, Math.min(1, (position - cursor) / phase.d));
-          phaseEntryR = previousScale;
-          phaseFromR = previousScale;
-          orbR = previousScale;
-          orbTarget = phase.s;
-          phaseStart = performance.now() - Math.max(0, position - cursor) * 1000;
-          return;
-        }
-        cursor += phase.d;
-        previousScale = phase.s;
+    // Standalone preview only. In Stabilise the parent owns phase and time.
+    function previewFrame(ts) {
+      let offset = (initialElapsed + Math.max(0, ts - loadedAt) / 1000) % cycleDuration;
+      for (let index = 0; index < cur.phases.length; index++) {
+        if (offset < cur.phases[index].d) return {index, secondsIntoPhase: offset};
+        offset -= cur.phases[index].d;
       }
-    }
-
-    function enterPhase(ts, entryR = orbR) {
-      phaseEntryR = entryR;
-      phaseFromR = entryR;
-      holdTarget = null;
-      const phase = cur.phases[phaseIdx];
-      if (key === "physiological" && phase.t === "in2") {
-        shockR = 0;
-        shockA = .75;
-      }
+      return {index: 0, secondsIntoPhase: 0};
     }
 
     function updatePhase(ts) {
-      let phase = cur.phases[phaseIdx];
-      let elapsed = (ts - phaseStart) / 1000;
-      while (elapsed >= phase.d) {
-        const finishedTarget = phase.s;
-        phaseStart += phase.d * 1000;
-        phaseIdx = (phaseIdx + 1) % cur.phases.length;
-        orbR = finishedTarget;
-        enterPhase(ts, finishedTarget);
-        phase = cur.phases[phaseIdx];
-        elapsed = (ts - phaseStart) / 1000;
-      }
-      phaseProgress = Math.max(0, Math.min(1, elapsed / phase.d));
-      label.textContent = labels[phase.l] || phase.l;
+      const frame = window.frameElement?.currentBreathFrame?.() ?? previewFrame(ts);
+      phaseIdx = frame.index;
+      const phase = cur.phases[phaseIdx];
+      const duration = frame.phase?.duration ?? phase.d;
+      const progress = frame.secondsIntoPhase / duration;
+      const from = cur.phases[(phaseIdx + cur.phases.length - 1) % cur.phases.length].s;
+      const text = labels[phase.l] || phase.l;
+      const seconds = cur.free ? "" : String(Math.max(1, Math.ceil(duration - frame.secondsIntoPhase)));
+      if (label.textContent !== text) label.textContent = text;
+      if (count.textContent !== seconds) count.textContent = seconds;
       if (cur.free) {
-        count.textContent = "";
-        orbTarget = phase.s + Math.sin(ts * .00045) * .09 + Math.sin(ts * .00027) * .04;
-      } else {
-        count.textContent = Math.max(1, Math.ceil(phase.d - elapsed));
-        if (phase.t.startsWith("hold")) {
-          if (holdTarget === null) holdTarget = phaseEntryR;
-          orbTarget = holdTarget;
-        } else {
-          orbTarget = phase.s;
-        }
-        [...dots.children].forEach((dot, index) => dot.classList.toggle("active", index === phaseIdx));
+        orbR = .52;
+        return;
       }
+      [...dots.children].forEach((dot, index) => dot.classList.toggle("active", index === phaseIdx));
+      // No independent oscillation. Both holds retain the preceding endpoint.
+      orbR = reduceMotion ? .58 : from + (phase.s - from) * ease(progress);
+      lightAngle = reduceMotion ? 0 : orbR * 2;
     }
 
     const ease = value => .5 - Math.cos(Math.max(0, Math.min(1, value)) * Math.PI) * .5;
@@ -272,11 +234,10 @@
       X.fillRect(0, 0, W, H);
     }
 
-    function drawFluid(cx, cy, radius, holding = false) {
+    function drawFluid(cx, cy, radius) {
       fillGlow(cx, cy, radius * 1.7, .28 * orbR + .08);
       for (let index = 0; index < 4; index += 1) {
-        const drift = holding ? 0 : Math.sin(sineT * .6 + index * .7) * 4;
-        const ringRadius = radius * (1 + index * .22) + drift;
+        const ringRadius = radius * (1 + index * .22);
         X.beginPath();
         X.arc(cx, cy, ringRadius, 0, Math.PI * 2);
         X.strokeStyle = `rgba(${rgb},${.52 - index * .11})`;
@@ -295,10 +256,9 @@
     }
 
     function drawCoherent(cx, cy, radius) {
-      const wave = Math.sin(sineT) * .07;
-      fillGlow(cx, cy, radius * (1 + wave) * 1.8, .30 * orbR + .08);
+      fillGlow(cx, cy, radius * 1.8, .30 * orbR + .08);
       for (let index = 0; index < 5; index += 1) {
-        const ringRadius = radius * (1 + index * .20 + Math.sin(sineT - index * .45) * .065);
+        const ringRadius = radius * (1 + index * .20);
         X.beginPath();
         X.arc(cx, cy, ringRadius, 0, Math.PI * 2);
         X.strokeStyle = `rgba(${rgb},${.55 - index * .10})`;
@@ -394,53 +354,22 @@
 
     function draw(ts) {
       requestAnimationFrame(draw);
-      if (reduceMotion && ts - lastDraw < 250) return;
-      lastDraw = ts;
       updatePhase(ts);
-      const phase = cur.phases[phaseIdx];
-      const holding = !cur.free && phase.t.startsWith("hold");
-      if (reduceMotion) {
-        sineT = 0;
-        lightAngle = 0;
-        orbR = cur.free ? .52 : .58;
-        shockA = 0;
-      } else if (cur.free) {
-        sineT += .018;
-        lightAngle += .002;
-        orbR += (orbTarget - orbR) * .025;
-      } else if (holding) {
-        orbR = orbTarget;
-        lightAngle += .001;
-      } else {
-        sineT += cur.style === "fire" ? .072 : .038;
-        lightAngle += .005;
-        orbR = phaseFromR + (orbTarget - phaseFromR) * ease(phaseProgress);
-      }
+      const holding = cur.phases[phaseIdx].t.startsWith("hold");
       X.clearRect(0, 0, W, H);
       const cx = W / 2;
       const cy = H / 2;
-      const maxRadius = Math.min(W, H) * .44;
-      const radius = maxRadius * orbR;
+      // Fit the outermost ring even at the deepest inhale.
+      const maxRadius = Math.min(W, H) * .285;
+      const radius = maxRadius * (.38 + .62 * orbR);
       if (cur.free) drawAnapana(cx, cy);
       else if (cur.style === "box") drawBox(cx, cy, radius, holding);
       else if (cur.style === "coherent") drawCoherent(cx, cy, radius);
-      else drawFluid(cx, cy, radius, holding);
-      if (key === "physiological" && !reduceMotion) {
-        shockR += 3;
-        shockA = Math.max(0, shockA - .022);
-        if (shockA > .02) {
-          X.beginPath();
-          X.arc(cx, cy, shockR, 0, Math.PI * 2);
-          X.strokeStyle = `rgba(${rgb},${shockA})`;
-          X.lineWidth = 4;
-          X.stroke();
-        }
-      }
+      else drawFluid(cx, cy, radius);
     }
 
     document.body.classList.toggle("reduce-motion", reduceMotion);
     drawDots();
-    alignElapsed(initialElapsed);
     requestAnimationFrame(draw);
   </script>
 </body>

@@ -1537,6 +1537,13 @@ function render() {
   const spectrum = currentSpectrum();
   const interfaceMode = currentInterfaceMode();
   app.innerHTML = `<div class="app-shell spectrum-${spectrum.name} interface-${interfaceMode}" style="--section-color:${spectrum.color}">${state.view==="home" ? "" : renderWebsiteContext()}${(renderers[state.view] || renderHome)()}</div>`;
+  // Read the same practice clock even when the instrument loads late or resumes.
+  const guide = app.querySelector('.steady-breath-instrument');
+  if (guide) {
+    const started = state.practice.breathStartedAt;
+    const pattern = selectedBreathPattern();
+    guide.currentBreathFrame = () => breathFrameAt(pattern, Math.max(0, Date.now() - started) / 1000);
+  }
   decorateView();
   if (storageProblem) showStorageFailure();
   if (state.view === "symbol") observeSymbolSections();
@@ -2786,6 +2793,7 @@ function breathInstrumentURL() {
   const elapsed = Math.max(0, (Date.now() - state.practice.breathStartedAt) / 1000);
   const reduced = state.reduceMotion || matchMedia("(prefers-reduced-motion: reduce)").matches;
   const query = new URLSearchParams({
+    v: "sync1",
     pattern: patternKey,
     rgb: pattern.rgb,
     lang: state.lang,
@@ -3046,7 +3054,7 @@ function breathFrameAt(pattern, elapsed) {
   for (let index = 0; index < pattern.phases.length; index += 1) {
     const phase = pattern.phases[index];
     if (cycleElapsed < cursor + phase.duration || index === pattern.phases.length - 1) {
-      return { phase, index, cycleIndex, key: `${cycleIndex}:${index}` };
+      return { phase, index, cycleIndex, secondsIntoPhase: cycleElapsed - cursor, key: `${cycleIndex}:${index}` };
     }
     cursor += phase.duration;
   }
@@ -3095,7 +3103,10 @@ async function startBreathTimer(reset = true) {
     const elapsed = (Date.now() - state.practice.breathStartedAt) / 1000;
     const remaining = Math.max(0, state.practice.breathDuration - Math.floor(elapsed));
     const timerNode = document.querySelector("[data-breath-timer]");
-    if (timerNode) timerNode.textContent = `${Math.floor(remaining / 60)}:${String(remaining % 60).padStart(2, "0")}`;
+    if (timerNode && timerNode.dataset.remaining !== String(remaining)) {
+      timerNode.dataset.remaining = String(remaining);
+      timerNode.textContent = `${Math.floor(remaining / 60)}:${String(remaining % 60).padStart(2, "0")}`;
+    }
     if (remaining <= 0) {
       window.clearInterval(practiceTimer);
       practiceTimer = 0;
@@ -3116,14 +3127,15 @@ async function startBreathTimer(reset = true) {
       const phaseLabels = state.lang === "en"
         ? { inhale: "Inhale", "inhale-again": "Inhale again", exhale: "Exhale", observe: "Observe the natural breath", "breath-in": "Notice the breath coming in", "breath-out": "Notice the breath going out", natural: "Let breath stay natural" }
         : { inhale: "Inhala", "inhale-again": "Inhala otra vez", exhale: "Exhala", observe: "Observa la respiración natural", "breath-in": "Nota cómo entra la respiración", "breath-out": "Nota cómo sale la respiración", natural: "Deja que la respiración siga natural" };
-      const status = phaseLabels[frame.phase.id] || pattern[state.lang].cue;
+      const extraLabels = {hold: phrase("Optional hold", "Pausa opcional"), hold2: phrase("Optional hold", "Pausa opcional"), pulse: phrase("Pulse", "Pulso"), release: phrase("Release", "Suelta")};
+      const status = extraLabels[frame.phase.id] || phaseLabels[frame.phase.id] || pattern[state.lang].cue;
       const statusNode = document.querySelector("[data-breath-status]");
       if (statusNode) statusNode.textContent = status;
       announce(status);
     }
   };
   update();
-  practiceTimer = window.setInterval(update, 100);
+  if (practice.breathStartedAt) practiceTimer = window.setInterval(update, 25);
 }
 
 const fieldColors = ["#d8c49a", "#b9c989", "#d8b45a", "#9ebdd2", "#86b7ad", "#b8a5cc", "#f0dca2"];
