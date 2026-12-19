@@ -1,0 +1,14 @@
+{
+  "name": "Pattern 8 Universal",
+  "short_name": "Pattern",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "theme_color": "#f8f7f1",
+  "background_color": "#f8f7f1",
+  "icons": [
+    {"src":"icon-192.png","sizes":"192x192","type":"image/png","purpose":"any"},
+    {"src":"icon-512.png","sizes":"512x512","type":"image/png","purpose":"any maskable"}
+  ]
+}
