@@ -1,33 +1,21 @@
-// Keep See's offline resources separate from other Coherence instruments.
-const CACHE='see-v4-1-context';
-const SHARED=[
-  '/assets/tool-context.css?v=20260907-r2',
-  '/assets/tool-context.js?v=20260907-r2'
-];
-const PRECACHE=['./','./index.html','./app.js','./data.js','./manifest.webmanifest',...SHARED];
-self.addEventListener('install',event=>{
-  event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(PRECACHE)).then(()=>self.skipWaiting()));
-});
-self.addEventListener('activate',event=>{
-  event.waitUntil(caches.keys().then(keys=>Promise.all(
-    keys.filter(key=>key.startsWith('see-')&&key!==CACHE).map(key=>caches.delete(key))
-  )).then(()=>self.clients.claim()));
-});
-self.addEventListener('fetch',event=>{
-  if(event.request.method!=='GET')return;
-  const url=new URL(event.request.url);
-  if(url.origin!==self.location.origin)return;
-  if(!url.pathname.startsWith('/see/')&&!SHARED.includes(url.pathname+url.search))return;
-  event.respondWith(fetch(event.request).then(response=>{
-    if(response.ok){
-      const copy=response.clone();
-      event.waitUntil(caches.open(CACHE).then(cache=>cache.put(event.request,copy)).catch(()=>{}));
-    }
-    return response;
-  }).catch(async()=>{
-    const cache=await caches.open(CACHE);
-    return await cache.match(event.request)
-      || (event.request.mode==='navigate'?await cache.match('./index.html'):undefined)
-      || Response.error();
-  }));
-});
+const CACHE='see-firstlight-1';
+const files=['./','./index.html','./app.js?v=firstlight1','./art.js?v=firstlight1','./data.js?v=firstlight1','./see.svg','./touch.png','./manifest.webmanifest'];
+self.addEventListener('install',e=>e.waitUntil((async()=>{
+ const cache=await caches.open(CACHE);
+ await cache.addAll(files.map(url=>new Request(url,{cache:'reload'})));
+ await self.skipWaiting()
+})()));
+self.addEventListener('activate',e=>e.waitUntil((async()=>{
+ for(const k of await caches.keys())if(k.startsWith('see-')&&k!==CACHE)await caches.delete(k);
+ await self.clients.claim()
+})()));
+self.addEventListener('fetch',e=>{
+ const u=new URL(e.request.url);
+ if(e.request.method!=='GET'||!u.href.startsWith(self.registration.scope))return;
+ e.respondWith((async()=>{
+  try{return await fetch(e.request)}catch{
+   const c=await caches.open(CACHE);
+   return (await c.match(e.request))||(e.request.mode==='navigate'&&await c.match('./index.html'))||Response.error()
+  }
+ })())
+})
