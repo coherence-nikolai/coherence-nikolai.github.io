@@ -79,12 +79,12 @@ export function paintFur(ctx,c,face){
   m.save();m.globalAlpha=op.power/100;m.fillStyle=m.strokeStyle=op.color
   if(op.erase)m.globalCompositeOperation='destination-out'
   if(op.points){
-   m.lineWidth=op.size
+   m.resetTransform();m.lineWidth=op.size
    for(const side of op.mirror?[1,-1]:[1]){
     const pts=op.points
-    m.beginPath();m.moveTo(pts[0]*side,pts[1])
-    for(let i=2;i<pts.length;i+=2)m.lineTo(pts[i]*side,pts[i+1])
-    if(pts.length===2)m.lineTo(pts[0]*side+.1,pts[1])
+    m.beginPath();m.moveTo(x+pts[0]*side,pts[1])
+    for(let i=2;i<pts.length;i+=2)m.lineTo(x+pts[i]*side,pts[i+1])
+    if(pts.length===2)m.lineTo(x+pts[0]*side+.1,pts[1])
     m.stroke()
    }
   }else{
@@ -95,8 +95,8 @@ export function paintFur(ctx,c,face){
   m.restore()
  }
  // Protect the irises and keep the original fur's luminance variation.
- m.globalCompositeOperation='destination-out';m.fillStyle='#000'
- for(const [a,b] of [left,right]){m.beginPath();m.ellipse(a-x,b,18,14,0,0,7);m.fill()}
+ m.resetTransform();m.globalCompositeOperation='destination-out';m.fillStyle='#000'
+ for(const [a,b] of [left,right]){m.beginPath();m.ellipse(a,b,18,14,0,0,7);m.fill()}
  const layer=m.getImageData(0,0,600,600).data,base=ctx.getImageData(0,0,600,600),d=base.data
  for(let i=0;i<d.length;i+=4){
   if(!layer[i+3]||!d[i+3])continue

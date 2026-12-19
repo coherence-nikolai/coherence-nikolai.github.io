@@ -108,3 +108,7 @@ dialog form{text-align:right}
  .painting small{font-size:12px}
  .openPaint{margin:0 0 7px}
 }
+#art.brush canvas{transform:translate(var(--shift-x),var(--shift-y)) scale(var(--focus));transform-origin:center}
+#art.brush{overflow:hidden}
+.zoom button{font-size:12px;min-height:38px}
+@media(max-width:760px){.painting .stage{aspect-ratio:1;width:min(100vw,45svh);margin:auto}.painting{background:var(--milk)}}

@@ -1,5 +1,5 @@
-import {portrait,eyes,tones,surface,bg} from './portrait.js?v=9'
-import {painterPanel,paintClick,bindBrush} from './painter.js'
+import {portrait,eyes,tones,surface,bg} from './portrait.js?v=10'
+import {painterPanel,paintClick,bindBrush} from './painter.js?v=10'
 const $=s=>document.querySelector(s)
 const names=['Ginger tabby','Silver tabby','Tuxedo','Calico','Siamese','Midnight','Snow white','Bengal','Maine Coon','British Shorthair','Tortoiseshell','Ragdoll','Sphynx','Abyssinian','Persian','Turkish Van','Tan Birman','Norwegian Forest','Egyptian Mau','Devon Rex']
 const order=[0,16,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,17,18,19]

@@ -1,22 +1,23 @@
-import {areas,markings} from './fur.js'
-import {paintGeometry} from './portrait.js?v=9'
+import {areas,markings} from './fur.js?v=10'
+import {paintGeometry} from './portrait.js?v=10'
 
 const palettes=[
  [['Snow','#fffdf5'],['Cream','#f6d69d'],['Ginger','#dd7727'],['Cinnamon','#a34825'],['Cocoa','#643629'],['Smoke','#8e9097'],['Midnight','#15121b']],
  [['Rose','#ff4080'],['Coral','#ff5245'],['Gold','#ffbd17'],['Mint','#1bc88e'],['Sky','#269bff'],['Violet','#9445ff'],['Bubblegum','#fa8ddd']]
 ]
-const settings={mode:'Body',Body:'Head',Markings:'Tiger stripes',color:'#9445ff',power:82,size:24,mirror:false,erase:false}
+const settings={zoom:'Whole',mode:'Body',Body:'Head',Markings:'Tiger stripes',color:'#9445ff',power:82,size:24,mirror:false,erase:false}
 let owner,undo=[],redo=[],stroke
 const button=(name,action,active=false)=>`<button data-do="paint:${action}" aria-pressed="${active}">${name}</button>`
 const slider=(title,key,min,max)=>`<label class="slider">${title}<input data-paint="${key}" type="range" min="${min}" max="${max}" value="${settings[key]}"><output>${settings[key]}${key==='power'?'%':''}</output></label>`
 export function painterPanel(c){
- if(owner!==c){owner=c;undo=[];redo=[];stroke=null}
+ if(owner!==c){settings.zoom='Whole';owner=c;undo=[];redo=[];stroke=null}
  const {mode,color,mirror,erase}=settings, brush=mode==='Brush'
  const items=mode==='Body'?areas:markings
  return `<div class="paintHead"><h2>Fur Painter</h2>${button('Done','done')}</div>
  <div class="tabs">${['Body','Markings','Brush'].map(s=>button(s,s,s===mode)).join('')}</div>
  ${brush?`<div class="row">${button('Paint','pen',!erase)}${button('Eraser','eraser',erase)}${button('Mirror','mirror',mirror)}</div>${slider('Size','size',4,90)}`:
  `<div class="selectArea"><select aria-label="${mode}" data-paint="${mode}">${items.map(s=>'<option '+(settings[mode]===s?'selected':'')+'>'+s+'</option>').join('')}</select>${mode==='Body'?button('Pair sides','mirror',mirror):''}</div>`}
+ ${brush?'<div class="row zoom">'+['Whole','Face','Body detail','Paws'].map(z=>button(z,z,z===settings.zoom)).join('')+'</div>':''}
  <div class="swatches"><div>${palettes.map(row=>'<div>'+row.map(([label,v])=>`<button title="${label}" aria-label="${label}" data-do="paint:${v}" style="background:${v}" aria-pressed="${color===v}"></button>`).join('')+'</div>').join('')}</div>
  <label class="wheel">Custom<input data-paint="color" type="color" value="${color}"></label></div>
  ${slider('Intensity','power',1,100)}
@@ -30,7 +31,15 @@ function commit(c,next){
 }
 function refresh(c){
  document.querySelector('#panel').innerHTML=painterPanel(c)
- document.querySelector('#art').classList.toggle('brush',settings.mode==='Brush')
+ const host=document.querySelector('#art')
+ host.classList.toggle('brush',settings.mode==='Brush')
+ const zoom=settings.mode==='Brush'?settings.zoom:'Whole'
+ const {offset,x}=paintGeometry(c)
+ const centre=(offset+x*1.35)/900
+ const [scale,u,v]=({Whole:[1,.5,.5],Face:[2.05,centre,.26],'Body detail':[1.85,.5,.55],Paws:[1.65,.5,.79]})[zoom]
+ host.style.setProperty('--focus',scale)
+ host.style.setProperty('--shift-x',((.5-u)*scale*100)+'%')
+ host.style.setProperty('--shift-y',((.5-v)*scale*100)+'%')
  for(const [key,arr] of [['undo',undo],['redo',redo],['reset',c.paint]]){
   document.querySelector('[data-do="paint:'+key+'"]').disabled=!arr?.length
  }
@@ -40,6 +49,7 @@ export function paintClick(key,c,draw){
  const s=settings
  let changed=false
  if(['Body','Markings','Brush'].includes(key))s.mode=key
+ if(['Whole','Face','Body detail','Paws'].includes(key))s.zoom=key
  if(key==='mirror')s.mirror=!s.mirror
  if(key==='eraser'||key==='pen')s.erase=key==='eraser'
  if(key.startsWith('#')){s.color=key;s.erase=false}
