@@ -1,3 +1,4 @@
+import {paintFur} from './fur.js'
 // Landmark coordinates on each 600px portrait.
 const faces=[
  [[341,174],[418,164],383,293],
@@ -75,6 +76,7 @@ function decorate(c,img){
   }
  }
  p.restore()
+ paintFur(p,c,faces[c.coat])
  for(const [a,b] of [left,right]){ const eye=a===left[0]?c.eye:c.right;if(!eye)continue
   p.save()
   p.beginPath();p.ellipse(a,b,14,12,0,0,Math.PI*2);p.clip()
@@ -129,7 +131,7 @@ function puppet(p,art,c,t){
 }
 export async function portrait(canvas,c,animate=false){
  const [cat,scene]=await Promise.all([load('cat'+c.coat+'.webp'),c.scene===4?decodePhoto(c.photo):load(bg(c))])
- const art=decorate(c,cat),p=canvas.getContext('2d')
+ const art=decorate(c,cat),p=canvas.getContext('2d');canvas.furLayer=art
  const base=surface(900),g=base.createRadialGradient(0,0,0,0,0,1)
  base.drawImage(scene,0,0,900,900)
  g.addColorStop(0,'#230d00ad');g.addColorStop(1,'#230d0000')
@@ -140,10 +142,14 @@ export async function portrait(canvas,c,animate=false){
    last=ms;p.drawImage(base.canvas,0,0,canvas.width,canvas.height)
    p.save();p.scale(canvas.width/900,canvas.height/900)
    p.translate(c.coat%2?96:22,37);p.scale(1.35,1.35)
-   puppet(p,art,c,ms?ms/1000+2:2);p.restore()
+   if(c.still)p.drawImage(art,0,0);else puppet(p,art,c,ms?ms/1000+2:2);p.restore()
   }
   if(animate&&(!ms||canvas.isConnected))requestAnimationFrame(frame)
  }
  frame(0)
 }
 async function decodePhoto(src){const i=new Image();i.src=src;await i.decode();return i}
+
+export function paintGeometry(c){
+ return {x:faces[c.coat][2],offset:c.coat%2?96:22}
+}

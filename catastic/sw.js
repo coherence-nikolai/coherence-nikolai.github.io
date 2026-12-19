@@ -1,7 +1,7 @@
-const CACHE_NAME = "catastic-v8";
+const CACHE_NAME = "catastic-v9";
 const ownMatch=request=>caches.open(CACHE_NAME).then(cache=>cache.match(request));
 const SCOPE = self.registration.scope;
-const CORE_ASSETS = ["classic.html","studio.css?v=8","studio.js?v=8","portrait.js","cat0.webp","cat1.webp","cat2.webp","cat3.webp","cat4.webp","cat5.webp","cat6.webp","cat7.webp","cat8.webp","cat9.webp","cat10.webp","cat11.webp","cat12.webp","cat13.webp","cat14.webp","cat15.webp","cat16.webp","cat17.webp","cat18.webp","cat19.webp","bg0.webp","bg1.webp","bg2.webp","bg3.webp",SCOPE, `${SCOPE}index.html`, `${SCOPE}manifest.webmanifest`, `${SCOPE}catastic-icon.svg`, '/catastic/assets/index-CLYIcHqx.js', '/catastic/assets/index-DjQk9Ktd.css', '/assets/tool-context.css?v=20260907-r2', '/assets/tool-context.js?v=20260907-r2'];
+const CORE_ASSETS = ["classic.html","studio.css?v=9","studio.js?v=9","portrait.js?v=9","fur.js","painter.js","cat0.webp","cat1.webp","cat2.webp","cat3.webp","cat4.webp","cat5.webp","cat6.webp","cat7.webp","cat8.webp","cat9.webp","cat10.webp","cat11.webp","cat12.webp","cat13.webp","cat14.webp","cat15.webp","cat16.webp","cat17.webp","cat18.webp","cat19.webp","bg0.webp","bg1.webp","bg2.webp","bg3.webp",SCOPE, `${SCOPE}index.html`, `${SCOPE}manifest.webmanifest`, `${SCOPE}catastic-icon.svg`, '/catastic/assets/index-CLYIcHqx.js', '/catastic/assets/index-DjQk9Ktd.css', '/assets/tool-context.css?v=20260907-r2', '/assets/tool-context.js?v=20260907-r2'];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.addAll(CORE_ASSETS)));

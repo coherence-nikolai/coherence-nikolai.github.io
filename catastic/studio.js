@@ -1,4 +1,5 @@
-import {portrait,eyes,tones,surface,bg} from './portrait.js'
+import {portrait,eyes,tones,surface,bg} from './portrait.js?v=9'
+import {painterPanel,paintClick,bindBrush} from './painter.js'
 const $=s=>document.querySelector(s)
 const names=['Ginger tabby','Silver tabby','Tuxedo','Calico','Siamese','Midnight','Snow white','Bengal','Maine Coon','British Shorthair','Tortoiseshell','Ragdoll','Sphynx','Abyssinian','Persian','Turkish Van','Tan Birman','Norwegian Forest','Egyptian Mau','Devon Rex']
 const order=[0,16,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,17,18,19]
@@ -44,9 +45,11 @@ function controls(){
  <label class="upload">＋ Use my photo<input type="file" accept="image/*" id="upload"></label><small>Centred and cropped to a square. Stays in this browser.</small>`
 }
 function panel(){
+ if(view==="Painter")return painterPanel(c)
  if(view==='Camp')return `<h1>Cat Camp</h1><h2>${esc(title())}</h2><p>★ ${c.stars} stars &nbsp; · &nbsp; Energy ${c.energy}/5</p><div class="games">${['Snack time','Brush fur','Play','Moon nap','Sticker hunt','Cuddle'].map((v,i)=>btn(v,'game:'+i)).join('')}</div><p id="mood">Ready for a little adventure.</p>${btn('Save','save',false,'primary')}`
  if(view==='Card')return `<h3>Catastic! &nbsp; / &nbsp; Collectible card</h3><h1>${esc(title())}</h1><h2>${esc(breed())}</h2><p>${traits()}</p><p>★ ${c.stars} Camp stars</p>${btn('Save to Gallery','save',false,'primary')}<div class="row">${btn('Edit','Studio')}${btn('Export card','download')}${btn('Camp','Camp')}</div>`
  return `<h1>Make your cat</h1><div class="fields">${field('Name','name','Cat name')}${field('Breed name','breed',names[c.coat])}</div>
+ <button class="openPaint" data-do="Painter"><span></span> Fur Painter <b>›</b></button>
  <div class="tabs">${tabs.map(t=>btn(t,t,t===tab)).join('')}</div>
  <div id="choices">${controls()}</div>${btn('Make card','Card',false,'primary')}`
 }
@@ -56,14 +59,14 @@ function draw(){
  const canvas=surface(900).canvas
  canvas.setAttribute('aria-label',names[c.coat]+' · '+scenes[c.scene])
  const target=$('#art')
- portrait(canvas,{...c},motion).then(()=>{if(target=== $('#art')&&target.pending===canvas){target.style.backgroundImage='url('+bg(c)+')';target.replaceChildren(canvas)}}).catch(()=>notice('Could not open this scene. Try another photo.'))
+ portrait(canvas,{...c,still:view==="Painter"},motion&&view!=="Painter").then(()=>{if(target=== $('#art')&&target.pending===canvas){target.style.backgroundImage='url('+bg(c)+')';target.replaceChildren(canvas)}}).catch(()=>notice('Could not open this scene. Try another photo.'))
  target.pending=canvas
 }
 async function render(){
  $('#root').innerHTML=`<main><header><strong>Catastic!<svg viewBox="0 0 48 44" width="40" fill="currentColor"><ellipse cx="8" cy="18" rx="5" ry="7"/><ellipse cx="18" cy="9" rx="5" ry="7"/><ellipse cx="31" cy="9" rx="5" ry="7"/><ellipse cx="41" cy="19" rx="5" ry="7"/><path d="M10 32Q24 6 38 32Q43 46 26 40Q5 47 10 32"/></svg></strong><nav>${['Studio','Camp','Gallery'].map(t=>btn(t,t,t===view)).join('')}</nav></header>
- ${view==='Gallery'?'<section id="gallery"><h1>Saved cats</h1>'+btn('＋ New cat','new')+' <a href="./classic.html">Classic gallery</a><div id="list"></div></section>':`<div class="layout"><div class="stage"><div id="art"></div>${btn('⚄ Surprise','surprise',false,'dice')}${btn(motion?'Pause':'Animate','motion',false,'pause')}</div><section id="panel">${panel()}</section></div>`}
+ ${view==='Gallery'?'<section id="gallery"><h1>Saved cats</h1>'+btn('＋ New cat','new')+' <a href="./classic.html">Classic gallery</a><div id="list"></div></section>':`<div class="layout ${view==="Painter"?"painting":""}"><div class="stage"><div id="art"></div>${btn('⚄ Surprise','surprise',false,'dice')}${btn(motion?'Pause':'Animate','motion',false,'pause')}</div><section id="panel">${panel()}</section></div>`}
  </main><div id="notice" role="status"></div><footer><a href="./classic.html">Classic studio &amp; saved cartoons</a><a href="/">Coherence</a></footer>`
- if(view!=='Gallery'){draw();return}
+ if(view!=='Gallery'){draw();if(view==='Painter')bindBrush(c,draw);return}
  const list=$('#list')
  try{
   const cats=(await storage('getAll')).sort((a,b)=>b.date-a.date)
@@ -116,6 +119,12 @@ document.addEventListener('click',async e=>{
  const b=e.target.closest('button');if(!b)return
  const [act,value]=b.dataset.do.split(':'),n=Number(value),cat=b.closest('article')?.cat
  const rand=m=>Math.floor(Math.random()*m)
+ if(act==='Painter'||(act==='paint'&&value==='done')){
+  view=act==='Painter'?'Painter':'Studio';render()
+  if(innerWidth<=760)document.querySelector('.stage').scrollIntoView()
+  return
+ }
+ if(act==='paint'){paintClick(value,c,draw);return}
  if(act==='download')return download().catch(()=>notice('Download failed. Please try again.'))
  if(act==='save'){
   try{await storage('put',{...c,name:title(),date:Date.now(),photo:c.scene===4?c.photo:null});notice('Saved to Gallery on this device.');b.textContent='Saved ✓'}
