@@ -6,7 +6,7 @@ import {familyView} from './family.js?v=13'
 import {placesView,confirmLeavePhoto} from './places.js?v=13'
 const $=s=>document.querySelector(s)
 const names=['Ginger tabby','Silver tabby','Tuxedo','Calico','Siamese','Midnight','Snow white','Bengal','Maine Coon','British Shorthair','Tortoiseshell','Ragdoll','Sphynx','Abyssinian','Persian','Turkish Van','Seal Birman','Norwegian Forest','Egyptian Mau','Devon Rex']
-const order=[0,50,51,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,17,18,19]
+const order=[0,50,51,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19]
 names.push('Russian blue','Cream tabby','Sable','Blue point','Ginger cloud','Snowshoe','Black smoke','Lilac point','Cinnamon tabby','Inky fluff','Apricot bib','White oriental','Dilute calico','Blue bicolour','Golden shaded','Silver chinchilla','Panther','Seal point','Ticked tabby','Flame point','Slate tuxedo','Savannah','Odd-eyed snow','Chocolate','Piebald','Champagne','Tortie bib','Mackerel','Forest brown','Blue mist')
 for(let i=20;i<names.length;i++)order.push(i)
 names.push('Kiki — Tan Birman','Luna — Black smoke')
@@ -232,7 +232,7 @@ function settings(){
 async function pack(){
  const status=$('#packStatus')
  try{
-  const store=await caches.open('catastic-v13')
+  const store=await caches.open('catastic-v14')
   const files=[...names.map((_,i)=>coatFile(i)),...scenes.map((_,i)=>i===4?'':'bg'+i+'.webp').filter(Boolean),...Array.from({length:20},(_,i)=>'acc'+i+'.webp')]
   for(let i=0;i<files.length;i+=4){
    status.textContent='Saving '+i+' of '+files.length+'…'
