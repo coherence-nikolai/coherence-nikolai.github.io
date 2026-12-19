@@ -1,5 +1,5 @@
 function patternHeader(){
-  return `<strong class="brand"><svg width="28" height="31" viewBox="0 0 28 31" fill="none" stroke="currentColor" aria-hidden="true"><ellipse cx="14" cy="16" rx="12" ry="8" transform="rotate(-45 14 16)"/><path d="M14 1Q15 15 27 16Q15 17 14 30Q13 17 1 16Q13 15 14 1" fill="currentColor"/></svg>Pattern 8</strong>
+  return `<strong class="brand"><svg width="28" height="31" viewBox="0 0 28 31" fill="none" stroke="currentColor" aria-hidden="true"><ellipse cx="14" cy="16" rx="12" ry="8" transform="rotate(-45 14 16)"/><path d="M14 1Q15 15 27 16Q15 17 14 30Q13 17 1 16Q13 15 14 1" fill="currentColor"/></svg>Mosaic</strong>
   <button class="rest" onclick="openPause()" aria-haspopup="dialog"><svg width="15" height="16" aria-hidden="true"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M4 3v10m6-10v10"/></svg>Pause</button>
   <button class="appearance" aria-label="Display settings" aria-haspopup="dialog" onclick="appearance()"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M3 7h10m5 0h3M3 17h3m5 0h10"/><circle cx="15.5" cy="7" r="2.5"/><circle cx="8.5" cy="17" r="2.5"/></svg></button>${link(icon('lock')+'<span>'+(saving?'Saved locally':'Session only')+'</span>','privacy','privacy')}`
 }

@@ -135,7 +135,7 @@ function toggleReflections(button,onMap,privacy=false){
 function reflectionSwitch(onMap=false,privacy=false){
   return `<section class="reflections">
     <h2>Personal reflections</h2>
-    <p class="small">${showReflections?'On until refresh.':'Off by default.'} Allow Pattern to use area answers, journal topics, tags and ratings to suggest stars, show recurring topics and recall helpful ideas. Written notes are excluded. Turning this off keeps your entries. This choice resets on refresh, even if saving is on.</p>
+    <p class="small">${showReflections?'On until refresh.':'Off by default.'} Allow Mosaic to use area answers, journal topics, tags and ratings to suggest stars, show recurring topics and recall helpful ideas. Written notes are excluded. Turning this off keeps your entries. This choice resets on refresh, even if saving is on.</p>
     <button aria-pressed="${showReflections}" class="${showReflections?'quiet':'cta'}" onclick="toggleReflections(this,${onMap},${privacy})">${showReflections?'Turn off reflections':'Show my patterns'}</button>
     ${onMap&&showReflections?link('See feedback','log'):''}
     ${!onMap&&!privacy&&showReflections?feedbackPatterns():''}

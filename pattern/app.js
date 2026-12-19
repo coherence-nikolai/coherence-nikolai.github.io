@@ -70,7 +70,7 @@ function restore8(){
  clearUndo8();save();returnToEntry(data.log.indexOf(entry))
 }
 function wipe(){
- if(!confirm('Erase Pattern 8 answers, journal, feedback including tags and manual from this tab and this browser’s saved copy? Downloaded files will remain.'))return
+ if(!confirm('Erase Mosaic answers, journal, feedback including tags and manual from this tab and this browser’s saved copy? Downloaded files will remain.'))return
  clearUndo8();const removed=removeCopy()
  saving=false
  data={answers:{},log:[],note:''}
@@ -80,7 +80,7 @@ function wipe(){
  $('#paper').innerHTML=''
  if(!removed)storageWarning='Deletion failed. A previous copy may still be in browser storage.'
  go('privacy')
- if(removed)alert('Pattern 8 personal data cleared. Saving is off.')
+ if(removed)alert('Mosaic personal data cleared. Saving is off.')
 }
 function syncCopy(){
  if(!saving)return
@@ -101,7 +101,7 @@ function privacyView(){
  ${btn(saving?'Turn off saving':'Save in this browser','remember()')}</section>
  ${reflectionSwitch(false,true)}
  <section><h2>What stays private?</h2>
- <p>Pattern does not send your answers or journal to a server. If you turn on saving, your data stays in this browser. Other pages on this site can access the same browser storage. Downloads are separate from the app.</p>
+ <p>Mosaic does not send your answers or journal to a server. If you turn on saving, your data stays in this browser. Other pages on this site can access the same browser storage. Downloads are separate from the app.</p>
  <p>Workshop prompts collect no answers. Stop screen sharing before returning home.</p></section>
  <section><h2>Your data</h2><p>${done().length} areas answered · ${data.log.length} journal entries</p>
  <p>The JSON file includes answers, private journal notes, optional tags, feedback and manual text. Keep it somewhere safe. To share selected details, use the manual.</p>
@@ -114,7 +114,7 @@ function exportData(){
   const o=getOpt(i)
   return {area:areas[i].name,question:areas[i].question,answer:o.label,followUp:o.follow,preference:o.choices[data.answers[i][1]]??null}
  })
- saveFile('Pattern-8-private.json',JSON.stringify({answers,journal:data.log,manualText:data.note},null,2),'application/json')
+ saveFile('Mosaic-private.json',JSON.stringify({answers,journal:data.log,manualText:data.note},null,2),'application/json')
 }
 function saveFile(name,text,type){
  const a=document.createElement('a'),url=URL.createObjectURL(new Blob([text],{type:type+';charset=utf-8'}))
@@ -234,6 +234,6 @@ function printManual(){$('#paper').innerHTML=content();window.print()}
 window.addEventListener('afterprint',()=>{$('#paper').innerHTML=''})
 function download(){
  const text=Array.from(app.querySelector('.narrow').children).filter(e=>e.matches('h1,section,p:not(.small)')).map(e=>e.innerText).join('\n\n')
- saveFile('My-Pattern-8.txt',text,'text/plain')
+ saveFile('My-Mosaic.txt',text,'text/plain')
 }
 go('home')

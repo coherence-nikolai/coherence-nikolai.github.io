@@ -70,7 +70,7 @@ function homeView(){
  </div>
  <footer>
  ${link('Workshop facilitator mode','workshop')}
- <div>Pattern 8 Universal<br>For reflection only. No scores or diagnoses.</div>
+ <div>Mosaic · Version 8<br>For reflection only. No scores or diagnoses.</div>
  <a href="/collection/study/" target="_blank" rel="noopener">Explore more apps</a>
  </footer>`
 }
