@@ -1806,7 +1806,7 @@ function renderHome() {
   const labels = [phrase('Seven Fields','Siete campos'),tr('library'),phrase('Sovereign Act','Acto soberano'),phrase('Threshold','Umbral')];
   const symbols = ['M2 12Q12 13 12 21Q2 20 2 12ZM22 12Q12 13 12 21Q22 20 22 12ZM12 3Q4 12 12 18Q20 12 12 3Z','M12 6Q7 3 2 5V19Q7 17 12 20Q17 17 22 19V5Q17 3 12 6V20','M12 2L15 9L22 12L15 15L12 22L9 15L2 12L9 9Z','M2 21H22M5 21V10A7 7 0 0 1 19 10V21M9 21V10A3 3 0 0 1 15 10V21'];
   return `<main class="sanctuary">
-    <header class="sun-head"><strong><svg aria-hidden="true" viewBox="0 0 24 36"><path d="M10 1h4v3h-1v6l9-2v5l-8-1v18l-2 5-2-5V12l-8 1V8l9 2V4h-1z"/></svg> Tone Sovereign</strong>
+    <header class="sun-head"><strong><img src="./sword-mark.png" width="34" height="44" style="display:inline-block;vertical-align:middle;object-fit:contain" alt=""> Tone Sovereign</strong>
     <button data-action="toggle-sound" aria-label="${state.sound ? tr('soundOn') : tr('soundOff')}">${renderSoundIcon(state.sound)}</button>
     <button data-menu="open" aria-label="${phrase('Menu','Menú')}" aria-haspopup="dialog">☰</button></header>
     ${state.illustrationsEnabled ? `<div class="vista">
