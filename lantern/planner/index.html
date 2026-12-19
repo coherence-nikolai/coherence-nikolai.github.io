@@ -1,0 +1,1505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Lantern | Academic Skills Companion</title>
+  <meta name="theme-color" content="#f5efe6">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Lantern">
+  <link rel="canonical" href="https://coherence-nikolai.app/lantern/planner/">
+  <meta property="og:title" content="Lantern | Academic Skills Companion">
+  <meta
+    property="og:description"
+    content="A calmer study companion for neurodivergent students."
+  >
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://coherence-nikolai.app/lantern/planner/">
+  <meta
+    name="description"
+    content="A calmer study companion for neurodivergent students."
+  >
+  <link rel="manifest" href="./manifest.webmanifest?v=20260602a">
+  <link rel="icon" href="/lantern/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/lantern/icon.svg">
+  <link rel="stylesheet" href="./styles.css?v=20260602a">
+</head>
+<body>
+<a href="/lantern/" style="position:relative;z-index:3;display:inline-block;color:inherit;padding:14px 20px">← Lantern study tools</a>
+  <div class="ambient ambient-a"></div>
+  <div class="ambient ambient-b"></div>
+
+  <div class="shell">
+    <aside class="sidebar">
+      <nav class="nav-card card" aria-label="Primary sections" role="tablist">
+        <div class="rail-brand">
+          <img class="rail-mark" src="/lantern/icon.svg" alt="">
+          <div>
+            <p class="eyebrow">Lantern</p>
+            <strong>Study planner</strong>
+          </div>
+        </div>
+        <button class="nav-link is-active" id="nav-dashboard" role="tab" aria-selected="true" aria-controls="panel-dashboard" data-panel-target="dashboard">Today</button>
+        <button class="nav-link" id="nav-regulate" role="tab" aria-selected="false" aria-controls="panel-regulate" data-panel-target="regulate">Regulate</button>
+        <button class="nav-link" id="nav-planner" role="tab" aria-selected="false" aria-controls="panel-planner" data-panel-target="planner">Plan</button>
+        <button class="nav-link" id="nav-calendar" role="tab" aria-selected="false" aria-controls="panel-calendar" data-panel-target="calendar">Calendar</button>
+        <button class="nav-link" id="nav-focus" role="tab" aria-selected="false" aria-controls="panel-focus" data-panel-target="focus">Focus</button>
+        <button class="nav-link" id="nav-unpack" role="tab" aria-selected="false" aria-controls="panel-unpack" data-panel-target="unpack">Unpack</button>
+        <button class="nav-link" id="nav-notes" role="tab" aria-selected="false" aria-controls="panel-notes" data-panel-target="notes">Notes</button>
+        <button class="nav-link" id="nav-profile" role="tab" aria-selected="false" aria-controls="panel-profile" data-panel-target="profile">Profile</button>
+        <button class="nav-link" id="nav-finish" role="tab" aria-selected="false" aria-controls="panel-finish" data-panel-target="finish">Finish</button>
+      </nav>
+
+      <details class="snapshot-card disclosure card">
+        <summary class="disclosure-summary">
+          <p class="eyebrow">Advisor Snapshot</p>
+          <h2>Bring the useful bits to your appointment</h2>
+        </summary>
+        <div class="disclosure-body">
+          <p class="microcopy">
+            Lantern can turn your task, blockers, questions, and study profile into one shareable summary.
+          </p>
+          <div class="button-row">
+            <button class="button primary" id="shareSnapshotBtn">Share snapshot</button>
+            <button class="button subtle" id="downloadSnapshotBtn">Download .txt</button>
+            <button class="button subtle" id="copySnapshotBtn">Copy</button>
+            <button class="button subtle" id="jumpToProfileBtn">Review profile</button>
+          </div>
+          <p class="microcopy export-status" id="snapshotExportStatus" aria-live="polite"></p>
+          <div class="mini-output" id="snapshotPreview">
+            Your snapshot will appear here after you use Regulate, Plan, Calendar, Focus, Unpack, Notes, or Profile.
+          </div>
+        </div>
+      </details>
+
+      <details class="resource-card disclosure card">
+        <summary class="disclosure-summary">
+          <p class="eyebrow">Support directory</p>
+          <h2>My support contacts</h2>
+        </summary>
+        <div class="disclosure-body">
+          <p class="microcopy">
+            Privately save the people, emails, numbers, links, and notes you have been given.
+          </p>
+          <div id="resourceList" class="stack-sm"></div>
+        </div>
+      </details>
+    </aside>
+
+    <main class="main">
+      <header class="app-topbar card">
+        <div class="topbar-row">
+          <div class="topbar-identity">
+            <p class="eyebrow">Academic companion</p>
+            <div class="app-brand">
+              <span class="brand-crest">
+                <img class="brand-mark" src="/lantern/icon.svg" alt="Lantern logo">
+              </span>
+              <div class="app-brand-copy">
+                <h1>Lantern</h1>
+                <p class="microcopy">Calmer study support for neurodivergent students.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="topbar-actions">
+            <button class="button subtle utility-button" id="focusModeBtn" type="button" aria-pressed="false">
+              Focus mode off
+            </button>
+
+            <button class="button subtle utility-button lost-button" id="lostButton" type="button">
+              I'm lost
+            </button>
+
+            <details class="settings-panel disclosure toolbar-panel">
+              <summary class="disclosure-summary settings-summary">
+                <p class="eyebrow">Display</p>
+                <h3>Access settings</h3>
+                <p class="microcopy">Text, contrast, and motion.</p>
+              </summary>
+              <div class="disclosure-body">
+                <div class="settings-grid">
+                  <label class="setting">
+                    <span>Font size</span>
+                    <select id="fontScaleSelect">
+                      <option value="standard">Standard</option>
+                      <option value="large">Large</option>
+                      <option value="xlarge">Extra large</option>
+                    </select>
+                  </label>
+
+                  <label class="setting">
+                    <span>Reading font</span>
+                    <select id="fontFamilySelect">
+                      <option value="standard">Lantern default</option>
+                      <option value="dyslexia">Dyslexia-friendly</option>
+                    </select>
+                  </label>
+
+                  <label class="setting">
+                    <span>Contrast</span>
+                    <select id="contrastSelect">
+                      <option value="soft">Soft</option>
+                      <option value="high">High</option>
+                    </select>
+                  </label>
+
+                  <label class="setting">
+                    <span>Motion</span>
+                    <select id="motionSelect">
+                      <option value="normal">Standard</option>
+                      <option value="reduced">Reduced</option>
+                      <option value="minimal">Minimal</option>
+                    </select>
+                  </label>
+                </div>
+
+                <div class="button-row">
+                  <button class="button subtle" id="recalibrateBtn" type="button">Set up Lantern again</button>
+                  <button class="button subtle" id="resetDataBtn">Clear saved data</button>
+                </div>
+              </div>
+            </details>
+          </div>
+        </div>
+
+        <div class="topbar-context">
+          <article class="workspace-pill" aria-label="Current workspace">
+            <span class="workspace-pill-label">You are in</span>
+            <strong id="currentPanelLabel">Today</strong>
+          </article>
+
+          <details class="support-state-panel disclosure" id="supportStatePanel">
+            <summary class="disclosure-summary support-state-summary">
+              <div class="support-state-copy">
+                <p class="eyebrow">Support style</p>
+                <h3 id="supportStateSummaryTitle">Gentle support</h3>
+                <p class="microcopy" id="supportStateHint">One clear next move first. Extra detail can wait.</p>
+              </div>
+            </summary>
+            <div class="disclosure-body">
+              <div class="support-state-buttons" id="supportStateButtons" role="radiogroup" aria-label="Support style">
+                <button class="support-state-button" type="button" role="radio" aria-checked="false" data-support-state="low">Gentle</button>
+                <button class="support-state-button" type="button" role="radio" aria-checked="false" data-support-state="standard">Balanced</button>
+                <button class="support-state-button" type="button" role="radio" aria-checked="false" data-support-state="detailed">More detail</button>
+              </div>
+              <p class="microcopy support-state-footer">Change how much guidance you see.</p>
+            </div>
+          </details>
+        </div>
+      </header>
+
+      <nav class="mobile-nav mobile-bottom-nav" aria-label="Primary mobile sections">
+        <button class="nav-link is-active" role="tab" aria-selected="true" aria-controls="panel-dashboard" data-panel-target="dashboard" type="button">
+          <span>Guide</span>
+        </button>
+        <button class="nav-link" role="tab" aria-selected="false" aria-controls="panel-calendar" data-panel-target="calendar" type="button">
+          <span>Calendar</span>
+        </button>
+        <button class="mobile-more-trigger" id="mobileMoreBtn" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="mobileMoreSheet">
+          <span>More</span>
+        </button>
+      </nav>
+
+      <div class="mobile-more-backdrop" id="mobileMoreBackdrop" hidden></div>
+      <section class="mobile-more-sheet" id="mobileMoreSheet" role="dialog" aria-modal="true" aria-labelledby="mobileMoreTitle" hidden>
+        <div class="mobile-more-head">
+          <div>
+            <p class="eyebrow">More tools</p>
+            <h2 id="mobileMoreTitle">I need...</h2>
+            <p class="microcopy">Everything here can wait until you need it.</p>
+          </div>
+          <button class="button subtle" id="mobileMoreCloseBtn" type="button">Close</button>
+        </div>
+        <div class="mobile-more-grid" aria-label="Lantern tools">
+          <button class="mobile-more-tool" type="button" data-mobile-more-target="focus">
+            <strong>a timer</strong>
+            <span>Use a calm timer.</span>
+          </button>
+          <button class="mobile-more-tool" type="button" data-mobile-more-target="unpack">
+            <strong>to understand the task</strong>
+            <span>Translate a brief.</span>
+          </button>
+          <button class="mobile-more-tool" type="button" data-mobile-more-target="notes">
+            <strong>to save notes</strong>
+            <span>Catch one thought.</span>
+          </button>
+          <button class="mobile-more-tool" type="button" data-mobile-more-target="calendar">
+            <strong>to add a due date</strong>
+            <span>Put the date somewhere visible.</span>
+          </button>
+          <button class="mobile-more-tool" type="button" data-mobile-more-target="profile">
+            <strong>to save what helps</strong>
+            <span>Save what helps you study.</span>
+          </button>
+          <button class="mobile-more-tool" type="button" data-mobile-more-target="finish">
+            <strong>to stop safely</strong>
+            <span>Save where to come back.</span>
+          </button>
+          <button class="mobile-more-tool" type="button" data-mobile-more-action="support">
+            <strong>to save support contacts</strong>
+            <span>Names, emails, links, and numbers.</span>
+          </button>
+          <button class="mobile-more-tool" type="button" data-mobile-more-action="settings">
+            <strong>Access settings</strong>
+            <span>Text, contrast, and motion.</span>
+          </button>
+        </div>
+      </section>
+
+      <section class="resume-banner card" aria-label="Continue where you left off">
+        <div class="resume-copy">
+          <p class="eyebrow">Return</p>
+          <h3 id="resumePanelLabel">Continue where I left off</h3>
+          <p class="microcopy" id="resumePanelCopy">
+            Your next useful step will stay here.
+          </p>
+          <details class="resume-details disclosure">
+            <summary class="disclosure-summary compact-summary">
+              <span>Saved details</span>
+            </summary>
+            <div class="disclosure-body">
+              <p class="resume-meta" id="resumePanelMeta">Last save not available yet.</p>
+              <p class="resume-summary" id="resumeSummary">
+                Lantern saves this on your device.
+              </p>
+              <div class="resume-stats" aria-label="Saved place details">
+                <article class="resume-stat">
+                  <span class="status-label">Last section</span>
+                  <strong id="statusRoute">Not set yet</strong>
+                </article>
+                <article class="resume-stat">
+                  <span class="status-label">Saved notes</span>
+                  <strong id="statusNotes">0 sessions</strong>
+                </article>
+                <article class="resume-stat">
+                  <span class="status-label">Finish steps</span>
+                  <strong id="statusFinish">0 of 0</strong>
+                </article>
+                <article class="resume-stat">
+                  <span class="status-label">Opens at</span>
+                  <strong id="statusResume">Today</strong>
+                </article>
+              </div>
+              <button class="button subtle" id="saveThreadBtn">Save where to come back</button>
+            </div>
+          </details>
+        </div>
+        <div class="button-row">
+          <button class="button primary" id="resumeNowBtn">Continue where I left off</button>
+        </div>
+      </section>
+
+      <button class="button subtle mobile-home-button" id="mobileHomeBtn" type="button">
+        Back to Lantern home
+      </button>
+
+      <div class="mobile-action-dock" id="mobileActionDock" hidden>
+        <button class="button subtle" id="mobileDockHomeBtn" type="button">I'm lost</button>
+        <button class="button primary" id="mobileDockPrimaryBtn" type="button">Do this now</button>
+      </div>
+
+      <section class="calibration-card card" id="calibrationCard" aria-labelledby="calibrationTitle">
+        <div class="calibration-copy">
+          <p class="eyebrow">Quick setup</p>
+          <h2 id="calibrationTitle">Choose what helps today</h2>
+          <p class="microcopy">
+            Pick the closest fit. You can change this later.
+          </p>
+        </div>
+
+        <div class="calibration-grid">
+          <fieldset class="field-group calibration-group">
+            <legend class="field-label">How much guidance?</legend>
+            <div class="calibration-choice-grid" role="radiogroup" aria-label="Setup guidance amount">
+              <button class="calibration-choice is-selected" type="button" role="radio" aria-checked="true" data-calibration-support="low">
+                <strong>Less pressure</strong>
+                <span>Fewer decisions, smaller steps.</span>
+              </button>
+              <button class="calibration-choice" type="button" role="radio" aria-checked="false" data-calibration-support="standard">
+                <strong>Steady</strong>
+                <span>A balanced amount of help.</span>
+              </button>
+              <button class="calibration-choice" type="button" role="radio" aria-checked="false" data-calibration-support="detailed">
+                <strong>More guidance</strong>
+                <span>Extra prompts when useful.</span>
+              </button>
+            </div>
+          </fieldset>
+
+          <fieldset class="field-group calibration-group">
+            <legend class="field-label">What feels closest?</legend>
+            <div class="calibration-choice-grid" role="radiogroup" aria-label="Setup starting point">
+              <button class="calibration-choice is-selected" type="button" role="radio" aria-checked="true" data-calibration-start="overwhelmed">
+                <strong>Everything feels too much</strong>
+                <span>Lower pressure first.</span>
+              </button>
+              <button class="calibration-choice" type="button" role="radio" aria-checked="false" data-calibration-start="avoiding">
+                <strong>Hard to begin</strong>
+                <span>Find a safer entry point.</span>
+              </button>
+              <button class="calibration-choice" type="button" role="radio" aria-checked="false" data-calibration-start="focus">
+                <strong>Time feels slippery</strong>
+                <span>Use a calm timer.</span>
+              </button>
+            </div>
+          </fieldset>
+
+          <fieldset class="field-group calibration-group">
+            <legend class="field-label">Timer option</legend>
+            <div class="calibration-choice-grid" role="radiogroup" aria-label="Setup timer option">
+              <button class="calibration-choice is-selected" type="button" role="radio" aria-checked="true" data-calibration-timer="gentle">
+                <strong>10 min / 3 min</strong>
+                <span>10 work, 3 break.</span>
+              </button>
+              <button class="calibration-choice" type="button" role="radio" aria-checked="false" data-calibration-timer="classic">
+                <strong>25 min / 5 min</strong>
+                <span>25 work, 5 break.</span>
+              </button>
+              <button class="calibration-choice" type="button" role="radio" aria-checked="false" data-calibration-timer="deep">
+                <strong>40 min / 10 min</strong>
+                <span>40 work, 10 break.</span>
+              </button>
+            </div>
+          </fieldset>
+        </div>
+
+        <div class="button-row calibration-actions">
+          <button class="button primary" id="applyCalibrationBtn" type="button">Use these choices</button>
+          <button class="button subtle" id="skipCalibrationBtn" type="button">Skip for now</button>
+        </div>
+      </section>
+
+      <section class="memory-banner card" id="sessionMemoryCard" aria-labelledby="sessionMemoryTitle" hidden>
+        <div>
+          <p class="eyebrow">Saved place</p>
+          <h3 id="sessionMemoryTitle">One useful starting point will appear here</h3>
+          <p class="microcopy" id="sessionMemoryCopy">Finish once and Lantern will keep the next return point visible.</p>
+          <p class="memory-meta" id="sessionMemoryMeta"></p>
+        </div>
+        <div class="button-row">
+          <button class="button subtle" id="useMemoryCueBtn" type="button">Use this today</button>
+        </div>
+      </section>
+
+      <section class="panel mobile-result-panel" id="panel-mobile-result" role="tabpanel" aria-labelledby="mobileResultTitle">
+        <div class="mobile-result-shell">
+          <div class="mobile-result-top">
+            <button class="button subtle back-button" id="mobileResultBackBtn" type="button">Back</button>
+            <span class="mobile-result-icon" id="mobileResultIcon" aria-hidden="true"></span>
+          </div>
+          <div class="mobile-result-copy">
+            <p class="eyebrow" id="mobileResultKicker">Result</p>
+            <h2 id="mobileResultTitle">Your next step</h2>
+            <p id="mobileResultSummary">Lantern will keep the result narrow and usable.</p>
+          </div>
+          <div class="mobile-result-body" id="mobileResultBody"></div>
+          <div class="mobile-result-actions">
+            <button class="button primary" id="mobileResultPrimaryBtn" type="button">Continue</button>
+            <button class="button subtle" id="mobileResultCopyBtn" type="button">Copy</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel is-active" id="panel-dashboard" role="tabpanel" aria-labelledby="nav-dashboard">
+        <div class="panel-head">
+          <div>
+            <p class="eyebrow">Today</p>
+            <h2>What do you need right now?</h2>
+            <p class="panel-copy">
+              Pick what is happening. Lantern will choose the right tool.
+            </p>
+          </div>
+        </div>
+
+        <article class="card today-quickstart-card">
+          <div class="today-quickstart-shell">
+            <div class="today-entry-copy">
+              <div class="today-mobile-brand" aria-hidden="true">
+            <img class="brand-mark" src="/lantern/icon.svg" alt="">
+                <div class="today-mobile-brand-copy">
+                  <p class="eyebrow">Lantern</p>
+                  <strong>Lantern</strong>
+                </div>
+              </div>
+
+              <section class="first-minute-guide" id="firstMinuteGuide" aria-labelledby="firstMinuteTitle" hidden>
+                <div class="first-minute-copy">
+                  <p class="eyebrow">First minute</p>
+                  <h3 id="firstMinuteTitle">Start where you are.</h3>
+                  <p class="microcopy">
+                    If study feels too much, Lantern can offer one small move.
+                  </p>
+                </div>
+
+                <div class="first-minute-steps" aria-label="What to do first">
+                  <span>Pick the closest fit.</span>
+                  <span>Take one small move.</span>
+                  <span>Save your place before stopping.</span>
+                </div>
+
+                <div class="first-minute-actions">
+                  <button class="button primary" id="firstMinuteStartBtn" type="button">Choose for me</button>
+                  <button class="button subtle" id="firstMinuteChooseBtn" type="button">Choose myself</button>
+                </div>
+
+                <button class="first-minute-dismiss" id="firstMinuteDismissBtn" type="button">
+                  Hide this next time
+                </button>
+              </section>
+
+              <div class="section-heading today-entry-heading">
+                <p class="eyebrow">Start here</p>
+                <h3>What do you need right now?</h3>
+                <p class="microcopy">Not sure? Pick the closest one. Lantern will guide the next step.</p>
+              </div>
+
+              <p class="microcopy quick-route-note">The goal is orientation, not getting it exactly right.</p>
+              <div class="today-inline-feedback" id="todayInlineFeedback" hidden></div>
+
+              <div class="button-row quickstart-actions">
+                <button class="button subtle" id="lowEnergyAssistBtn">Choose for me</button>
+              </div>
+
+            </div>
+
+            <div class="today-entry-routes">
+              <div class="quick-route-grid" id="quickRouteButtons" role="group" aria-label="Quick start choices">
+                <button class="quick-route-button" type="button" data-route-target="regulate" aria-pressed="false">
+                  <span class="route-symbol" aria-hidden="true"></span>
+                  <span class="quick-route-kicker">Cannot start</span>
+                  <strong>I am not ready yet</strong>
+                  <span>Settle your body before study.</span>
+                </button>
+                <button class="quick-route-button" type="button" data-route-target="planner" aria-pressed="false">
+                  <span class="route-symbol" aria-hidden="true"></span>
+                  <span class="quick-route-kicker">First step</span>
+                  <strong>I need the first step</strong>
+                  <span>Make one visible next move.</span>
+                </button>
+                <button class="quick-route-button" type="button" data-route-target="calendar" aria-pressed="false">
+                  <span class="route-symbol" aria-hidden="true"></span>
+                  <span class="quick-route-kicker">Due date</span>
+                  <strong>I have a due date</strong>
+                  <span>Put it somewhere visible.</span>
+                </button>
+                <button class="quick-route-button" type="button" data-route-target="unpack" aria-pressed="false">
+                  <span class="route-symbol" aria-hidden="true"></span>
+                  <span class="quick-route-kicker">Task unclear</span>
+                  <strong>I do not know what this wants</strong>
+                  <span>Translate the brief before starting.</span>
+                </button>
+              </div>
+
+              <div class="today-mobile-secondary">
+                <button class="button subtle" id="showMoreTodayBtn" type="button">More tools</button>
+              </div>
+
+              <p class="today-desktop-note">Need reflection or a clean stop? Open <strong>Profile</strong> or <strong>Finish</strong> from the sidebar when you are ready.</p>
+            </div>
+          </div>
+
+          <div class="dashboard-brand-echo" role="img" aria-label="Lantern. One next step is enough.">
+            <img class="dashboard-brand-mark" src="/lantern/icon.svg" alt="">
+            <div class="dashboard-brand-wordmark">
+              <strong>Lantern</strong>
+              <span>One next step is enough.</span>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <section class="panel" id="panel-dashboard-options" role="tabpanel" aria-labelledby="nav-dashboard">
+        <div class="panel-head panel-head-back">
+          <button class="button subtle back-button" id="backToTodayBtn" type="button">Back to Today</button>
+          <div>
+            <p class="eyebrow">More tools</p>
+            <h2>Choose one tool</h2>
+            <p class="panel-copy">
+              Pick the closest one. You do not need to set anything up first.
+            </p>
+          </div>
+        </div>
+
+        <div class="grid two-up today-grid today-options-grid">
+          <details class="card today-deep-dive disclosure" id="todayDeepDive" hidden>
+            <summary class="disclosure-summary">
+              <p class="eyebrow">How it feels</p>
+              <h3>Pick what is getting in the way</h3>
+              <p class="microcopy">This helps Lantern choose a gentler first step. It is not a label.</p>
+            </summary>
+            <div class="disclosure-body">
+              <div class="section-heading">
+                <p class="eyebrow">How it feels</p>
+                <h3>How does the work feel right now?</h3>
+                <p class="microcopy">Tap the closest fit.</p>
+              </div>
+
+              <div class="brain-state-grid" id="studyStateButtons" role="group" aria-label="Current study state">
+                <button class="state-card" type="button" data-study-state="overwhelmed" aria-pressed="false">
+                  <span class="state-kicker">Overloaded</span>
+                  <strong>Everything feels too big</strong>
+                  <span>Use this when the work arrives as one heavy block.</span>
+                </button>
+                <button class="state-card" type="button" data-study-state="confused" aria-pressed="false">
+                  <span class="state-kicker">Confused</span>
+                  <strong>I cannot tell what counts</strong>
+                  <span>Use this when the brief, reading, or instructions feel muddy.</span>
+                </button>
+                <button class="state-card" type="button" data-study-state="avoiding" aria-pressed="false">
+                  <span class="state-kicker">Hard to begin</span>
+                  <strong>I keep circling the task</strong>
+                  <span>Use this when the task feels hard to touch.</span>
+                </button>
+                <button class="state-card" type="button" data-study-state="drifting" aria-pressed="false">
+                  <span class="state-kicker">Losing pieces</span>
+                  <strong>I keep losing pieces</strong>
+                  <span>Use this when notes, reading details, or next steps keep slipping away.</span>
+                </button>
+                <button class="state-card state-card-wide" type="button" data-study-state="hyperfocused" aria-pressed="false">
+                  <span class="state-kicker">Running too hot</span>
+                  <strong>I may not stop well if I keep going</strong>
+                  <span>Use this when you are going fast and need a clean stopping point.</span>
+                </button>
+              </div>
+
+              <div class="today-state-brief is-empty" id="todayStateBrief">
+                <strong>Pick the closest fit, not the perfect label.</strong>
+                <p>Lantern uses this to choose a gentler first step.</p>
+              </div>
+            </div>
+          </details>
+
+          <div class="card today-options-card">
+            <div class="section-heading today-direct-heading">
+              <p class="eyebrow">Toolbox</p>
+              <h3>What would help?</h3>
+              <p class="microcopy">Choose one tool. Everything else can wait.</p>
+            </div>
+
+            <div class="triage-grid" id="triageButtons">
+              <button class="path-card" type="button" data-route-target="regulate">
+                <span class="path-kicker">Not ready yet</span>
+                <strong>to settle before study</strong>
+                <span>Best when you are not ready to work yet.</span>
+              </button>
+              <button class="path-card" type="button" data-route-target="planner">
+                <span class="path-kicker">First step</span>
+                <strong>to make a task smaller</strong>
+                <span>Best when you know the task but cannot get going.</span>
+              </button>
+              <button class="path-card" type="button" data-route-target="calendar">
+                <span class="path-kicker">Due dates</span>
+                <strong>to add a due date</strong>
+                <span>Best when due dates, weeks, or the study-period shape feel hard to hold.</span>
+              </button>
+              <button class="path-card" type="button" data-route-target="focus">
+                <span class="path-kicker">Timer</span>
+                <strong>a calm timer</strong>
+                <span>Best when time feels slippery or starting needs a calm edge.</span>
+              </button>
+              <button class="path-card" type="button" data-route-target="unpack">
+                <span class="path-kicker">Task unclear</span>
+                <strong>to understand the task</strong>
+                <span>Best when the assignment language is muddy or stressful.</span>
+              </button>
+              <button class="path-card" type="button" data-route-target="notes">
+                <span class="path-kicker">Notes</span>
+                <strong>to save notes</strong>
+                <span>Best when ideas, questions, or reading details keep slipping away.</span>
+              </button>
+              <button class="path-card" type="button" data-route-target="profile">
+                <span class="path-kicker">Study supports</span>
+                <strong>to save what helps</strong>
+                <span>Best when you need to understand your study pattern or prepare for advising.</span>
+              </button>
+              <button class="path-card" type="button" data-route-target="finish">
+                <span class="path-kicker">Stop safely</span>
+                <strong>to save where to come back</strong>
+                <span>Best when you need to stop without carrying it all in your head.</span>
+              </button>
+            </div>
+
+            <button class="button subtle today-options-actions" id="resumeThreadBtn" hidden>Continue where I left off</button>
+
+            <details class="today-checkin disclosure" id="todayCheckin">
+              <summary class="disclosure-summary">
+                <p class="eyebrow">More detail</p>
+                <h3>Fit the suggestion</h3>
+                <p class="microcopy">Only use this if extra detail would help.</p>
+              </summary>
+              <div class="disclosure-body">
+                <div class="field-group">
+                  <span class="field-label">Energy today</span>
+                  <div class="choice-grid battery-grid" id="batteryButtons" role="radiogroup" aria-label="Energy today">
+                    <button class="choice-pill" type="button" role="radio" aria-checked="false" data-battery="1">Very low</button>
+                    <button class="choice-pill" type="button" role="radio" aria-checked="false" data-battery="2">Low</button>
+                    <button class="choice-pill" type="button" role="radio" aria-checked="false" data-battery="3">Steady</button>
+                    <button class="choice-pill" type="button" role="radio" aria-checked="false" data-battery="4">Good</button>
+                    <button class="choice-pill" type="button" role="radio" aria-checked="false" data-battery="5">High</button>
+                  </div>
+                </div>
+
+                <div class="field-row">
+                  <label class="field">
+                    <span>How much time do you have?</span>
+                    <select id="timeAvailableSelect">
+                      <option value="5">5 minutes</option>
+                      <option value="15">15 minutes</option>
+                      <option value="30" selected>30 minutes</option>
+                      <option value="60">1 hour</option>
+                      <option value="120">2+ hours</option>
+                    </select>
+                  </label>
+
+                  <label class="field detail-only">
+                    <span>What matters most today?</span>
+                    <input
+                      id="todayIntentInput"
+                      type="text"
+                      placeholder="e.g. start my discussion post, understand the assignment brief, review my lecture notes"
+                    >
+                  </label>
+                </div>
+
+                <fieldset class="field-group detail-only">
+                  <legend class="field-label">What is getting in the way?</legend>
+                  <div class="choice-grid" id="blockerCheckboxes"></div>
+                </fieldset>
+
+                <div class="button-row">
+                  <button class="button primary" id="generateRouteBtn">Suggest my next move</button>
+                  <button class="button subtle" id="fiveMinuteBtn">I only have 5 minutes</button>
+                </div>
+              </div>
+            </details>
+
+            <article class="card output-card today-route-card" hidden>
+              <div class="section-heading">
+                <p class="eyebrow">Right now</p>
+                <h3 id="todayRouteLabel">Choose a path that fits what is happening</h3>
+              </div>
+              <div class="mode-callout" id="supportStateCallout">
+                <strong id="supportStateCalloutTitle">Balanced support</strong>
+                <p id="supportStateCalloutCopy">Balanced guidance with one clear next move and optional detail when you want it.</p>
+              </div>
+              <div id="todayOutput" class="rich-output empty">
+                Choose a path, or add optional detail if you want Lantern to fit this moment more closely.
+              </div>
+              <div class="button-row today-output-actions">
+                <button class="button primary" id="openRouteBtn" disabled>Open selected space</button>
+                <button class="button subtle" id="resetTodayBtn">Start over</button>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" id="panel-regulate" role="tabpanel" aria-labelledby="nav-regulate">
+        <div class="panel-head">
+          <div>
+            <p class="eyebrow">I am not ready yet</p>
+            <h2>Get steady first</h2>
+            <p class="panel-copy">
+              No need to work yet. Help your body arrive first.
+            </p>
+          </div>
+        </div>
+
+        <div class="grid two-up regulate-grid">
+          <article class="card regulate-start-card">
+            <div class="section-heading">
+              <p class="eyebrow">Step 1</p>
+              <h3>What feels closest?</h3>
+              <p class="microcopy">Pick one. It does not have to be exact.</p>
+            </div>
+
+            <div class="regulation-state-grid" id="regulationStateButtons" role="group" aria-label="What feels closest">
+              <button class="regulation-state-button is-selected" type="button" data-regulation-signal="overwhelmed" aria-pressed="true">
+                <strong>Too much</strong>
+                <span>Everything feels big or loud.</span>
+              </button>
+              <button class="regulation-state-button" type="button" data-regulation-signal="frozen" aria-pressed="false">
+                <strong>Frozen</strong>
+                <span>Starting feels locked.</span>
+              </button>
+              <button class="regulation-state-button" type="button" data-regulation-signal="agitated" aria-pressed="false">
+                <strong>Agitated</strong>
+                <span>There is too much charge.</span>
+              </button>
+              <button class="regulation-state-button" type="button" data-regulation-signal="tired" aria-pressed="false">
+                <strong>Tired</strong>
+                <span>Energy is low.</span>
+              </button>
+              <button class="regulation-state-button" type="button" data-regulation-signal="avoiding" aria-pressed="false">
+                <strong>Avoiding</strong>
+                <span>The task is hard to touch.</span>
+              </button>
+              <button class="regulation-state-button" type="button" data-regulation-signal="emotional" aria-pressed="false">
+                <strong>Big feelings</strong>
+                <span>This has feelings attached.</span>
+              </button>
+            </div>
+
+            <article class="regulation-next-card" id="regulationNextCard" aria-live="polite">
+              <p class="eyebrow">Step 2</p>
+              <h4 id="regulationStepTitle">Lower the input first</h4>
+              <p id="regulationStepCopy">Dim light, reduce sound, close one tab, or clear one small patch.</p>
+              <p class="microcopy" id="regulationBridgeCopy">Then sit near the work. You do not have to start yet.</p>
+            </article>
+
+            <div class="regulation-hidden-controls" hidden>
+              <label class="field">
+                <span>What feels closest?</span>
+                <select id="regulateSignalSelect">
+                  <option value="overwhelmed">Overwhelmed</option>
+                  <option value="frozen">Frozen</option>
+                  <option value="agitated">Agitated</option>
+                  <option value="tired">Tired</option>
+                  <option value="avoiding">Avoiding</option>
+                  <option value="emotional">Emotionally loaded</option>
+                </select>
+              </label>
+
+              <label class="field">
+                <span>What support feels okay?</span>
+                <select id="regulateAnchorSelect">
+                  <option value="pressure">Pressure or weight</option>
+                  <option value="movement">Movement</option>
+                  <option value="sensory">Less noise, light, or clutter</option>
+                  <option value="grounding">Grounding with one object</option>
+                  <option value="breathing">One slower exhale</option>
+                  <option value="body">Water, food, bathroom, temperature</option>
+                </select>
+              </label>
+            </div>
+
+            <details class="regulation-detail disclosure">
+              <summary class="disclosure-summary">
+                <p class="eyebrow">Optional</p>
+                <h4>Add detail if useful</h4>
+              </summary>
+              <label class="field">
+                <span>Add more detail if useful</span>
+                <input
+                  id="regulateLoadInput"
+                  type="text"
+                  placeholder="e.g. dim light, get water, sit near the work, text someone"
+                >
+              </label>
+            </details>
+
+            <div class="regulation-menu" id="regulationMenu" role="group" aria-label="Regulation strategy menu" hidden>
+              <button class="regulation-option is-selected" type="button" data-regulation-strategy="pressure">
+                <strong>Add pressure</strong>
+                <span>Feet down, weighted item, or wall push.</span>
+              </button>
+              <button class="regulation-option" type="button" data-regulation-strategy="movement">
+                <strong>Move a little</strong>
+                <span>Pace, stretch, shake out, or change posture.</span>
+              </button>
+              <button class="regulation-option" type="button" data-regulation-strategy="sensory">
+                <strong>Lower input</strong>
+                <span>Light, sound, tabs, clutter, or notifications.</span>
+              </button>
+              <button class="regulation-option" type="button" data-regulation-strategy="grounding">
+                <strong>Find one object</strong>
+                <span>Name colour, edge, texture, or weight.</span>
+              </button>
+              <button class="regulation-option" type="button" data-regulation-strategy="breathing">
+                <strong>Use breath gently</strong>
+                <span>Only one slower exhale if it feels okay.</span>
+              </button>
+              <button class="regulation-option" type="button" data-regulation-strategy="body">
+                <strong>Check body needs</strong>
+                <span>Water, food, bathroom, meds, or temperature.</span>
+              </button>
+            </div>
+
+            <div class="button-row">
+              <button class="button primary" id="buildRegulationBtn" type="button">Show one settling step</button>
+              <button class="button subtle" id="tryAnotherRegulationBtn" type="button" hidden>Try another</button>
+            </div>
+          </article>
+
+          <article class="card output-card regulate-bridge-card" hidden>
+            <div class="section-heading">
+              <p class="eyebrow">Step 3</p>
+              <h3>Choose what happens next</h3>
+            </div>
+            <div id="regulateOutput" class="rich-output empty">
+              Your settling step will appear here.
+            </div>
+            <div class="button-row regulate-after-actions">
+              <button class="button primary" id="regulateToPlanBtn" type="button">I can do one tiny work step</button>
+              <button class="button subtle" id="regulateSaveCueBtn" type="button">Not yet, save where to come back</button>
+              <button class="button subtle" id="copyRegulationBtn" type="button">Copy step</button>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="panel" id="panel-planner" role="tabpanel" aria-labelledby="nav-planner">
+        <div class="panel-head">
+          <div>
+            <p class="eyebrow">Plan</p>
+            <h2>Find the first step</h2>
+            <p class="panel-copy">
+              Make the task smaller before you try to do it.
+            </p>
+          </div>
+        </div>
+
+        <div class="grid two-up">
+          <article class="card">
+            <label class="field">
+              <span>What is the task?</span>
+              <textarea
+                id="taskInput"
+                rows="4"
+                placeholder="e.g. write the first 400 words of my sociology essay, read chapter 3 and make notes, email my lecturer about an extension"
+              ></textarea>
+            </label>
+
+            <div class="field-row">
+              <label class="field">
+                <span>Due date</span>
+                <input id="taskDueInput" type="date">
+              </label>
+
+              <label class="field">
+                <span>Energy for this task</span>
+                <select id="taskEnergySelect">
+                  <option value="low">Low</option>
+                  <option value="medium" selected>Medium</option>
+                  <option value="high">High</option>
+                </select>
+              </label>
+            </div>
+
+            <fieldset class="field-group">
+              <legend class="field-label">Task blockers</legend>
+              <div class="choice-grid" id="plannerBlockers"></div>
+            </fieldset>
+
+            <div class="button-row">
+              <button class="button primary" id="buildPlanBtn">Build my first-step plan</button>
+              <button class="button subtle" id="copyPlanBtn" hidden>Copy plan</button>
+            </div>
+          </article>
+
+          <article class="card output-card planner-output-card" hidden>
+            <div class="section-heading">
+              <p class="eyebrow">Micro-plan</p>
+              <h3>One visible step</h3>
+            </div>
+            <div id="plannerOutput" class="rich-output empty">
+              Your first step will appear here.
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="panel" id="panel-calendar" role="tabpanel" aria-labelledby="nav-calendar">
+        <div class="panel-head">
+          <div>
+            <p class="eyebrow">Calendar</p>
+            <h2>Map the study period</h2>
+            <p class="panel-copy">
+              Save due dates and see what is coming without holding it all in your head.
+            </p>
+          </div>
+        </div>
+
+        <div class="grid two-up calendar-grid">
+          <article class="card calendar-start-card">
+            <div class="section-heading">
+              <p class="eyebrow">Start here</p>
+              <h3>Add one due date</h3>
+              <p class="microcopy">You do not need the whole term. One real date is enough to begin.</p>
+            </div>
+
+            <input id="calendarEditId" type="hidden">
+
+            <label class="field">
+              <span>What is due?</span>
+              <input
+                id="calendarTitleInput"
+                type="text"
+                placeholder="e.g. Psychology reflection, biology quiz, placement form"
+              >
+            </label>
+
+            <div class="field-row">
+              <label class="field">
+                <span>Subject or course</span>
+                <input id="calendarCourseInput" type="text" placeholder="Optional">
+              </label>
+
+              <label class="field">
+                <span>Due date</span>
+                <input id="calendarDueInput" type="date">
+              </label>
+            </div>
+
+            <div class="field-row">
+              <label class="field">
+                <span>Kind of task</span>
+                <select id="calendarTypeSelect">
+                  <option value="assignment">Assignment</option>
+                  <option value="quiz">Quiz or test</option>
+                  <option value="exam">Exam</option>
+                  <option value="presentation">Presentation</option>
+                  <option value="reading">Reading or weekly prep</option>
+                  <option value="placement">Placement or practical</option>
+                  <option value="admin">Admin task</option>
+                  <option value="other">Other</option>
+                </select>
+              </label>
+
+              <label class="field">
+                <span>Weighting</span>
+                <input id="calendarWeightInput" type="text" placeholder="Optional, e.g. 30%">
+              </label>
+            </div>
+
+            <label class="field">
+              <span>Small first move</span>
+              <input
+                id="calendarFirstStepInput"
+                type="text"
+                placeholder="e.g. open the brief, make a title page, email one question"
+              >
+            </label>
+
+            <details class="disclosure calendar-extra">
+              <summary class="disclosure-summary">
+                <p class="eyebrow">Optional detail</p>
+                <h3>Add notes if useful</h3>
+                <p class="microcopy">Keep this short. It is a cue, not a second assignment.</p>
+              </summary>
+              <div class="disclosure-body">
+                <div class="field-row">
+                  <label class="field">
+                    <span>Status</span>
+                    <select id="calendarStatusSelect">
+                      <option value="not-started">Not started</option>
+                      <option value="underway">Underway</option>
+                      <option value="waiting">Waiting on something</option>
+                      <option value="done">Done</option>
+                    </select>
+                  </label>
+
+                  <label class="field">
+                    <span>Notes</span>
+                    <input id="calendarNotesInput" type="text" placeholder="Optional support notes, links, or reminders">
+                  </label>
+                </div>
+              </div>
+            </details>
+
+            <div class="button-row calendar-actions">
+              <button class="button primary" id="saveCalendarItemBtn" type="button">Save due date</button>
+              <button class="button subtle" id="clearCalendarFormBtn" type="button">Clear form</button>
+            </div>
+            <p class="microcopy save-status" id="calendarSaveStatus" aria-live="polite"></p>
+          </article>
+
+          <article class="card output-card calendar-output-card">
+            <div class="section-heading">
+              <p class="eyebrow">Term view</p>
+              <h3>13-week visual calendar</h3>
+              <p class="microcopy">Tap a day to add a due date. Tap a coloured block to edit it.</p>
+            </div>
+
+            <details class="calendar-term-card disclosure">
+              <summary class="disclosure-summary">
+                <p class="eyebrow">More detail</p>
+                <h3>Set term dates</h3>
+                <p class="microcopy">Optional: choose trimester, semester, or term dates.</p>
+              </summary>
+              <div class="disclosure-body">
+                <div class="field-row">
+                  <label class="field">
+                    <span>School calendar</span>
+                    <select id="termTypeSelect">
+                      <option value="trimester">Trimester</option>
+                      <option value="semester">Semester</option>
+                      <option value="term">Term</option>
+                    </select>
+                  </label>
+                  <label class="field">
+                    <span>Study period name</span>
+                    <input id="termNameInput" type="text" placeholder="e.g. Semester 1, 2026">
+                  </label>
+                  <label class="field">
+                    <span>Start date</span>
+                    <input id="termStartInput" type="date">
+                  </label>
+                  <label class="field">
+                    <span>End date</span>
+                    <input id="termEndInput" type="date">
+                  </label>
+                </div>
+                <div class="button-row calendar-term-actions" aria-label="Quick term date actions">
+                  <button class="button subtle" id="calendarPrevTermBtn" type="button">Previous 13 weeks</button>
+                  <button class="button subtle" id="calendarMake13WeeksBtn" type="button">Use 13 weeks</button>
+                  <button class="button subtle" id="calendarNextTermBtn" type="button">Next 13 weeks</button>
+                </div>
+              </div>
+            </details>
+
+            <div class="calendar-board-shell">
+              <div class="calendar-board-head">
+                <div>
+                  <p class="eyebrow" id="calendarMapEyebrow">Study period map</p>
+                  <p class="microcopy" id="calendarBoardSummary">Showing a 13-week term map.</p>
+                </div>
+                <p class="microcopy calendar-board-hint">Due dates save on this device.</p>
+              </div>
+              <div id="calendarBoard" class="calendar-board" aria-label="Visual study-period calendar"></div>
+            </div>
+
+            <details class="disclosure calendar-week-strip">
+              <summary class="disclosure-summary">
+                <p class="eyebrow">Week strip</p>
+                <h3>See the term by week</h3>
+                <p class="microcopy">Optional: a quick scan of the 13 weeks.</p>
+              </summary>
+              <div class="disclosure-body">
+                <div id="calendarTimeline" class="calendar-timeline" aria-label="Study-period weeks"></div>
+              </div>
+            </details>
+
+            <div id="calendarOutput" class="rich-output empty">
+              Add one due date. Lantern will build a calm term map here.
+            </div>
+
+            <div class="button-row calendar-copy-actions" hidden>
+              <button class="button subtle" id="copyCalendarBtn" type="button">Copy term plan</button>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="panel" id="panel-focus" role="tabpanel" aria-labelledby="nav-focus">
+        <div class="panel-head">
+          <div>
+            <p class="eyebrow">Focus</p>
+            <h2>Choose a calm timer</h2>
+            <p class="panel-copy">
+              Use a gentle timer block when time feels slippery.
+            </p>
+          </div>
+        </div>
+
+        <div class="grid two-up focus-grid">
+          <article class="card focus-timer-card">
+            <div class="section-heading">
+              <p class="eyebrow">Timer</p>
+              <h3>Choose the smallest timer</h3>
+              <p class="microcopy">This is not discipline. It gives the task a clear start and stop.</p>
+            </div>
+
+            <div class="focus-timer-display" aria-live="polite">
+              <p id="focusPhaseLabel">Focus block</p>
+              <strong id="focusTimerDisplay">10:00</strong>
+              <span id="focusTimerHint">One gentle block. Stop when the timer says stop.</span>
+            </div>
+
+            <div class="focus-preset-grid" id="focusPresetButtons" role="radiogroup" aria-label="Focus timer presets">
+              <button class="focus-preset is-selected" type="button" role="radio" aria-checked="true" data-focus-preset="gentle">
+                <strong>Gentle start</strong>
+                <span>10 focus · 3 break</span>
+              </button>
+              <button class="focus-preset" type="button" role="radio" aria-checked="false" data-focus-preset="classic">
+                <strong>Classic</strong>
+                <span>25 focus · 5 break</span>
+              </button>
+              <button class="focus-preset" type="button" role="radio" aria-checked="false" data-focus-preset="deep">
+                <strong>Longer block</strong>
+                <span>40 focus · 10 break</span>
+              </button>
+            </div>
+
+            <details class="focus-detail disclosure">
+              <summary class="disclosure-summary">
+                <p class="eyebrow">More detail</p>
+                <h3>Name the block</h3>
+                <p class="microcopy">Optional: add what this timer is for.</p>
+              </summary>
+              <div class="disclosure-body">
+                <label class="field">
+                  <span>What is this block for?</span>
+                  <input
+                    id="focusIntentionInput"
+                    type="text"
+                    placeholder="e.g. read two pages, write one messy paragraph, sort my notes"
+                  >
+                </label>
+
+                <label class="field">
+                  <span>When the timer ends, remind me to...</span>
+                  <input
+                    id="focusReturnCueInput"
+                    type="text"
+                    placeholder="e.g. write where I stopped before opening another tab"
+                  >
+                </label>
+              </div>
+            </details>
+
+            <div class="button-row focus-actions">
+              <button class="button primary" id="focusStartBtn" type="button">Start the block</button>
+              <button class="button subtle" id="focusPauseBtn" type="button" hidden>Pause</button>
+              <button class="button subtle" id="focusResetBtn" type="button" hidden>Reset</button>
+              <button class="button subtle" id="focusCompleteBtn" type="button" hidden>Mark done</button>
+            </div>
+
+            <details class="timer-alert-panel disclosure">
+              <summary class="disclosure-summary compact-summary">
+                <span>Timer alerts</span>
+              </summary>
+              <div class="disclosure-body timer-alert-body">
+                <p class="microcopy" id="focusNotificationStatus">Alerts are off. You can still use the timer without them.</p>
+                <button class="button subtle" id="enableTimerAlertsBtn" type="button">Enable alerts</button>
+              </div>
+            </details>
+          </article>
+
+          <article class="card output-card focus-support-card" hidden>
+            <div class="section-heading">
+              <p class="eyebrow">Session cue</p>
+              <h3>Know where to stop</h3>
+            </div>
+            <div id="focusOutput" class="rich-output empty">
+              Pick a timer and start one small block.
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="panel" id="panel-unpack" role="tabpanel" aria-labelledby="nav-unpack">
+        <div class="panel-head">
+          <div>
+            <p class="eyebrow">Unpack</p>
+            <h2>Make the task clear</h2>
+            <p class="panel-copy">
+              Turn assignment language into plainer next actions.
+            </p>
+          </div>
+        </div>
+
+        <div class="grid two-up">
+          <article class="card">
+            <label class="field">
+              <span>Assignment title or prompt</span>
+              <textarea
+                id="promptInput"
+                rows="5"
+                placeholder="Paste the brief, question, or assessment prompt here."
+              ></textarea>
+            </label>
+
+            <div class="field-row">
+              <label class="field">
+                <span>Action word in the prompt</span>
+                <select id="verbSelect"></select>
+              </label>
+
+              <label class="field">
+                <span>Due date</span>
+                <input id="promptDueInput" type="date">
+              </label>
+            </div>
+
+            <label class="field">
+              <span>What are you least sure about?</span>
+              <input
+                id="unclearInput"
+                type="text"
+                placeholder="e.g. structure, references, the argument, what counts as evidence"
+              >
+            </label>
+
+            <label class="field">
+              <span>What kind of work is this?</span>
+              <input
+                id="deliverableSelect"
+                type="text"
+                list="deliverableOptions"
+                placeholder="Type or choose: essay, poster, portfolio, lab report, placement task..."
+              >
+              <datalist id="deliverableOptions">
+                <option value="Essay, report, or literature review"></option>
+                <option value="Discussion post, forum reply, or short response"></option>
+                <option value="Reflection, journal, or portfolio"></option>
+                <option value="Case study, scenario, or client response"></option>
+                <option value="Lab, practical, clinical, or field report"></option>
+                <option value="Annotated bibliography or source review"></option>
+                <option value="Research proposal or project plan"></option>
+                <option value="Presentation, poster, or slides"></option>
+                <option value="Creative project, design, media, or artefact"></option>
+                <option value="Group work, placement, or professional task"></option>
+                <option value="Quiz, test, or exam preparation"></option>
+              </datalist>
+            </label>
+
+            <div class="button-row">
+              <button class="button primary" id="unpackBtn">Unpack this task</button>
+              <button class="button subtle" id="copyUnpackBtn" hidden>Copy unpack summary</button>
+            </div>
+          </article>
+
+          <article class="card output-card unpack-output-card" hidden>
+            <div class="section-heading">
+              <p class="eyebrow">Clear task notes</p>
+              <h3>Plain-language task notes</h3>
+            </div>
+            <div id="unpackOutput" class="rich-output empty">
+              Paste the brief. Lantern will make it clearer.
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="panel" id="panel-notes" role="tabpanel" aria-labelledby="nav-notes">
+        <div class="panel-head">
+          <div>
+            <p class="eyebrow">Notes</p>
+            <h2>Catch one thought</h2>
+            <p class="panel-copy">
+              Capture ideas in blocks you can return to later.
+            </p>
+          </div>
+        </div>
+
+        <div class="grid two-up">
+          <article class="card">
+            <div class="section-heading">
+              <p class="eyebrow">Start here</p>
+              <h3>Write one thing you do not want to lose</h3>
+              <p class="microcopy">One sentence is enough. You can sort it later.</p>
+            </div>
+
+            <details class="notes-detail disclosure">
+              <summary class="disclosure-summary">
+                <p class="eyebrow">More detail</p>
+                <h3>Add title or purpose</h3>
+                <p class="microcopy">Optional. Use only if it helps future-you.</p>
+              </summary>
+              <div class="disclosure-body">
+                <div class="field-row">
+                  <label class="field">
+                    <span>Session or source title</span>
+                    <input id="notesTitleInput" type="text" placeholder="e.g. Week 4 lecture, article on inclusive pedagogy">
+                  </label>
+
+                  <label class="field">
+                    <span>Where is this from?</span>
+                    <input id="notesContextInput" type="text" placeholder="e.g. Sociology tutorial, EDU300 reading, meeting with advisor">
+                  </label>
+                </div>
+
+                <label class="field">
+                  <span>What should these notes help with later?</span>
+                  <input id="notesGoalInput" type="text" placeholder="e.g. draft my discussion post, revise for class, bring one question to advising">
+                </label>
+              </div>
+            </details>
+
+            <div class="note-palette" id="notesPalette" aria-label="Add note blocks">
+              <button class="note-chip" type="button" data-note-add="idea">Add idea</button>
+              <button class="note-chip" type="button" data-note-add="question">Add question</button>
+              <button class="note-chip" type="button" data-note-add="evidence">Add evidence</button>
+              <button class="note-chip" type="button" data-note-add="quote">Add quote</button>
+              <button class="note-chip" type="button" data-note-add="task">Add task</button>
+              <button class="note-chip" type="button" data-note-add="cue">Add memory cue</button>
+            </div>
+
+            <div id="notesBlocks" class="notes-block-list"></div>
+
+            <div class="button-row notes-actions">
+              <button class="button primary" id="buildNotesBtn">Save this thought</button>
+              <button class="button subtle" id="saveNotesBtn">Save this notes session</button>
+              <button class="button subtle" id="copyNotesBtn" hidden>Copy review notes</button>
+            </div>
+          </article>
+
+          <article class="card output-card notes-output-card" hidden>
+            <div class="section-heading">
+              <p class="eyebrow">Review notes</p>
+              <h3>A return point for later</h3>
+            </div>
+            <div id="notesOutput" class="rich-output empty">
+              Your review notes will appear here.
+            </div>
+
+            <div class="subpanel">
+              <div class="section-heading">
+                <p class="eyebrow">Saved sessions</p>
+                <h3>What you have already captured</h3>
+              </div>
+              <div id="notesHistory" class="stack-sm empty">No saved sessions yet.</div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="panel" id="panel-profile" role="tabpanel" aria-labelledby="nav-profile">
+        <div class="panel-head">
+          <div>
+            <p class="eyebrow">Profile</p>
+            <h2>Answer one prompt</h2>
+            <p class="panel-copy">
+              Name patterns and supports, not labels.
+            </p>
+          </div>
+        </div>
+
+        <div class="grid two-up">
+          <article class="card">
+            <div class="section-heading">
+              <p class="eyebrow">One question</p>
+              <h3>One question at a time</h3>
+              <p class="microcopy">Choose what feels familiar in real study life.</p>
+            </div>
+
+            <div class="profile-progress-card" hidden>
+              <div class="profile-progress-head">
+                <div>
+                  <p class="eyebrow">Progress</p>
+                  <h3 id="profileProgressLabel">Question 1 of 6</h3>
+                </div>
+                <strong id="profileProgressCount">0 / 6</strong>
+              </div>
+              <div class="profile-progress-track" aria-hidden="true">
+                <span id="profileProgressFill"></span>
+              </div>
+              <p class="microcopy" id="profileProgressCopy">Lantern remembers where you paused, so you can answer this gradually.</p>
+            </div>
+
+            <div id="profileQuestionCard"></div>
+
+            <div class="button-row profile-controls">
+              <button class="button subtle" id="profileBackBtn" type="button">Previous</button>
+              <button class="button subtle" id="profileSkipBtn" type="button">Skip for now</button>
+              <button class="button primary" id="profileNextBtn" type="button">Next prompt</button>
+            </div>
+
+            <details class="profile-detail disclosure">
+              <summary class="disclosure-summary">
+                <p class="eyebrow">More detail</p>
+                <h3>See saved answers</h3>
+                <p class="microcopy">Optional. Keep answering one prompt at a time.</p>
+              </summary>
+              <div class="disclosure-body">
+                <div class="subpanel">
+                  <div class="section-heading">
+                    <p class="eyebrow">Answers so far</p>
+                    <h3>What you have answered so far</h3>
+                  </div>
+                  <div id="profileAnswerTrail" class="stack-sm empty">No pattern answers saved yet.</div>
+                </div>
+
+                <div class="button-row">
+                  <button class="button primary" id="buildProfileBtn">Show what helps me</button>
+                  <button class="button subtle" id="copyProfileBtn" hidden>Copy profile</button>
+                </div>
+              </div>
+            </details>
+          </article>
+
+          <article class="card output-card profile-output-card" hidden>
+            <div class="section-heading">
+              <p class="eyebrow">What helps</p>
+              <h3>What tends to help you work</h3>
+            </div>
+            <div id="profileOutput" class="rich-output empty">
+              Your support profile will appear here.
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="panel" id="panel-finish" role="tabpanel" aria-labelledby="nav-finish">
+        <div class="panel-head">
+          <div>
+            <p class="eyebrow">Finish</p>
+            <h2>Leave a return point</h2>
+            <p class="panel-copy">
+              Stop in a way that makes coming back easier.
+            </p>
+          </div>
+        </div>
+
+        <div class="grid two-up">
+          <article class="card">
+            <div class="section-heading">
+              <p class="eyebrow">Start here</p>
+              <h3>Save where to come back</h3>
+              <p class="microcopy">Write the smallest useful return cue.</p>
+            </div>
+
+            <label class="field">
+              <span>What should be easy to find next time?</span>
+              <textarea
+                id="nextTimeInput"
+                rows="4"
+                placeholder="e.g. Start by emailing for clarification, then open the draft."
+              ></textarea>
+            </label>
+
+            <details class="finish-detail disclosure">
+              <summary class="disclosure-summary">
+                <p class="eyebrow">More detail</p>
+                <h3>Close gently</h3>
+                <p class="microcopy">Optional: note what helped or what to make lighter.</p>
+              </summary>
+              <div class="disclosure-body">
+                <div id="finishChecklist" class="stack-sm"></div>
+
+                <label class="field">
+                  <span>What helped?</span>
+                  <input
+                    id="workedInput"
+                    type="text"
+                    placeholder="e.g. 10-minute timer, low pressure plan, writing the first ugly sentence"
+                  >
+                </label>
+
+                <label class="field">
+                  <span>What should feel lighter next time?</span>
+                  <input
+                    id="avoidInput"
+                    type="text"
+                    placeholder="e.g. too many options, long reading blocks, starting with the whole brief"
+                  >
+                </label>
+              </div>
+            </details>
+
+            <div class="button-row">
+              <button class="button primary" id="saveFinishBtn">Save my return point</button>
+              <button class="button subtle" id="copyFinishBtn" hidden>Copy summary</button>
+            </div>
+          </article>
+
+          <article class="card output-card finish-output-card" hidden>
+            <div class="section-heading">
+              <p class="eyebrow">Return point</p>
+              <h3>Make coming back easier</h3>
+            </div>
+            <div id="finishOutput" class="rich-output empty">
+              Save one clear return point. Lantern will keep it visible for next time.
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script type="module" src="./js/app.js?v=20260602a"></script>
+</body>
+</html>

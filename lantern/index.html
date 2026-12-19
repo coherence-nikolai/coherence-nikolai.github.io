@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta name="theme-color" content="#f9f6ef">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' data: blob:; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
+<title>Lantern · Your study companion</title><link rel="canonical" href="https://coherence-nikolai.app/lantern/"><link rel="icon" href="icon.svg"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon.png">
+<link rel="stylesheet" href="style.css"></head>
+<body>
+<header><button id="home" aria-label="Lantern home"><svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true"><g stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" fill="none"><path d="M12 15V11a8 8 0 1 1 16 0v4M10 15l10-6 10 6zM13 16l-2 15h18l-2-15zM11 31l-2 4h22l-2-4z"/><path fill="#f6ad40" stroke="none" d="M20 17Q10 29 20 29Q29 29 20 17"/></g></svg>Lantern</button>
+<nav aria-label="Study"><a href="/collection/study/">All tools</a><button aria-label="Display settings" id="display">Aa</button></nav></header>
+<div id="vista" aria-hidden="true"></div>
+<main id="main" tabindex="-1">
+<section id="start"><p class="eyebrow">Your study companion</p><h1>What would help right now?</h1>
+<div class="grid">
+<button data-tool="unpack">Unpack a task</button>
+<button data-tool="plan">Make a plan</button>
+<button data-tool="budget">Divide words or time</button>
+<button data-tool="focus">Focus timer</button>
+<button data-tool="notes">Take notes</button>
+<button data-tool="snapshot">Advisor summary</button></div>
+<p class="muted">These tools keep your work in this tab until you refresh or close it.</p>
+<a class="planner" href="./planner/" target="_blank" rel="noopener noreferrer">Open my saved planner</a>
+<small>Opens in a new tab. Your previous plans stay in this browser.</small>
+<noscript><p>Open this page in a browser with JavaScript enabled to use the tools.</p></noscript></section>
+<section hidden id="task"><button class="back">← All study tools</button><div id="work"></div></section>
+</main><footer><button id="privacy">Privacy &amp; reset</button><a href="/unfurl/">Unfurl</a><a href="/mosaic/">Mosaic</a></footer>
+<dialog aria-labelledby="title"><div class="row"><h2 id="title"></h2><button id="close" aria-label="Close">×</button></div><div id="inside"></div></dialog>
+<script src="study.js"></script><script src="budget.js"></script><script src="public.js"></script></body></html>

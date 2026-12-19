@@ -1,0 +1,17 @@
+{
+  "name": "Lantern Academic Skills Companion",
+  "short_name": "Lantern",
+  "description": "A calmer study companion for neurodivergent students.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f5efe6",
+  "theme_color": "#f5efe6",
+  "icons": [
+    {
+      "src": "/lantern/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
