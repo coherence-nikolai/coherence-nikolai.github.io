@@ -1,39 +1,528 @@
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <meta name="theme-color" content="#3F7C6B" />
-    <meta name="apple-mobile-web-app-capable" content="yes" />
-    <meta name="apple-mobile-web-app-title" content="Scaffold" />
-    <meta
-      name="description"
-      content="Scaffold is a local-first executive-function rescue app for turning stuck moments into next physical actions."
-    />
-    <meta property="og:title" content="Scaffold" />
-    <meta
-      property="og:description"
-      content="Not reminders. Rescue. A local-first executive-function rescue frame for one next physical action."
-    />
-    <meta property="og:type" content="website" />
-    <meta property="og:image" content="https://coherence-nikolai.app/scaffold/social-card.svg" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Scaffold" />
-    <meta
-      name="twitter:description"
-      content="Not reminders. Rescue. A local-first executive-function rescue frame for one next physical action."
-    />
-    <meta name="twitter:image" content="https://coherence-nikolai.app/scaffold/social-card.svg" />
-    <link rel="manifest" href="manifest.webmanifest" />
-    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
-    <link rel="apple-touch-icon" href="app-icon.svg" />
-    <title>Scaffold</title>
-    <script type="module" crossorigin src="./assets/index-DQInRYmQ.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-DDLEFC2U.css">
-  <link rel="stylesheet" href="/assets/tool-context.css?v=20260907-r2">
-<script defer src="/assets/tool-context.js?v=20260907-r2"></script>
-</head>
-  <body>
-    <div id="root"></div>
-  </body>
-</html>
+<!doctype html><html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f8f7ef">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-4Y2BpVithD8gow5q9v+TXvR2ktq02KmorGeYHZDMgQU='; style-src 'sha256-idLAacrK/Untu9dU9No2SE6OZYGLFNSwSWlHqsKXDVY='; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="description" content="Plan an assessment, map marking criteria to paragraphs and save your TEEL outline as a Word document."><link rel="canonical" href="https://coherence-nikolai.app/scaffold/"><meta property="og:image" content="https://coherence-nikolai.app/scaffold/social-card.svg"><title>Scaffold · Assessment planner</title><style>*{box-sizing:border-box}
+body{margin:0;background:#f5f4ec;color:#193f3b;font:16px/1.5 system-ui,sans-serif;--green:#17594e;--line:#d9dfd6}
+header,.row,nav,.brand,button{display:flex;align-items:center;gap:10px}
+header{justify-content:space-between;padding:0 5%;height:74px;background:#fffef9}
+.brand,h1,h2{font:normal 32px Georgia,serif;letter-spacing:-.035em}
+.brand{font-size:29px}
+#scene{position:relative;height:clamp(228px,23vw,350px)}
+#art,#art svg{width:100%;height:100%;display:block}
+#view{position:absolute;top:18px;right:5%;background:#fffcf0e8;font-size:14px}
+main{width:min(790px,94%);margin:-62px auto 60px;position:relative}
+nav{padding:7px;background:#fffef9;border-radius:22px 22px 0 0;border-bottom:1px solid var(--line);gap:4px}
+nav button{flex:1;border-radius:16px;min-height:49px}
+button{border:0;background:transparent;color:var(--green);font:600 15px/1.3 system-ui;min-height:44px;padding:10px 16px;border-radius:24px;cursor:pointer;justify-content:center}
+button svg{width:20px;height:20px;flex:none}
+button:hover,.soft,button[aria-current]{background:#e2eee6}
+button:hover{box-shadow:inset 0 0 0 2px #91b7a6}
+.primary,.primary:hover{background:var(--green);color:white;padding:14px 22px}
+:focus-visible{outline:3px solid #b16521;outline-offset:2px}
+section,dialog{background:#fffef9;padding:clamp(22px,4vw,44px);border-radius:0 0 22px 22px;box-shadow:0 14px 40px #182e2910}
+h1,h2,p{margin:0 0 12px;overflow-wrap:anywhere}
+h1{font-size:clamp(30px,4vw,42px)}
+h2{font-size:26px}
+p,small,label{color:#4f6660}
+small{font-size:14px}
+textarea,input,select{display:block;width:100%;color:inherit;background:white;font:inherit;padding:14px;border:1px solid #abbeb4;border-radius:13px;margin:6px 0 14px}
+textarea{resize:vertical;min-height:86px}
+#draft{margin:22px 0 12px;min-height:148px;padding:18px;font-size:17px}
+textarea::placeholder{color:#66766e}
+.row{flex-wrap:wrap}
+.between{justify-content:space-between}
+.block{border-top:1px solid var(--line);padding-top:16px;margin-top:18px}
+.box{padding:18px;background:#f2f3e9;border-radius:16px;margin:16px 0}
+.item{flex:1;min-width:130px;display:block;text-align:left;overflow-wrap:anywhere;font-size:17px;padding:8px;border-radius:10px}
+.item small{display:block;font-weight:400;margin-top:5px}
+#status{display:flex;justify-content:center;align-items:center;gap:8px;margin-top:14px;flex-wrap:wrap}
+dialog{width:min(94%,520px);border:0;border-radius:20px;color:inherit;padding:26px}
+dialog::backdrop{background:#0c2425a6}
+.danger{color:#943d2a}
+label{display:block;font-weight:600;font-size:15px}
+.check{display:flex;gap:8px;align-items:center;min-height:44px}
+input[type=checkbox]{width:19px;height:19px;margin:0;accent-color:var(--green)}
+pre{font:inherit;white-space:pre-wrap;overflow-wrap:anywhere}
+@media(max-width:600px){header{height:62px}.brand{font-size:24px}#scene{height:194px}#view{top:10px}button{padding:10px;font-size:14px}nav button{gap:5px;padding:6px 2px}section{padding:24px 17px}.primary{padding:13px 16px}#privacy{font-size:13px}#draft{min-height:128px}.row{gap:6px}main{margin-top:-52px}nav button{min-height:42px}}
+li,summary{overflow-wrap:anywhere} @media(max-width:380px){nav svg{display:none}nav button{font-size:13px}}
+#scene{height:clamp(165px,18vw,245px)}
+h1{margin-top:8px}summary{cursor:pointer;font-size:17px;font-weight:600;padding:12px 0}summary small{display:block;font-weight:400;margin-top:6px}details[open] summary{margin-bottom:8px}label{margin-top:12px}fieldset{border:1px solid #c5d2c8;border-radius:12px}legend{font-weight:600}.check{margin:0}.check input{flex:none}textarea,input,select{font-size:16px}textarea{min-height:82px}small{overflow-wrap:anywhere}.item{text-align:left;max-width:100%}#status{color:#85371f}#page>.block{margin-top:10px;padding-top:8px}nav{gap:0}nav button{min-width:0}#page>.row>label{flex:1;min-width:135px}#page>.row>label input{min-width:0}
+@media(max-width:400px){nav button{font-size:13px}header{padding:0 3%}.brand{font-size:21px}#privacy{padding:6px}nav{padding:4px}.brand svg{width:24px}}
+.budget{white-space:pre-line;padding:14px;background:#eef2e7;border-radius:12px}
+.prompt{margin-top:22px}.prompt p{margin:4px 0}.prompt label{font-size:17px;color:inherit}.prompt textarea{font-size:16px}
+.formatting{background:#eff4eb;border-radius:16px;margin:18px 0;padding:6px 16px}
+.formatting[open]{padding-bottom:18px}.formatting h2{margin-top:16px}
+.layout{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px}
+.layout input,.layout select{margin-bottom:4px}
+@media(max-width:570px){.layout{grid-template-columns:1fr}}
+</style></head><body spellcheck="false" autocorrect="off" autocomplete="off">
+<header><div class="brand"><svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M3 26h26M3 18h18M3 10h10"/></svg>Scaffold</div><button data-a="settings" id="privacy"></button></header>
+<div id="scene"><div id="art" aria-hidden="true"></div><button id="view" data-a="view"></button></div>
+<main><nav></nav><section id="page"></section><div id="status" role="status"></div><footer class="row between"><a href="/collection/study/">← Neurodivergent tools</a><a download="Scaffold-offline.html" href="./Scaffold-offline.html">Download offline planner</a></footer></main>
+<dialog aria-labelledby="title"></dialog>
+<script>// Seeded cut-paper landscapes. The only input is the scene number.
+function landscape(index) {
+  const i=Number(index)||0, forest=i===1, coast=i===2, sun=forest?614:733;
+  let seed=87+i*173;
+  const rand=()=> (seed=seed*16807%2147483647)/2147483647;
+  const r=n=>Math.round(n), ink='#103638';
+  let s='<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 1200 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false" style="display:block"><defs>';
+  function grad(id,colors,radial=false) {
+    let tag=radial?'radialGradient':'linearGradient';
+    s+='<'+tag+' id="sc'+i+id+'" '+(radial?'':'x1="0" y1="0" x2="0" y2="1"')+'>';
+    colors.forEach((c,j)=>s+='<stop offset="'+j/(colors.length-1)+'" stop-color="'+c+'"/>');
+    s+='</'+tag+'>';
+    return 'url(#sc'+i+id+')';
+  }
+  const sky=grad('sky',coast?['#7eb6c0','#f3dcc1','#ffca92','#ffe7ad']:['#78a5ad','#f7d5ab','#ffc58a','#fff5c3']);
+  const light=grad('light',['#fff7b8','#ffe1a0','#ffcd8c00'],true);
+  const water=grad('water',['#81b3ac','#397c85','#155062']);
+  s+='</defs>';
+  function path(d,c,a=1){s+='<path d="'+d+'" fill="'+c+'" opacity="'+a+'"/>'}
+  function oval(x,y,w,h,c,a=1){s+='<ellipse cx="'+r(x)+'" cy="'+r(y)+'" rx="'+r(w)+'" ry="'+r(h)+'" fill="'+c+'" opacity="'+a+'"/>'}
+  function ridge(points,c,b=3,delta=4) {
+    let [x,y]=points[0],d='M'+x+' '+y;
+    for(let [u,v] of points.slice(1)){
+      for(let t=x+delta;t<u;t+=delta) d+='L'+t+' '+r(y+(v-y)*(t-x)/(u-x)+(rand()-.55)*b);
+      d+='L'+u+' '+v;x=u;y=v;
+    }
+    path(d+'V410H'+points[0][0]+'Z',c)
+  }
+  function cloud(x,y,w,h,c,a) {
+    let d='M'+r(x-w)+' '+r(y);
+    for(let j=0;j<25;j++){
+      const v=j/12-1;
+      d+='L'+r(x+v*w)+' '+r(y-(1-v*v)*h*(.3+rand()*.7));
+    }
+    path(d+'Z',c,a)
+  }
+  path('M0 0H1200V400H0Z',sky);
+  oval(sun,128,390,310,light);
+  oval(sun,128,42,42,'#fffce1');
+  for(let j=0;j<23;j++)cloud(rand()*1300-50,50+rand()*120,20+rand()*145,3+rand()*10,'#fff6d6',.54);
+  if(!forest)for(let [x,y,k] of [[548,105,11],[576,93,7],[589,112,5],[529,94,5]]){
+    s+='<g transform="translate('+x+' '+y+') scale('+k/10+') rotate(-10)">';
+    path('M-11 -3 Q-4 -3 0 0 Q3 -4 10 -5 Q4 -3 0 2 Q-5 -2 -11 -3','#395962');s+='</g>';
+  }
+  if(!coast){
+    ridge([[0,147],[240,85],[366,128],[470,121],[612,169],[700,164],[799,149],[863,153],[970,118],[1070,124],[1200,87]],'#bfaca0',6);
+    ridge([[0,132],[246,162],[388,146],[452,164],[578,174],[668,202],[764,174],[882,168],[922,147],[1010,156],[1200,124]],'#959c9b',5);
+    ridge([[0,86],[152,124],[221,167],[365,171],[458,203],[560,196],[682,236],[760,223],[853,189],[915,196],[1030,172],[1200,118]],'#688892',6);
+    ridge([[0,194],[321,189],[425,223],[530,227],[655,261],[769,253],[895,223],[969,219],[1050,193],[1200,172]],'#4a7180',8);
+    for(let n=0;n<18;n++)cloud(350+600*rand(),181+rand()*104,40+rand()*190,rand()*13,'#ffebce',.33);
+  }
+  function rock(x,y,w,h,base,face,edge){
+    s+='<g transform="translate('+x+' '+y+') scale('+w/100+' '+h/100+')">';
+    path('M0 100L6 77 9 72 11 39 14 35 19 9 28 6 29 1 68 0 81 6 88 23 86 30 92 39 93 61 97 72 95 91 100 98 73 100Z',base);
+    path('M28 6L49 6 56 14 48 32 53 35 51 58 60 63 57 76 68 88 73 100 100 98 95 91 97 72 93 61 92 39 86 30 88 23 81 6 68 0 29 1Z',face);
+    path('M29 1L68 0 81 6 88 23 86 30 92 39 93 61 97 72 85 67 80 44 76 43 78 25 69 8 28 6Z',edge);
+    for(let j=0;j<22;j++){
+      let a=r(24+rand()*57),b=r(8+rand()*68);
+      path('M'+a+' '+b+'l3 1 -1 '+r(rand()*17)+'Z',base,.38);
+      path('M'+a+' '+b+'l'+r(rand()*12)+' -1 -5 2Z',edge,.6)
+    }s+='</g>';
+  }
+  if(!forest&&!coast){
+    ridge([[0,134],[175,152],[245,185],[276,213],[325,221],[445,288],[551,276],[688,306],[764,292],[838,289],[1002,236],[1112,188],[1200,167]],'#335c6c',9,3);
+    for(let [x,y,w,h] of [[398,180,73,124],[341,156,84,144],[276,137,91,148],[129,117,177,145]]){
+      rock(x,y,w,h,'#304c58','#965b48','#efa66b');
+      cloud(x+w*.47,y+8,w*.35,15,'#314e48',1)
+    }
+    ridge([[0,115],[145,151],[246,216],[369,252],[494,272],[609,310],[713,339],[890,304],[1051,246],[1200,216]],'#254e57',15,3);
+    ridge([[0,187],[147,218],[234,263],[329,273],[468,324],[672,367],[822,341],[961,273],[1200,231]],'#1b434c',14,3);
+  }
+  if(coast){
+    path('M0 182H1200V410H0Z',water);
+    for(let j=0;j<240;j++){
+      let x=rand()*1200,y=185+rand()*183;
+      if(j<90)x=sun+(rand()-.5)*(y-122)*1.35;
+      oval(x,y,2+rand()*24,1,j<90?'#fff7c8':'#fffae6',j<90?.64:.31)
+    }
+    path('M1200 99L960 152 951 174 906 184 925 191 1200 217Z','#63868a');
+    path('M0 100L170 145 298 151 360 164 360 196 406 205 0 238Z','#53747c');
+    for(let [x,y,w,h] of [[416,162,36,57],[481,174,27,40],[287,153,102,100],[798,172,49,63],[876,143,164,126]]){
+      oval(x+w*.5,y+h,w*.78,4,'#e3efd8',.9);
+      oval(x+w*.5,y+h,w*.65,3,'#164654',.87);
+      rock(x,y,w,h,'#264954','#885c45','#e7a465');
+    }
+    path('M1200 193Q1122 259 905 270T836 343L1200 400Z','#fff1ce');
+    path('M1200 198Q1122 264 905 275T841 349L1200 400Z','#ecae7a');
+    path('M0 267Q182 281 441 298T741 302Q638 318 442 301T0 267','#d3e6d7',.84);
+  }
+  function gum(x,y,k,c,glint,flip){
+    s+='<g transform="translate('+x+' '+y+') scale('+(flip?-k:k)+' '+k+')">';
+    path('M-32 10Q-11 -12 -22 -109T-16 -248 Q-37 -271 -91 -294L-124 -339 -91 -307 -50 -295 -55 -352 -42 -291 -8 -270Q11 -296 3 -371L-30 -411 -14 -405 0 -394 -1 -464 15 -374Q32 -318 14 -262L57 -297 87 -372 68 -300 143 -341 171 -385 148 -327 63 -281 7 -228Q-11 -179 6 -110T26 10Z',c);
+    path('M12 0Q8 -69 -3 -130T0 -229L35 -266 7 -228Q-11 -179 6 -110T26 10Z',glint,.77);
+    path('M-12 -102L-65 -169 -70 -225 -76 -172 -135 -209 -167 -254 -140 -197 -76 -159 -10 -75Z',c);
+    for(let [u,v] of [[-129,-334],[-46,-353],[79,-372],[161,-370],[-145,-228],[-66,-219],[2,-415]]){
+      for(let j=0;j<12;j++){
+        let a=u+rand()*108-54,b=v+rand()*45-22;
+        oval(a,b,12+rand()*21,6+rand()*11,c,.95);
+        let leaves='';
+        for(let t=0;t<10;t++)leaves+='M'+r(a+rand()*42-21)+' '+r(b+rand()*14-6)+'q-6 10 -3 '+r(8+rand()*18)+'Z';
+        path(leaves,c)
+      }
+    }
+    s+='</g>';
+  }
+  if(forest){
+    for(let j=0;j<47;j++){
+      let x=r(rand()*1200),d=r(rand()*57-28);
+      path('M'+x+' 300l'+d+' -320h7l'+(-d+10)+' 320Z','#3a6962',.47);
+    }
+    ridge([[0,168],[312,237],[604,281],[869,240],[1200,186]],'#547560',11);
+    for(let x of [22,213,388,503,712,812,944,1162])gum(x,288,.64,'#285854','#cca874',x>600);
+    oval(614,132,317,223,light,.69);
+    ridge([[0,212],[301,269],[626,287],[940,264],[1200,201]],'#295443',17);
+    path('M623 280C731 308 499 301 648 330S634 388 597 410H422C501 356 775 366 605 337S710 306 623 280','#dbac73');
+    path('M598 410Q630 377 693 364L570 380 488 410M571 318L657 308 617 321','#b07750');
+    for(let x of [106,348,880,1038])gum(x,366,1.17,ink,'#b0885e',x>600);
+  }
+  ridge([[0,226],[118,272],[278,332],[412,377],[539,404],[666,408],[766,395],[952,318],[1048,305],[1200,228]],ink,22,3);
+  if(!forest){
+    gum(99,407,1.15,ink,'#5d6851',false);
+    gum(1126,407,.94,ink,'#62624b',true);
+  }
+  for(let j=0;j<155;j++){
+    let x=r(rand()*465),y=r(311+x*.24+rand()*27);
+    if(j%2)x=1200-x;
+    let d='';
+    for(let n=0;n<7;n++){
+      let w=r(rand()*68-34),h=r(rand()*66+9);
+      d+='M'+x+' '+y+'q'+r(w/4)+' '+r(-h*.9)+' '+w+' '+(-h)+'q'+r(-w*.7)+' 10 '+(-w)+' '+h+'Z'
+    }
+    path(d,j%3?ink:'#366354')
+  }
+  return s+'</svg>';
+}
+
+'use strict';
+const $=s=>document.querySelector(s), key='scaffold.plan.1', modal=$('dialog');
+const esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const paths={Capture:'M12 5v14M5 12h14',List:'M8 6h13M8 12h13M8 18h13M3 6h.1M3 12h.1M3 18h.1',Focus:'M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0',lock:'M5 10h14v11H5ZM8 10V7a4 4 0 0 1 8 0v3',scene:'M2 19l7-12 5 8 3-5 6 9H2ZM18 5a1 1 0 1 1-2 0 1 1 0 1 1 2 0',arrow:'M3 12h17m-6-6 6 6-6 6'};
+const icon=k=>'<svg aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" fill="none"><path d="'+paths[k]+'"/></svg>';
+const b=(a,t,c='',id='')=>'<button class="'+c+'" data-a="'+a+'" data-id="'+id+'">'+t+'</button>';
+function scenery(){
+ const day=new Date().toDateString();
+ const date=d=>{let t=new Date(d);return Date.UTC(t.getFullYear(),t.getMonth(),t.getDate())};
+ if(!s.locked)s.scene=(s.scene+Math.max(0,(date(day)-date(s.day))/86400000))%3;
+ s.day=day;$('#art').innerHTML=landscape(s.scene);
+ $('#view').innerHTML=icon(s.locked?'lock':'scene')+['Blue Mountains','Eucalypt forest','Australian coast'][s.scene]+' ⌄';save()
+}
+function pop(title,html){
+ modal.innerHTML='<div class="row between"><h2 id="title">'+title+'</h2>'+b('close','Close')+'</div>'+html;
+ if(!modal.open)modal.showModal()
+}
+const fresh=()=>({layout:{},scene:0,locked:false,day:new Date().toDateString(),page:0,q:'',rubric:'',words:'',format:'Essay',criteria:[],sections:[],answer:'',rules:'',seq:1,checks:[]})
+let s=fresh(),persist=false,old,warning=''
+try{old=JSON.parse(localStorage.getItem('scaffold.1'));let data=localStorage.getItem(key);if(data){s=JSON.parse(data);persist=true}else if(old){s.scene=old.scene;s.locked=old.locked}}catch{}
+function save(){
+ if(persist)try{localStorage.setItem(key,JSON.stringify(s));warning=''}catch{warning='Could not save. Download the plan before closing.'}
+ $('#privacy').innerHTML=icon('lock')+(warning?'Save failed':persist?'Saved locally':'Session only')
+ $('#status').textContent=warning
+}
+const cues=[
+ [/\b(evaluate|assess|critique|critically|justify|appraise)\b/i,'What standard will you use to judge the evidence? Which limitation could change your conclusion?'],
+ [/\b(compar\w*|contrast\w*|differ\w*)\b/i,'Which features will you compare on the same basis? Why do the differences matter?'],
+ [/\b(analys\w*|analyz\w*|examin\w*|explain\w*|discuss\w*)\b/i,'How do the parts relate? What explains that relationship? What alternative explanation will you consider?'],
+ [/\b(reflect\w*|insight\w*|learning)\b/i,'Which specific experience challenged an assumption? How will your practice change?'],
+ [/\b(appl\w*|case|scenario|intervention\w*|practice)\b/i,'Which detail from the case supports your choice? How does the theory explain it, and where might it fall short?'],
+ [/\b(research|sources?|evidence|literature|synthesi\w*)\b/i,'Where do your sources agree or disagree? How relevant are their methods, samples and dates to this question?'],
+ [/\b(apa|citations?|referenc\w*)\b/i,'Which citation style and edition apply? How will you match every citation to a reference and check quotations?'],
+ [/\b(structure|writing|communication|presentation|clarity)\b/i,'How will you signal the order of your ideas and connect them for the intended audience?'],
+ [/\b(recommend\w*|propose\w*|design\w*)\b/i,'Who would implement this, what constraints apply and how would you know it worked?'],
+ [/\b(identify|describe|outline|define)\b/i,'Which features must you name or define? Which brief example would make the meaning clear?']
+]
+function hints(text){return cues.filter(([r])=>r.test(text)).map(x=>x[1]).slice(0,3)}
+const formats={'Essay':['Introduction','Main point 1','Main point 2','Main point 3','Conclusion'],'Case study':['Case overview','Key issues','Application of theory','Proposed response','Evaluation'],'Reflection':['Experience','Interpretation','Connection to theory','Future practice'],'Report':['Purpose and scope','Findings','Discussion','Recommendations'],'Literature review':['Scope and focus','Theme 1','Theme 2','Gaps and limitations','Synthesis'],'Short answer':['Direct response','Supporting evidence','Explanation'],'Custom':['Section 1']}
+const prompts=['What does the marker expect you to demonstrate?','What distinguishes a strong response in the rubric?','What evidence, example or draft feature will show this?','How will you explain the link to the question?','What still needs checking?']
+const checks=['Have I answered every part of the question, including the task verbs and any limits?','Have I checked each criterion against the grade descriptor I’m aiming for?','Have I given high-weight criteria enough attention, including those that apply throughout?','Do I know where I need sources, how many and what kinds are required?','Have I checked word limits, referencing, formatting and submission instructions?']
+const field=(label,path,value,placeholder='',rows=2)=>'<label>'+esc(label)+(rows?'<textarea autocomplete="off" rows="'+rows+'" data-field="'+path+'" placeholder="'+esc(placeholder)+'">'+esc(value)+'</textarea>':'<input autocomplete="off" data-field="'+path+'" value="'+esc(value)+'" placeholder="'+esc(placeholder)+'">')+'</label>'
+const tip=t=>'<div class="box">'+t.map(v=>'<p>'+esc(v)+'</p>').join('')+'</div>'
+const layoutFields=[
+ ['org','Organisation or unit','University, college or subject'],
+ ['font','Font','Arial, Times New Roman…'],
+ ['size','Font size (pt)',['9','10','10.5','11','11.5','12','13','14','16','18']],
+ ['spacing','Line spacing',['1','1.15','1.5','2','2.5','3']],
+ ['paper','Page size',['A4','Letter']],
+ ['align','Body alignment',['Left','Justified','Centre','Right']],
+ ['margins','Margins (cm)','One value or top, right, bottom, left'],
+ ['pages','Page numbers',['Top right','Top centre','Bottom right','Bottom centre','None']],
+ ['cover','Cover page and identification','Required template, anonymous marking or student ID rules'],
+ ['headings','Headings and paragraphs','Heading levels, indentation, paragraph spacing'],
+ ['refs','Referencing requirements','Style, edition, reference list and hanging indents'],
+ ['submission','File and submission requirements','File type, naming convention and submission instructions'],
+ ['other','Other requirements','Include any exceptions or paste the organisation’s instructions']
+]
+s.layout??={}
+function layoutPanel(){
+ const f=s.layout
+ return '<details class="formatting"><summary>Organisation’s formatting requirements</summary><p>Use the guide for this assessment. Leave unknown settings blank.</p>'+
+ '<div class="layout">'+layoutFields.map(([k,label,option],i)=>{
+ let value=f[k]||''
+ if(i===8)return '</div><h2>Requirements to check</h2><p>These notes travel with the plan. Apply them yourself in the final assessment.</p><div>'+field(label,'layout.'+k,value,option)
+ if(i>8)return field(label,'layout.'+k,value,option)
+ if(Array.isArray(option))return '<label>'+label+'<select data-field="layout.'+k+'"><option value="">Unspecified</option>'+option.map(t=>'<option '+(value===t?'selected':'')+'>'+t+'</option>').join('')+'</select></label>'
+ return field(label,'layout.'+k,value,option,0)
+ }).join('')+'</div><small>Word uses the selected settings. Blank settings use Arial 11 pt, 1.15 spacing, A4, left alignment, 2.54 cm margins and no page numbers. Font availability depends on your device.</small></details>'
+}
+function layoutText(){return layoutFields.filter(([k])=>s.layout[k]?.trim()).map(([k,t])=>t+' — '+s.layout[k]).join('\n')||'No requirements entered.'}
+function marginValues(){
+ const raw=s.layout.margins?.trim()||'2.54'
+ let m=raw.replace(/cm/gi,'').trim().split(/[,;\s]+/).map(Number)
+ if(m.length===1)m=Array(4).fill(m[0])
+ if(m.length!==4||m.some(x=>!(x>=0&&x<=8)))return null
+ return m.map(x=>Math.round(x*1440/2.54))
+}
+function exportsPanel(){return '<div class="row">'+b('word','Save as Word (.docx)','primary')+b('download','Plain text','soft')+'</div>'}
+// Store OOXML parts without compression. No external libraries or network calls.
+function zipParts(files){
+ const enc=new TextEncoder(),parts=[],directory=[]
+ function header(n,values){
+  let u=new Uint8Array(n),view=new DataView(u.buffer)
+  for(let [offset,num,width=2] of values)width===4?view.setUint32(offset,num,true):view.setUint16(offset,num,true)
+  return u
+ }
+ let pos=0,bytes=0
+ for(let [path,data] of Object.entries(files)){
+  const name=enc.encode(path),body=enc.encode(data),n=body.length
+  let crc=-1
+  for(let v of body){crc^=v;for(let j=0;j<8;j++)crc=(crc>>>1)^((crc&1)?0xedb88320:0)}
+  crc=~crc
+  const h=header(30,[[0,0x04034b50,4],[4,20],[12,33],[14,crc,4],[18,n,4],[22,n,4],[26,name.length]])
+  const c=header(46,[[0,0x02014b50,4],[4,20],[42,pos,4]])
+  c.set(h.subarray(4,30),6)
+  parts.push(h,name,body);directory.push(c,name)
+  pos+=30+name.length+n;bytes+=46+name.length
+ }
+ let count=directory.length/2
+ return new Blob([...parts,...directory,header(22,[[0,0x06054b50,4],[8,count],[10,count],[12,bytes,4],[16,pos,4]])],{type:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'})
+}
+function wordFile(){
+ const f=s.layout,xml=t=>esc(t).replace(/[^\u0009\u000a\u000d\u0020-\ud7ff\ue000-\ufffd\u{10000}-\u{10ffff}]/gu,'')
+ const [top,right,bottom,left]=marginValues()
+ const ns='http://schemas.openxmlformats.org/wordprocessingml/2006/main'
+ const rel='http://schemas.openxmlformats.org/officeDocument/2006/relationships'
+ const pkg='http://schemas.openxmlformats.org/package/2006/relationships'
+ const ct='application/vnd.openxmlformats-officedocument.wordprocessingml.'
+ const font=xml(f.font?.trim()||'Arial'),sz=Number(f.size||11)*2,ln=Math.round(Number(f.spacing||1.15)*240)
+ const align=({Left:'left',Justified:'both',Centre:'center',Right:'right'})[f.align]||'left'
+ const num=f.pages&&f.pages!=='None',where=num&&f.pages.startsWith('Top')?'header':'footer'
+ const [w,h]=f.paper==='Letter'?[12240,15840]:[11906,16838]
+ const face='<w:rFonts w:ascii="'+font+'" w:hAnsi="'+font+'" w:eastAsia="'+font+'" w:cs="'+font+'"/>'
+ const styles=['Normal','Heading1','Heading2','Label'].map((id,i)=>
+ '<w:style w:type="paragraph" '+(!i?'w:default="1" ':'')+'w:styleId="'+id+'"><w:name w:val="'+['Normal','heading 1','heading 2','Plan prompt'][i]+'"/><w:qFormat/><w:pPr>'+(i?'<w:keepNext/>':'')+'<w:spacing w:before="'+[0,280,180,90][i]+'" w:after="'+(i?50:110)+'" w:line="'+ln+'" w:lineRule="auto"/><w:jc w:val="'+(i?'left':align)+'"/>'+(i===1||i===2?'<w:outlineLvl w:val="'+(i-1)+'"/>':'')+'</w:pPr><w:rPr>'+face+(i?'<w:b/>':'')+'<w:sz w:val="'+sz+'"/></w:rPr></w:style>').join('')
+ let body=''
+ function p(t,style='Normal'){
+  for(let line of String(t||'').split(/\r?\n/))body+='<w:p><w:pPr><w:pStyle w:val="'+style+'"/></w:pPr><w:r><w:t xml:space="preserve">'+xml(line)+'</w:t></w:r></w:p>'
+ }
+ const label=(t,v)=>{p(t,'Label');p(v)}
+ p('Assessment plan · '+s.format,'Heading1')
+ label('Assessment question',s.q)
+ if(s.words)p('Word limit · '+s.words)
+ label('Working answer',s.answer)
+ if(s.rules)label('Assessment instructions',s.rules)
+ p('Formatting requirements','Heading2');p(layoutText())
+ p('Outline','Heading1');p(budget())
+ s.sections.forEach((v,i)=>{
+  p((i+1)+'. '+v.name+(v.words?' · '+v.words+' words':''),'Heading2')
+  for(let c of s.criteria.filter(c=>c.links.includes(v.id)))p('Criterion · '+c.text)
+  if(v.plan||!guides[v.role])label('Section notes',v.plan)
+  ;(guides[v.role]||[]).forEach(([t,q],j)=>label(t,v.parts[j]||q))
+  if(v.role==='body')p('Planned citations · '+(v.cites||0))
+ })
+ p('Marking criteria','Heading1')
+ if(s.rubric)label('Criteria still to map',s.rubric)
+ if(!s.rubric&&!s.criteria.length)p('Check the marking guide and add the criteria here.')
+ s.criteria.forEach((c,i)=>{
+  p((i+1)+'. '+c.text,'Heading2');p(status(c))
+  p(s.sections.filter(v=>c.links.includes(v.id)).map(v=>v.name).join(', '))
+  prompts.forEach((q,j)=>label(q,c.notes[j]))
+ })
+ p('Final check','Heading1');checks.forEach((t,i)=>p((s.checks[i]?'[x] ':'[ ] ')+t))
+ const sect='<w:sectPr>'+(num?'<w:'+where+'Reference w:type="default" r:id="rId2"/>':'')+'<w:pgSz w:w="'+w+'" w:h="'+h+'"/><w:pgMar w:top="'+top+'" w:right="'+right+'" w:bottom="'+bottom+'" w:left="'+left+'" w:header="500" w:footer="500" w:gutter="0"/></w:sectPr>'
+ const files={
+ '[Content_Types].xml':'<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="'+ct+'document.main+xml"/><Override PartName="/word/styles.xml" ContentType="'+ct+'styles+xml"/>'+(num?'<Override PartName="/word/'+where+'1.xml" ContentType="'+ct+where+'+xml"/>':'')+'</Types>',
+ '_rels/.rels':'<Relationships xmlns="'+pkg+'"><Relationship Id="rId1" Type="'+rel+'/officeDocument" Target="word/document.xml"/></Relationships>',
+ 'word/_rels/document.xml.rels':'<Relationships xmlns="'+pkg+'"><Relationship Id="rId1" Type="'+rel+'/styles" Target="styles.xml"/>'+(num?'<Relationship Id="rId2" Type="'+rel+'/'+where+'" Target="'+where+'1.xml"/>':'')+'</Relationships>',
+ 'word/styles.xml':'<w:styles xmlns:w="'+ns+'">'+styles+'</w:styles>',
+ 'word/document.xml':'<w:document xmlns:w="'+ns+'" xmlns:r="'+rel+'"><w:body>'+body+sect+'</w:body></w:document>'
+ }
+ if(num){
+ let tag=where==='header'?'hdr':'ftr'
+ files['word/'+where+'1.xml']='<w:'+tag+' xmlns:w="'+ns+'"><w:p><w:pPr><w:jc w:val="'+(f.pages.endsWith('right')?'right':'center')+'"/></w:pPr><w:fldSimple w:instr=" PAGE "><w:r><w:t>1</w:t></w:r></w:fldSimple></w:p></w:'+tag+'>'
+ }
+ return zipParts(files)
+}
+
+function brief(){return '<small>ASSESSMENT PLANNER</small><h1>What’s your assessment question?</h1><p>Start with the exact wording. Leave out names and identifying details.</p>'+field('Assessment question','q',s.q,'Paste the question here…',4)+
+ '<div class="row between"><label>Assessment type<select id="format">'+Object.keys(formats).map(t=>'<option '+(s.format===t?'selected':'')+'>'+t+'</option>').join('')+'</select></label><label>Word limit (optional)<input type="number" min="1" step="1" inputmode="numeric" data-field="words" value="'+esc(s.words)+'"></label></div>'+
+ field(s.criteria.length?'Add more criteria (one per line)':'Marking criteria (one per line)','rubric',s.rubric,'Include each weighting and grade descriptor if available. You can edit each criterion later.',4)+
+ layoutPanel()+(s.criteria.length?'<p>'+s.criteria.length+' criteria already in your plan.</p>':'')+
+ '<div class="row between">'+(!s.q&&!s.criteria.length&&!s.rubric&&!s.sections.length?b('sample','Try an example'):'')+b('build',s.sections.length?'Update plan':'Create my plan '+icon('arrow'),'primary')+'</div>'}
+function context(){return '<details class="box"><summary>Assessment question · '+esc(s.format)+'</summary><pre>'+esc(s.q)+'</pre></details>'}
+function criterion(c,i){
+ let base='criteria.'+i+'.',qs=hints(c.text)
+ return '<details class="block" '+(i===0?'open':'')+'><summary>'+esc((i+1)+'. '+c.text)+'<small>'+status(c)+'</small></summary>'+field('Criterion and weighting',base+'text',c.text)+
+ (qs.length?tip(qs):'')+prompts.slice(0,2).map((p,j)=>field(p,base+'notes.'+j,c.notes[j])).join('')+
+ '<fieldset><legend>Where will you address this?</legend>'+s.sections.map((v,j)=>'<label class="check"><input type="checkbox" data-map="'+i+'" value="'+v.id+'" '+(c.links.includes(v.id)?'checked':'')+'>'+esc(v.name||'Section '+(j+1))+'</label>').join('')+b('all','Applies throughout','soft',i)+'</fieldset>'+
+ prompts.slice(2).map((p,j)=>field(p,base+'notes.'+(j+2),c.notes[j+2])).join('')+b('removeC','Remove criterion','danger',i)+'</details>'
+}
+function status(c){return !c.text.trim()?'Name this criterion':!c.links.length?'Choose a section':!c.notes[0].trim()?'Clarify the requirement':!c.notes[2].trim()?'Add evidence or an example':!c.notes[3].trim()?'Explain the link':'Mapped · verify against rubric'}
+function criteria(){return '<h1>Read like a marker</h1>'+context()+'<p>Open one criterion at a time. Paste the relevant grade descriptor into your notes. These prompts are optional.</p>'+s.criteria.map(criterion).join('')+b('addC','+ Add a criterion','soft')}
+const guides={
+ intro:[['Background','What context does your reader need? Narrow the topic to the issue in the question.'],['Signpost','Which main points will you cover, and in what order?'],['Thesis statement','What is your answer to the question? State the position your essay will support.']],
+ body:[['T · Topic sentence','Which single point advances your thesis and addresses the criterion?'],['E · Explanation 1','What does that point mean and why does it matter?'],['E · Evidence 1','Which finding or example supports it? Record the source and citation.'],['E · Explanation 2','How do you interpret that evidence? What limitation or alternative view develops the point?'],['E · Evidence 2','Which source supports, qualifies or challenges that interpretation? Note the citation and how the sources relate.'],['L · Link','How does this paragraph answer the question and support your thesis?']],
+ end:[['Rephrase the thesis','How would you restate your answer in light of the argument you have made?'],['Summarise the main points','How do the main points work together to support that answer? Follow the order you signposted.'],['Final thought','What implication or takeaway follows from your argument? Avoid introducing new evidence.']]
+}
+function init(v){
+ v.role??=s.format==='Essay'?(/^introduction$/i.test(v.name)?'intro':/^conclusion$/i.test(v.name)?'end':'body'):'general'
+ v.parts??=Array(6).fill('')
+ v.cites??=''
+ return v
+}
+s.sections.forEach(init)
+const capped=v=>v.role==='intro'||v.role==='end'
+const cap=()=>Math.floor(Number(s.words)/10)
+function limit(v){
+ if(!capped(v)||!s.words)return null
+ return Math.max(0,cap()-s.sections.reduce((t,a)=>t+(a!==v&&a.role===v.role?Number(a.words):0),0))
+}
+function capNotes(){
+ if(!s.sections.some(capped))return ''
+ if(!s.words)return 'Enter a word limit in Brief to apply the 10% maximum for each.'
+ return ['intro','end'].filter(r=>s.sections.some(v=>v.role===r)).map(r=>{
+ const n=s.sections.reduce((t,v)=>t+(v.role===r?Number(v.words):0),0)
+ return (r==='intro'?'Introduction':'Conclusion')+' '+n+' / '+cap()+' max'+(n>cap()?' — reduce by '+(n-cap()):'')
+ }).join(' · ')
+}
+function promptsFor(v,base,guide){
+ const g=guides[v.role]
+ if(!g)return field('Section plan',base+'plan',v.plan,guide,4)+'<p>'+guide+'</p>'
+ const cue=v.role==='body'?'TEEL with two explanation–evidence cycles · Aim for 200–250 words.':'Up to 10% of the assessment'+(s.words?' · '+cap()+' words maximum':'')+'.'
+ return '<div class="box">'+cue+'</div>'+g.map(([title,question],j)=>'<div class="prompt"><label for="'+base+j+'">'+title+'</label><p id="hint'+base+j+'">'+question+'</p><textarea id="'+base+j+'" aria-describedby="hint'+base+j+'" data-field="'+base+'parts.'+j+'" placeholder="Add a planning note…">'+esc(v.parts[j])+'</textarea></div>').join('')+
+ (v.role==='body'?field('Planned citations in this paragraph',base+'cites',v.cites,'Number of citations',0).replace('<input ','<input type="number" min="0" inputmode="numeric" '):'')+
+ '<details '+(v.plan?'open':'')+'><summary>Additional notes</summary>'+field('Notes',base+'plan',v.plan)+'</details>'
+}
+const progress=v=>guides[v.role]?v.parts.slice(0,guides[v.role].length).filter(t=>t.trim()).length+' of '+guides[v.role].length+' prompts answered':v.plan.trim()?'Notes added':'Needs a plan'
+function formulaText(v){
+ return (guides[v.role]||[]).map(([title,question],i)=>title+'\n'+(v.parts[i]||question)).concat(v.role==='body'?['Planned citations · '+(v.cites||0)]:[]).join('\n')
+}
+function citationNote(){
+ let words=Number(s.words)||total(),body=s.sections.filter(v=>v.role==='body')
+ if(!body.length)return ''
+ return 'Body citations planned · '+body.reduce((n,v)=>n+Number(v.cites),0)+(words?' · Essay target at least '+Math.ceil(words/100):'')+'. Allow at least one citation per 100 words overall. Repeated citations count. Check your brief.'
+}
+function allocations(){
+ let words=Number(s.words)
+ if(s.format!=='Essay')return formats[s.format].map((name,i,a)=>newS(name,words?Math.floor(words*(i+1)/a.length)-Math.floor(words*i/a.length):''))
+ let rest=words-2*cap(),n=words?Math.max(1,Math.min(150,Math.round(rest/225))):3
+ if(n>1&&rest/n<200&&rest/(n-1)<=250)n--
+ if(n<150&&rest/n>250&&rest/(n+1)>=200)n++
+ return [newS('Introduction',words?cap():''),...Array.from({length:n},(_,i)=>newS('Body paragraph '+(i+1),words?Math.floor(rest*(i+1)/n)-Math.floor(rest*i/n):'')),newS('Conclusion',words?cap():'')]
+}
+
+function section(v,i){
+ let base='sections.'+i+'.',linked=s.criteria.filter(c=>c.links.includes(v.id)),name=v.name;
+ let guide=/^introduction$/i.test(name)?'What is the scope, your position and the order of the main points?':/^conclusion$/i.test(name)?'How will you bring the main points together and answer the question without introducing new evidence?':'What point will this section make? What evidence supports it? How will you explain it and link back to the question?'
+ return '<details class="block" '+(!i?'open':'')+'><summary>'+esc(name||'Untitled section')+'<small>'+ (v.words?esc(v.words)+' words · ':'')+linked.length+' linked criteria</small></summary>'+field('Section heading',base+'name',name,'',0)+'<label>Planned words<input type="number" min="0" inputmode="numeric" data-field="'+base+'words" value="'+esc(v.words)+'"></label>'+
+ (linked.length?tip(linked.map(c=>c.text+(c.notes[2]?' — '+c.notes[2]:''))):'<p>No criteria linked yet.</p>')+promptsFor(v,base,guide)+'<div class="row">'+(i?b('up','Move up','soft',i):'')+(i<s.sections.length-1?b('down','Move down','soft',i):'')+(s.sections.length>1?b('removeS','Remove','danger',i):'')+'</div></details>'
+}
+const total=()=>s.sections.reduce((n,v)=>n+Number(v.words),0)
+const baseBudget=()=>total()+' words allocated'+(s.words?' of '+s.words+' · '+(Number(s.words)-total()<0?total()-Number(s.words)+' over':Number(s.words)-total()+' remaining'):'')
+const budget=()=>[baseBudget(),capNotes(),citationNote()].filter(Boolean).join('\n')
+function outline(){return '<h1>Build your outline</h1><pre>'+esc(s.q)+'</pre>'+tip(hints(s.q).concat(['Which topics, populations, contexts or dates limit your answer?']))+field('My working answer or main argument','answer',s.answer)+field('Other instructions and constraints','rules',s.rules,'Source requirements, required headings, word count exclusions…')+'<h2>Sections</h2><p>Adjust these suggestions to match the brief. The initial word split is a starting point.</p><p id="budget" class="budget">'+budget()+'</p>'+s.sections.map(section).join('')+b('addS','+ Add a section','soft')}
+function review(){
+ return '<h1>Check your coverage</h1>'+context()+layoutPanel()+'<p>These checks reflect your notes. Only you can judge whether the work meets the rubric.</p><h2>Marking criteria</h2>'+(s.criteria.map((c,i)=>b('jump',esc(c.text)+' · '+status(c),'item',i)).join('')||'<p>No criteria entered yet.</p>')+b('criteria','Review criteria','soft')+'<div class="block"><h2>Writing plan</h2><p class="budget">'+budget()+'</p>'+s.sections.map(v=>'<p>'+esc(v.name)+' · '+progress(v)+'</p>').join('')+'</div><div class="block">'+checks.map((v,i)=>'<label class="check"><input type="checkbox" data-check="'+i+'" '+(s.checks[i]?'checked':'')+'>'+v+'</label>').join('')+'</div>'+b('preview','View full plan','soft')
+}
+function plan(){
+ return ['SCAFFOLD  /  '+s.format,s.q,s.words?'Word limit '+s.words:'',s.rubric?'Unprocessed criteria\n'+s.rubric:'','Working answer\n'+s.answer,'Requirements\n'+s.rules,'FORMATTING REQUIREMENTS\n'+layoutText(),'OUTLINE\n'+budget(),...s.sections.map((v,i)=>[(i+1)+'. '+v.name+' ('+(v.words||0)+' words)',v.plan,formulaText(v),...s.criteria.filter(c=>c.links.includes(v.id)).map(c=>'• '+c.text)].join('\n')),'MARKING CRITERIA',...s.criteria.map((c,i)=>[(i+1)+'. '+c.text,status(c),s.sections.filter(v=>c.links.includes(v.id)).map(v=>v.name).join(', '),...prompts.map((p,j)=>p+'\n'+c.notes[j])].join('\n')),'FINAL CHECK',...checks.map((t,i)=>(s.checks[i]?'[x] ':'[ ] ')+t)].filter(Boolean).join('\n\n')
+}
+function download(text,title){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'text/plain;charset=utf-8'}));a.download=title+'.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
+function render(page=s.page){
+ s.page=page;save()
+ $('nav').innerHTML=['Brief','Criteria','Outline','Review'].map((name,i)=>'<button data-a="tab" data-id="'+i+'" '+(i===page?'aria-current="page"':'')+'>'+name+'</button>').join('')
+ $('#page').innerHTML=[brief,criteria,outline,review][page]()+
+ (page?'<div class="row between block">'+b('tab','Back','',page-1)+(page<3?b('tab',page===1?'Build outline':'Check coverage','primary',page+1):exportsPanel())+'</div>':'')+
+ '<div class="row between block"><small>'+(persist?'Saved in this browser':'Closing this tab clears unsaved work')+' · No uploads</small>'+b('settings','Privacy & saving')+'</div>'
+ $('h1').tabIndex=-1;$('h1').focus({preventScroll:true});window.scrollTo(0,0)
+}
+const newC=text=>({text,notes:prompts.map(()=>''),links:[]})
+const newS=(name,words='')=>init({id:s.seq++,name,words,plan:''})
+function build(page){
+ if(!s.q.trim()){render(0);$('#status').textContent='Enter an assessment question first.';$('[data-field=q]').focus();return}
+ if(s.words&&(!Number.isInteger(+s.words)||+s.words<1)){render(0);$('#status').textContent='Use a positive whole number for the word limit.';$('[data-field=words]').focus();return}
+ if(s.words)for(const v of s.sections.filter(capped))if(Number(v.words)>limit(v))v.words=limit(v)
+ if(!s.sections.length){
+ s.sections=allocations()
+ }
+ for(let line of s.rubric.split(/\n/).map(t=>t.trim()).filter(Boolean))s.criteria.push(newC(line))
+ s.rubric='';render(page)
+}
+function update(){
+ if(s.page===1)document.querySelectorAll('#page details.block summary small').forEach((el,i)=>el.textContent=status(s.criteria[i]))
+ if(s.page===2)document.querySelectorAll('#page details.block summary small').forEach((el,i)=>{let v=s.sections[i];el.textContent=(v.words?v.words+' words · ':'')+s.criteria.filter(c=>c.links.includes(v.id)).length+' linked criteria'})
+ if($('#budget'))$('#budget').textContent=budget()
+ save()
+}
+document.addEventListener('input',e=>{
+ let el=e.target,d=el.dataset
+ if(d.field){
+ let path=d.field.split('.'),k=path.pop(),obj=path.reduce((v,k)=>v[k],s)
+ obj[k]=el.type==='number'&&el.value!==''?String(Math.max(0,Math.trunc(Number(el.value)))):el.value
+ if(k==='words'&&obj!==s&&limit(obj)!==null&&Number(obj[k])>limit(obj)){
+ obj[k]=String(limit(obj));el.value=obj[k];el.setCustomValidity('Maximum 10% of the assessment. Your allocation has been capped at '+obj[k]+' words.');el.reportValidity();el.setCustomValidity('')
+ }
+ if(el.type==='number'&&obj[k]!==el.value)el.value=obj[k];if(d.field.endsWith('.name')||d.field.endsWith('.text'))el.closest('details').querySelector('summary').firstChild.textContent=(d.field.endsWith('.text')?Number(d.field.split('.')[1])+1+'. ':'')+(el.value||'Untitled')
+ }else if(d.map!==undefined){
+ let c=s.criteria[d.map];c.links=el.checked?[...c.links,Number(el.value)]:c.links.filter(i=>i!==Number(el.value))
+ }else if(d.check!==undefined){s.checks[d.check]=el.checked;save();return}
+ else if(el.id==='format'){s.format=el.value;if(s.sections.length)$('#status').textContent='Your existing headings are preserved. Edit them in Outline.';save();return}
+ else return
+ s.checks=[];update()
+})
+function reveal(i){let el=document.querySelectorAll('#page details.block')[i];if(el){el.open=true;el.querySelector('summary').focus();el.scrollIntoView({block:'start'})}}
+function settings(){pop('Privacy & saving','<p>Scaffold processes the question, rubric and notes on this device. It makes no AI, analytics or upload requests. The hosted page needs a connection to load. Use the offline file for disconnected work.</p><p>Browser extensions, keyboards, dictation and device backups have their own privacy settings. Avoid identifying information. Word and text downloads are created here. Choose a local folder outside any cloud sync service. Changes in Word stay in that document.</p><p>'+(persist?'Anyone using this browser profile may see the saved plan.':'Work is held in memory. Refreshing or closing the page will lose it.')+'</p>'+b('persist',persist?'Remove saved copy and keep working':'Save on this device','soft')+exportsPanel()+(old?b('old','Download earlier organiser entries'):'')+b('reset','Clear this assessment','danger'))}
+document.addEventListener('click',e=>{
+ const btn=e.target.closest('button');if(!btn)return
+ const k=btn.dataset.a,i=Number(btn.dataset.id)
+ switch(k){
+ case 'close':return modal.close()
+ case 'settings':return settings()
+ case 'old':return download([old.draft,...old.items.map(v=>[v.text,v.note,v.step,...v.history].join('\n'))].join('\n\n'),'Earlier-organiser')
+ case 'persist':if(persist)try{localStorage.removeItem(key);warning=''}catch{return pop('Unable to remove','Check browser storage settings.')}
+ persist=!persist;modal.close();return render()
+ case 'reset':return pop('Clear this assessment?', '<p>This removes the current question, criteria, outline and notes from this browser.</p>'+b('erase','Clear assessment','danger'))
+ case 'erase':try{if(persist)localStorage.removeItem(key)}catch{return pop('Unable to remove','Check browser storage settings.')}
+ s={...fresh(),scene:s.scene,locked:s.locked};persist=false;warning='';modal.close();return render()
+ case 'view':return pop('Your landscape','<p>Choose a scene. Local saving keeps your choice between visits.</p>'+['Blue Mountains','Eucalypt forest','Australian coast'].map((t,j)=>b('scene',t+(j===s.scene?' ✓':''),'',j)).join('')+b('lock',s.locked?'Return to daily rotation':'Lock this landscape','soft'))
+ case 'scene':s.scene=i;scenery();return $('#view').click()
+ case 'lock':s.locked=!s.locked;scenery();return modal.close()
+ case 'sample':if(s.q||s.rubric||s.sections.length)return pop('Keep your work','Start with an empty brief to try the example.')
+ s.q='Critically evaluate two approaches to supporting first-year students. Compare the evidence for each and justify one recommendation.';s.words=s.words||'1500';s.format='Essay';s.rubric='Explain both approaches and their assumptions (20%)\nCompare and critically evaluate the research evidence (40%)\nJustify a recommendation for first-year students (25%)\nAcademic writing and APA 7 referencing (15%)';return render()
+ case 'build':return build(1)
+ case 'tab':return i?build(i):render(0)
+ case 'criteria':return render(1)
+ case 'jump':render(1);return reveal(i)
+ case 'addC':s.criteria.push(newC(''));s.checks=[];render();return reveal(s.criteria.length-1)
+ case 'all':s.criteria[i].links=s.sections.map(v=>v.id);s.checks=[];render();return reveal(i)
+ case 'addS':{let n=s.sections.findIndex(v=>v.role==='end');if(n<0)n=s.sections.length;s.sections.splice(n,0,newS(s.format==='Essay'?'Body paragraph '+(s.sections.filter(v=>v.role==='body').length+1):'New section'));s.checks=[];render();return reveal(n)}
+ case 'up':case 'down':{let j=i+(k==='up'?-1:1);s.sections.splice(j,0,s.sections.splice(i,1)[0]);s.checks=[];render();return reveal(j)}
+ case 'removeC':case 'removeS':return pop('Remove this '+(k==='removeC'?'criterion':'section')+'?',b(k==='removeC'?'delC':'delS','Remove with its notes','danger',i))
+ case 'delC':s.criteria.splice(i,1);s.checks=[];modal.close();return render()
+ case 'delS':{let id=s.sections.splice(i,1)[0].id;s.criteria.forEach(c=>c.links=c.links.filter(n=>n!==id));s.checks=[];modal.close();return render()}
+ case 'word':case 'download':{
+ if(!s.q.trim()){modal.close();render(0);$('[data-field=q]').focus();$('#status').textContent='Enter an assessment question before saving.';return}
+ if(s.page===0){modal.close();build(0)}
+ if(k==='download')return download(plan(),'Scaffold-plan')
+ if(!marginValues()){
+ modal.close();if(s.page!==3)render(0)
+ $('.formatting').open=true;let input=$('[data-field="layout.margins"]');input.focus()
+ input.setCustomValidity('Enter one value or four values from 0 to 8 cm, such as 2.54 or 2, 2, 2, 3. Use a decimal point.');input.reportValidity();input.setCustomValidity('');return
+ }
+ let a=document.createElement('a');a.href=URL.createObjectURL(wordFile());a.download='Scaffold-plan.docx';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000);return
+ }
+ case 'preview':return pop('Your assessment plan',exportsPanel()+'<pre>'+esc(plan())+'</pre>')
+ }
+})
+scenery();render()
+</script></body></html>

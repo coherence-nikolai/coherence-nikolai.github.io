@@ -245,15 +245,12 @@
       "id": "scaffold",
       "name": "Scaffold",
       "href": "/scaffold/",
-      "description": "In development. A tool for turning a stuck task into one next physical action.",
+      "description": "Plan an assessment, map marking criteria to paragraphs and save your TEEL outline as a Word document.",
       "collection": "study",
-      "tagline": "Find one next physical action.",
+      "tagline": "Plan an assessment.",
       "logo": "/scaffold/app-icon.svg",
-      "screenshot": "/assets/house/previews/scaffold.webp",
       "platform": "Browser",
-      "status": "development",
-      "action": "View development page",
-      "webAvailable": false,
+      "webAvailable": true,
       "logoSurface": "#f6f1e7"
     },
     {
