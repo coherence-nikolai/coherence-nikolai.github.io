@@ -1,6 +1,10 @@
 ;(()=>{
  const key='lantern.landscape.v1'
- const views=[['Blue Mountains','vista'],['Eucalyptus forest','forest'],['Australian coast','coast']]
+ const views=[['Blue Mountains','vista'],['Eucalyptus forest','forest'],['Australian coast','coast'],
+  ['Tasmanian wilderness','tasmania'],['Australian Alps','alps'],['Red Centre','red-centre'],
+  ['Daintree rainforest','daintree'],['Western wildflowers','wildflowers'],['Kakadu wetlands','kakadu'],
+  ['Great Ocean Road','ocean-road'],['Murray River','murray'],['Flinders Ranges','flinders'],
+  ['Whitsundays','whitsundays'],['Southern lights','aurora']]
  function day(d=new Date()){return Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86400000}
  let firstDay=day(),favourite=null,stored=true,timer
  const choice=get('scene')
@@ -13,12 +17,12 @@
    const p=JSON.parse(localStorage.getItem(key))
    if(Number.isSafeInteger(p?.firstDay)){
     firstDay=p.firstDay
-    favourite=[0,1,2].includes(p.favourite)?p.favourite:null
+    favourite=Number.isInteger(p.favourite)&&p.favourite>=0&&p.favourite<views.length?p.favourite:null
    }else{firstDay=day();favourite=null;save()}
   }catch{stored=false}
  }
  function draw(){
-  const [name,file]=views[favourite??((day()-firstDay)%3+3)%3]
+  const [name,file]=views[favourite??((day()-firstDay)%views.length+views.length)%views.length]
   get('vista').style.setProperty('--landscape','url("'+file+'.webp")')
   choice.hidden=false
   choice.textContent=(favourite===null?'':'♥ ')+name
@@ -32,8 +36,8 @@
   get('sceneStatus').textContent=(favourite===null?'Daily rotation. ':name+' locked. ')+(stored?'Saved in this browser.':'Storage unavailable. This choice lasts for this visit.')
  }
  choice.onclick=()=>{
-  panel('Your landscape','<p>Start in the Blue Mountains, then visit the forest and the coast. Choose one to keep it every day.</p><div class="scenes"><button data-view="-1"><span>Daily rotation<small></small></span></button>'+
-    views.map(([name,file],i)=>'<button data-view="'+i+'"><img alt="" src="'+file+'.webp"><span>'+name+'<small></small></span></button>').join('')+
+  panel('Your landscape','<p>A new view each day for two weeks. Tap a landscape to keep it.</p><div class="scenes"><button data-view="-1"><span>Daily rotation<small></small></span></button>'+
+    views.map(([name,file],i)=>'<button data-view="'+i+'"><i aria-hidden="true" style="background-position:50% '+(i*100/(views.length-1))+'%"></i><span>'+name+'<small></small></span></button>').join('')+
     '</div><p class="muted" id="sceneStatus" role="status"></p><button id="doneScene" class="primary">Done</button>')
   for(const btn of document.querySelectorAll('.scenes button'))btn.onclick=()=>{
    const index=Number(btn.dataset.view)
@@ -42,6 +46,7 @@
   }
   get('doneScene').onclick=()=>dialog.close()
   draw()
+  document.querySelector('.scenes').scrollTop=0
  }
  function refresh(){
   clearTimeout(timer);draw()
