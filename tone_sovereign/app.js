@@ -1536,7 +1536,8 @@ function render() {
   };
   const spectrum = currentSpectrum();
   const interfaceMode = currentInterfaceMode();
-  app.innerHTML = `<div class="app-shell spectrum-${spectrum.name} interface-${interfaceMode}" style="--section-color:${spectrum.color}">${renderWebsiteContext()}${(renderers[state.view] || renderHome)()}</div>`;
+  app.innerHTML = `<div class="app-shell spectrum-${spectrum.name} interface-${interfaceMode}" style="--section-color:${spectrum.color}">${state.view==="home" ? "" : renderWebsiteContext()}${(renderers[state.view] || renderHome)()}</div>`;
+  decorateView();
   if (storageProblem) showStorageFailure();
   if (state.view === "symbol") observeSymbolSections();
   if (state.view === "landing" && !state.ceremonySettled) settleCeremonyLater();
@@ -1744,37 +1745,111 @@ async function replayCeremony(withAudio = true) {
   });
 }
 
+const landscapes = [
+  ['01-dawn', 'The Dawn', 'El amanecer', 21],
+  ['02-seven-fields', 'Seven Living Fields', 'Siete campos vivos', 28],
+  ['03-beautiful-city', 'The Beautiful City', 'La ciudad hermosa', 38],
+  ['04-together-we-build', 'Together, We Build', 'Construimos juntos', 19]
+];
+const favouriteKey = 'toneSovereign.landscape.v1';
+function localDay() {
+  const d = new Date();
+  return Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 86400000;
+}
+let favourite = landscapes.findIndex(([id]) => id === storedText(favouriteKey));
+let seenDay = localDay();
+let scene = favourite >= 0 ? favourite : seenDay % landscapes.length;
+let selectedKey = 1;
+
+function updateScene() {
+  const home = app.querySelector('.sanctuary');
+  if (!home || !state.illustrationsEnabled) return;
+  if (seenDay !== localDay()) {
+    seenDay = localDay();
+    scene = favourite >= 0 ? favourite : seenDay % landscapes.length;
+  }
+  const [id,en,es,x] = landscapes[scene];
+  home.style.setProperty('--vista', 'url("/assets/golden-age/golden-age-'+id+'.webp")');
+  home.style.setProperty('--focus', x+'%');
+  home.querySelector('.vista-title').textContent = phrase(en,es);
+  const lock = home.querySelector('[data-vista="lock"]');
+  lock.textContent = favourite >= 0 ? phrase('Unlock','Desbloquear') : phrase('Lock favourite','Fijar favorita');
+  lock.setAttribute('aria-pressed', String(favourite >= 0));
+  home.querySelectorAll('[data-vista]:not([data-vista="lock"])').forEach(btn => btn.disabled = favourite >= 0);
+}
+document.addEventListener('visibilitychange', updateScene);
+setInterval(updateScene, 60000);
+
+function changeScene(direction) {
+  if (direction === 'lock') {
+    const next = favourite < 0 ? scene : -1;
+    try {
+      if (next < 0) deviceStorage.removeItem(favouriteKey);
+      else deviceStorage.setItem(favouriteKey, landscapes[next][0]);
+      favourite = next;
+      if (next < 0) scene = localDay() % landscapes.length;
+    } catch {
+      showToast(phrase('Unable to save on this device.', 'No se pudo guardar en este dispositivo.'));
+    }
+  } else if (favourite < 0) scene = (scene + Number(direction) + landscapes.length) % landscapes.length;
+  updateScene();
+}
+
 function renderHome() {
-  return `${renderTopbar(tr("app"), state.lang === "en" ? "Choose the tone of a Golden Age" : "Elige el tono de una Edad Dorada")}
-    <main class="page wide home-page">
-      <header class="section-intro">
-        <p class="eyebrow">${tr("fiveDoors")}</p>
-        <h1 class="display">${tr("beginQuestion")}</h1>
-        <p class="lede hero-copy">${tr("beginSupport")}</p>
-      </header>
-      <section class="door-stack" aria-label="${tr("fiveDoors")}">
-        ${doors.map(door => `<button class="door spectrum-row ${door.primary ? "primary-door" : ""}" style="--item-color:${SPECTRUM[door.spectrum]}" type="button" data-view="${door.id}">
-          <span class="door-mark" aria-hidden="true">${door.mark}</span>
-          <span class="door-copy"><strong>${tr(door.key)}</strong><span>${tr(door.support)}</span></span>
-          <span class="door-arrow" aria-hidden="true">→</span>
-        </button>`).join("")}
-      </section>
-      ${homeIllustration(state.lang, state.illustrationsEnabled)}
-      <button class="orientation-invitation" type="button" data-view="livedExperience"><span><strong>${escapeHTML(livedExperience.title[state.lang])}</strong><small>${escapeHTML(livedExperience.support[state.lang])}</small></span><b aria-hidden="true">→</b></button>
-      <button class="orientation-invitation spectrum-row" style="--item-color:${SPECTRUM.orientation}" type="button" data-view="about">
-        <span class="door-mark" aria-hidden="true">✦</span>
-        <span><strong>${phrase("Begin Here", "Comienza aquí")}</strong><small>${phrase("A short introduction to tone, sovereignty and the Golden Age.", "Una breve introducción al tono, la soberanía y la Edad Dorada.")}</small></span>
-        <b aria-hidden="true">→</b>
-      </button>
-      <footer class="home-footer">
-        <button class="text-button" type="button" data-view="foundations">${phrase("Foundations", "Fundamentos")}</button>
-        <button class="text-button" type="button" data-view="comics">${phrase("Read a story", "Leer una historia")}</button>
-        <button class="text-button" type="button" data-view="ruleOfLife">${phrase("My compass", "Mi brújula")}</button>
-        <button class="text-button" type="button" data-view="history">${tr("history")}</button>
-        <button class="text-button" type="button" data-view="settings">${tr("settings")}</button>
-        <button class="text-button" type="button" data-action="replay-from-home">${tr("replay")}</button>
-      </footer>
-    </main>`;
+  const labels = [phrase('Seven Fields','Siete campos'),tr('library'),phrase('Sovereign Act','Acto soberano'),phrase('Threshold','Umbral')];
+  const symbols = ['M2 12Q12 13 12 21Q2 20 2 12ZM22 12Q12 13 12 21Q22 20 22 12ZM12 3Q4 12 12 18Q20 12 12 3Z','M12 6Q7 3 2 5V19Q7 17 12 20Q17 17 22 19V5Q17 3 12 6V20','M12 2L15 9L22 12L15 15L12 22L9 15L2 12L9 9Z','M2 21H22M5 21V10A7 7 0 0 1 19 10V21M9 21V10A3 3 0 0 1 15 10V21'];
+  return `<main class="sanctuary">
+    <header class="sun-head"><strong><svg aria-hidden="true" viewBox="0 0 24 36"><path d="M10 1h4v3h-1v6l9-2v5l-8-1v18l-2 5-2-5V12l-8 1V8l9 2V4h-1z"/></svg> Tone Sovereign</strong>
+    <button data-action="toggle-sound" aria-label="${state.sound ? tr('soundOn') : tr('soundOff')}">${renderSoundIcon(state.sound)}</button>
+    <button data-menu="open" aria-label="${phrase('Menu','Menú')}" aria-haspopup="dialog">☰</button></header>
+    ${state.illustrationsEnabled ? `<div class="vista">
+      <button data-vista="-1" aria-label="${phrase('Previous landscape','Paisaje anterior')}">‹</button>
+      <span class="vista-title" aria-live="polite"></span>
+      <button data-vista="1" aria-label="${phrase('Next landscape','Paisaje siguiente')}">›</button>
+      <button data-vista="lock"></button></div>` : ''}
+    <div class="invitation"><h1>${tr('beginQuestion')}</h1>
+      <button class="sun-go" data-view="practice">${tr('practice')}　→</button></div>
+    <nav class="terrace">${doors.slice(1).map((d,i)=>`<button data-view="${d.id}"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="${symbols[i]}"/></svg>${labels[i]}</button>`).join('')}</nav>
+    <dialog class="index-sheet" aria-label="${phrase('Menu','Menú')}">
+      <div class="index-links"><button data-menu="close" aria-label="${phrase('Close','Cerrar')}">×</button>
+      <h2>Tone Sovereign</h2>
+      ${doors.map(d=>`<button data-view="${d.id}">${tr(d.key)}</button>`).join('')}
+      <div class="extras">
+      <button data-view="settings">${tr('settings')}</button><button data-view="history">${tr('history')}</button>
+      <button data-view="ruleOfLife">${phrase('My compass','Mi brújula')}</button>
+      <button data-view="comics">${phrase('Read a story','Leer una historia')}</button>
+      <button data-view="foundations">${phrase('Foundations','Fundamentos')}</button>
+      <button data-view="about">${phrase('Begin Here','Comienza aquí')}</button>
+      <button data-view="livedExperience">${escapeHTML(livedExperience.title[state.lang])}</button>
+      <button data-action="replay-from-home">${tr('replay')}</button>
+      </div>${renderWebsiteContext()}</div>
+    </dialog></main>`;
+}
+
+function instrument() {
+  return `<section class="keys" aria-label="${phrase('Choose a movement','Elige un movimiento')}">
+    ${movements.map((m,i)=>`<button data-key="${i}" aria-pressed="${i===selectedKey}" style="--step:${3-Math.abs(3-i)}"><span aria-hidden="true">${['⊙','◍','▽','☼','❀','△','◡'][i]}</span>${escapeHTML(local(m).name)}</button>`).join('')}
+  </section><div class="key-readout"><p aria-live="polite">${escapeHTML(local(movements[selectedKey]).line)}</p>
+  <button class="sun-go" data-open-movement="${movements[selectedKey].id}">${phrase('Begin','Comenzar')}　→</button></div>`;
+}
+
+function decorateView() {
+  const shell = app.firstElementChild;
+  if (state.view === 'home') updateScene();
+  if (state.view === 'practice') shell.classList.add('walnut');
+  if (['settings','history'].includes(state.view)) shell.classList.add('ivory');
+  const chapters = ['fields','library','foundations','comics'];
+  const index = chapters.indexOf(state.view);
+  if (index >= 0) {
+    shell.classList.add('volume');
+    const intro = shell.querySelector('main > .section-intro');
+    if (!intro) return;
+    intro.classList.add('folio');
+    const names = [tr('fields'),tr('library'),phrase('Foundations','Fundamentos'),phrase('Stories','Historias')];
+    const link = i => `<button data-view="${chapters[i]}">${names[i]}</button>`;
+    intro.insertAdjacentHTML('beforeend',`<nav class="book-nav">${link((index+3)%4)}${link((index+1)%4)}</nav>`);
+  }
+  if (!state.illustrationsEnabled) shell.classList.add('no-art');
 }
 
 function renderLivedExperience() {
@@ -1791,17 +1866,7 @@ function renderPractice() {
         <h1 class="display">${lang === "en" ? "What do you need now?" : "¿Qué necesitas ahora?"}</h1>
         <p class="lede">${lang === "en" ? "Choose one step, or follow all seven." : "Elige un paso o sigue los siete."}</p>
       </header>
-      <p class="movement-or-label">${lang === "en" ? "CHOOSE ONE STEP" : "ELIGE UN PASO"}</p>
-      <section class="movement-field-grid" aria-label="${lang === "en" ? "Independent practices" : "Prácticas independientes"}">
-        ${movements.map(item => {
-          const itemCopy = local(item);
-          return `<button class="movement-field-choice" style="--movement-color:${item.color}" type="button" data-open-movement="${item.id}">
-            <span class="movement-field-mark" aria-hidden="true">${item.mark}</span>
-            <span><strong>${escapeHTML(itemCopy.name)}</strong><small>${escapeHTML(itemCopy.line)}</small></span>
-            <b aria-hidden="true">→</b>
-          </button>`;
-        }).join("")}
-      </section>
+      ${instrument()}
       <button class="full-practice-entry" type="button" data-action="start-full-practice"><span aria-hidden="true">✦</span><span><strong>${lang === "en" ? "Begin the full seven-step practice" : "Comenzar la práctica completa de siete pasos"}</strong><small>${lang === "en" ? "Notice → Stabilise → Discern → Reclaim → Cross → Embody → Integrate" : "Observar → Estabilizar → Discernir → Recuperar → Cruzar → Encarnar → Integrar"}</small></span><b>→</b></button>
       <button class="guided-practice-entry" type="button" data-view="guidedSits"><span aria-hidden="true">◷</span><span><strong>${lang === "en" ? "Guided Sits" : "Meditaciones guiadas"}</strong><small>${lang === "en" ? "15, 30, 45, or 60 minutes with optional voice guidance" : "15, 30, 45 o 60 minutos con guía de voz opcional"}</small></span><b>›</b></button>
       <button class="guided-practice-entry" type="button" data-view="practiceEngines"><span aria-hidden="true">◌</span><span><strong>${lang === "en" ? "Short guided practices" : "Prácticas guiadas breves"}</strong><small>${lang === "en" ? "One-minute check-in, or choose a reusable practice" : "Una revisión de un minuto o una práctica para repetir"}</small></span><b>›</b></button>
@@ -3840,6 +3905,7 @@ async function eraseData() {
     render();
     return;
   }
+  try { deviceStorage.removeItem(favouriteKey); favourite = -1; scene = localDay() % landscapes.length; } catch {}
   state.traces = [];
   state.actIndex = 0;
   state.ruleOfLife = { principleIDs: [], commitmentIDs: [] };
@@ -3906,6 +3972,19 @@ app.addEventListener("click", async event => {
   if (!button) return;
   const { action, view, steady, pull, relation, doorway, tone, field, teaching, law, principle, entry, engine, mission } = button.dataset;
 
+  if (button.dataset.menu) {
+    const sheet = app.querySelector('.index-sheet');
+    button.dataset.menu === 'open' ? sheet.showModal() : sheet.close();
+    return;
+  }
+  if (button.dataset.vista) { changeScene(button.dataset.vista); return; }
+  if (button.dataset.key !== undefined) {
+    selectedKey = Number(button.dataset.key);
+    app.querySelectorAll('[data-key]').forEach(key => key.setAttribute('aria-pressed', String(key === button)));
+    app.querySelector('.key-readout p').textContent = local(movements[selectedKey]).line;
+    app.querySelector('.key-readout button').dataset.openMovement = movements[selectedKey].id;
+    return;
+  }
   if (action === "skip-to-practice") { navigate("home"); return; }
 
   if (view === "threshold") { startMovement("cross"); return; }

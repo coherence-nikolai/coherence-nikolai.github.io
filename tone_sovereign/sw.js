@@ -1,8 +1,8 @@
-const CACHE = "tone-sovereign-v42";
+const CACHE = "tone-sovereign-v43";
 const COMIC_CACHE = "tone-sovereign-comics-v2";
 const MEDIA_CACHE = "tone-sovereign-media-v1";
 // v1 is also used by a sibling app. Only retire editions positively identified here.
-const RETIRED_APP_CACHES = ["tone-sovereign-v41", "tone-sovereign-v32", "tone-sovereign-v33", "tone-sovereign-v34", "tone-sovereign-v35", "tone-sovereign-v36", "tone-sovereign-v37", "tone-sovereign-v38", "tone-sovereign-v39", "tone-sovereign-v40"];
+const RETIRED_APP_CACHES = ["tone-sovereign-v42", "tone-sovereign-v41", "tone-sovereign-v32", "tone-sovereign-v33", "tone-sovereign-v34", "tone-sovereign-v35", "tone-sovereign-v36", "tone-sovereign-v37", "tone-sovereign-v38", "tone-sovereign-v39", "tone-sovereign-v40"];
 const THE_LOCK_EDITION = "ink-v4-bed-r1";
 const VOICE_CUES = [
   "ts_about_introduction_v1",
@@ -58,11 +58,12 @@ const CORE = [
   "./",
   "./index.html",
   "./styles.css",
+  "./sanctuary.css?v=1",
   "./styles.css?v=20260919-reader",
   "./catalog.js",
   "./guided-sits.json",
   "./app.js",
-  "./app.js?v=20260915-seven-stories",
+  "./app.js?v=20261219-sanctuary",
   "./offline-downloads.js",
   "./offline-packs.json",
   "./narrative-ui.js",
