@@ -351,15 +351,55 @@
     window.localStorage.setItem(key, JSON.stringify(value));
   }
 
+  const soundStatus = byId("soundStatus");
+  const player = byId("loomPlayer");
+  let playerURL = "";
+  let renderNumber = 0;
+
+  function requestPlayback() {
+    try {
+      if (navigator.audioSession && navigator.audioSession.type !== "playback") {
+        navigator.audioSession.type = "playback";
+      }
+    } catch { /* Audio Session is optional. */ }
+  }
+
+  function audioProblem() {
+    stopLoop();
+    soundStatus.textContent = "Sound paused. Tap Test sound to reconnect, or try Audio player.";
+  }
+
   function ensureAudio() {
-    if (audio) {
-      if (audio.ctx.state === "suspended") {
-        audio.ctx.resume();
+    try {
+      if (!audio || audio.ctx.state === "closed") {
+        requestPlayback();
+        const Context = window.AudioContext || window.webkitAudioContext;
+        const ctx = new Context({ latencyHint: "interactive" });
+        audio = createEngine(ctx);
+        ctx.onstatechange = () => {
+          if (audio?.ctx !== ctx) return;
+          if (ctx.state === "interrupted" || ctx.state === "closed" ||
+              (ctx.state === "suspended" && isLooping)) audioProblem();
+        };
+      }
+      const ctx = audio.ctx;
+      if (ctx.state !== "running") {
+        // Must run synchronously in the initiating gesture, including on iOS.
+        const check = () => {
+          if (audio?.ctx === ctx && ctx.state !== "running") audioProblem();
+        };
+        ctx.resume().catch(check);
+        clearTimeout(audio.resumeCheck);
+        audio.resumeCheck = setTimeout(check, 1200);
       }
       return audio;
+    } catch {
+      audioProblem();
+      return null;
     }
-    const AudioContext = window.AudioContext || window.webkitAudioContext;
-    const ctx = new AudioContext({ latencyHint: "interactive" });
+  }
+
+  function createEngine(ctx) {
     const input = ctx.createGain();
     const dry = ctx.createGain();
     const delay = ctx.createDelay(1.4);
@@ -385,12 +425,13 @@
     wet.connect(compressor);
     compressor.connect(master);
     master.connect(ctx.destination);
-    audio = { ctx, input, delay, feedback, wet, master, voices: [] };
-    updateEffectAudio();
-    return audio;
+    const engine = { ctx, input, delay, feedback, wet, master, voices: [] };
+    updateEffectAudio(engine);
+    return engine;
   }
 
-  function updateEffectAudio() {
+  function updateEffectAudio(audioEngine = audio) {
+    const audio = audioEngine;
     if (!audio) {
       return;
     }
@@ -425,7 +466,8 @@
   }
 
   function playTone(tone, slotIndex = 0, options = {}) {
-    const engine = ensureAudio();
+    const engine = options.engine || ensureAudio();
+    if (!engine) return;
     const ctx = engine.ctx;
     const mode = currentMode();
     const effect = currentEffect();
@@ -446,7 +488,7 @@
     const filter = ctx.createBiquadFilter();
     const pan = ctx.createStereoPanner ? ctx.createStereoPanner() : null;
 
-    pruneVoices();
+    if (!options.engine) pruneVoices();
     oscA.type = waveformForFamily(family, false);
     oscB.type = waveformForFamily(family, true);
     oscA.frequency.setValueAtTime(frequency, when);
@@ -474,6 +516,7 @@
     oscB.start(when);
     oscA.stop(release + 0.14);
     oscB.stop(release + 0.14);
+    if (options.engine) return;
     engine.voices.push({ gain, oscillators: [oscA, oscB], stopAt: release + 0.16 });
     activeBursts.push({
       toneID: tone.id,
@@ -611,7 +654,7 @@
       pathDraft = [];
       stopLoop(false);
       startLoop(true);
-      setSpellState("Playing");
+      if (isLooping) setSpellState("Playing");
       showHint("Path woven", 1400);
       return;
     }
@@ -690,6 +733,8 @@
       showHint("No weave to play", 1200);
       return;
     }
+    dismissPlayer();
+    if (!ensureAudio()) return;
     clearLoopTimers();
     isLooping = true;
     dom.play.textContent = "Stop";
@@ -701,15 +746,17 @@
     if (!isLooping) return;
     const playable = [...loopEvents, ...(layerMuted ? [] : atelierLayerEvents)].map(normalizeEvent);
     playable.forEach((event) => {
-      const timer = window.setTimeout(() => {
+      const note = () => {
+        if (!isLooping) return;
         const tone = toneById(event.toneID);
         playTone(tone, Math.max(0, activeToneIDs().indexOf(tone.id)), {
           kind: "loop",
           intensity: event.intensity,
           duration: event.duration
         });
-      }, event.startTime * 1000);
-      loopTimers.push(timer);
+      };
+      if (event.startTime <= 0) note();
+      else loopTimers.push(window.setTimeout(note, event.startTime * 1000));
     });
     if (repeats) {
       loopTimers.push(window.setTimeout(() => scheduleLoopCycle(true), loopDuration * 1000));
@@ -721,6 +768,8 @@
   function togglePlay() {
     if (isLooping) {
       stopLoop();
+    } else if (!loopEvents.length && !isRecording) {
+      weavePath();
     } else {
       startLoop(true);
     }
@@ -741,6 +790,7 @@
   }
 
   function undoLast() {
+    dismissPlayer();
     const last = undoStack.pop();
     if (!last) {
       if (loopEvents.length) {
@@ -759,6 +809,7 @@
   }
 
   function clearAll() {
+    dismissPlayer();
     pushUndo();
     stopLoop(false);
     pathDraft = [];
@@ -1291,6 +1342,7 @@
   }
 
   function selectWheel(idValue) {
+    dismissPlayer();
     selectedWheelId = idValue;
     stopLoop(false);
     pathDraft = [];
@@ -1387,7 +1439,7 @@
 
   function handlePointerDown(event) {
     event.preventDefault();
-    ensureAudio();
+    if (playerURL || soundStatus.textContent) dismissPlayer();
     dom.canvas.setPointerCapture(event.pointerId);
     const hit = hitTest(event);
     if (!hit) return;
@@ -1980,14 +2032,122 @@
     showHint.timer = window.setTimeout(() => dom.hint.classList.remove("visible"), duration);
   }
 
+  function dismissPlayer() {
+    renderNumber++;
+    player.pause();
+    player.hidden = true;
+    player.removeAttribute("src");
+    if (playerURL) URL.revokeObjectURL(playerURL);
+    playerURL = "";
+    soundStatus.textContent = "";
+  }
+
+  function testSound() {
+    stopLoop();
+    dismissPlayer();
+    const previous = audio;
+    audio = null;
+    if (previous) {
+      clearTimeout(previous.resumeCheck);
+      previous.ctx.onstatechange = null;
+      previous.ctx.close().catch(() => {});
+    }
+    const engine = ensureAudio();
+    if (!engine) return;
+    soundStatus.textContent = "Listen for two notes. If silent, try Audio player.";
+    [440, 660].forEach((hz, i) => {
+      const ctx = engine.ctx;
+      const start = ctx.currentTime + 0.06 + i * 0.45;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.frequency.value = hz;
+      gain.gain.setValueAtTime(0, start);
+      gain.gain.linearRampToValueAtTime(0.14, start + 0.025);
+      gain.gain.linearRampToValueAtTime(0, start + 0.38);
+      osc.connect(gain);
+      gain.connect(engine.input);
+      osc.start(start);
+      osc.stop(start + 0.4);
+    });
+  }
+
+  // Render the weave locally for the device's native media player. This path
+  // does not depend on the real-time audio context or its output route.
+  function wavFile(buffer) {
+    const bytes = new ArrayBuffer(44 + buffer.length * 4);
+    const view = new DataView(bytes);
+    const tag = (offset, text) => [...text].forEach((c,i) => view.setUint8(offset+i,c.charCodeAt(0)));
+    tag(0,"RIFF"); tag(8,"WAVEfmt "); tag(36,"data");
+    view.setUint32(4,bytes.byteLength-8,true);
+    view.setUint32(16,16,true);
+    view.setUint16(20,1,true);
+    view.setUint16(22,2,true);
+    view.setUint32(24,buffer.sampleRate,true);
+    view.setUint32(28,buffer.sampleRate*4,true);
+    view.setUint16(32,4,true);
+    view.setUint16(34,16,true);
+    view.setUint32(40,bytes.byteLength-44,true);
+    for (let ch=0; ch<2; ch++) {
+      const samples = buffer.getChannelData(ch);
+      for (let i=0; i<samples.length; i++) {
+        view.setInt16(44+4*i+2*ch,clamp(samples[i],-1,1)*32767,true);
+      }
+    }
+    return new Blob([bytes], {type:"audio/wav"});
+  }
+
+  async function nativePlayer() {
+    stopLoop();
+    dismissPlayer();
+    requestPlayback();
+    const request = renderNumber;
+    const events = loopEvents.length ? [...loopEvents, ...(layerMuted ? [] : atelierLayerEvents)] : pathDraft.slice();
+    const preview = !events.length;
+    if (preview) {
+      patternForMode(selectedModeId).forEach((slot,i) => {
+        const ids = activeToneIDs();
+        events.push({toneID:ids[slot % ids.length],startTime:i*.55,duration:.64,intensity:.7});
+      });
+    }
+    soundStatus.textContent = "Preparing audio on this device…";
+    try {
+      const Offline = window.OfflineAudioContext || window.webkitOfflineAudioContext;
+      const seconds = clamp(Math.max(loopEvents.length ? loopDuration : 0, durationForEvents(events)), 2, 30);
+      const ctx = new Offline(2, Math.ceil(seconds * 44100), 44100);
+      const engine = createEngine(ctx);
+      events.map(normalizeEvent).forEach(event => {
+        const tone = toneById(event.toneID);
+        playTone(tone, Math.max(0,activeToneIDs().indexOf(tone.id)), {
+          engine, kind:"loop", delay:Math.max(0,event.startTime), duration:event.duration, intensity:event.intensity
+        });
+      });
+      const buffer = await ctx.startRendering();
+      if (request !== renderNumber) return;
+      playerURL = URL.createObjectURL(wavFile(buffer));
+      player.src = playerURL;
+      player.hidden = false;
+      soundStatus.textContent = preview ? "Press ▶ below to hear a sample weave." : "Press ▶ below to hear this weave.";
+    } catch {
+      if (request === renderNumber) soundStatus.textContent = "Could not prepare audio. Try Test sound.";
+    }
+  }
+
   function bindEvents() {
+    byId("soundCheck").addEventListener("click", testSound);
+    byId("mediaButton").addEventListener("click", nativePlayer);
+    player.addEventListener("error", () => {
+      if (playerURL) soundStatus.textContent = "Playback failed. Try Test sound.";
+    });
+    dom.canvas.addEventListener("touchend", () => {
+      if (audio && audio.ctx.state !== "running") ensureAudio();
+    }, {passive:true});
     dom.enter.addEventListener("click", () => {
       dom.landing.hidden = true;
       dom.app.hidden = false;
-      ensureAudio();
       showHint("Run your finger around the wheel", 2200);
     });
     dom.home.addEventListener("click", () => {
+      dismissPlayer();
       dom.app.hidden = true;
       dom.landing.hidden = false;
       stopLoop(false);

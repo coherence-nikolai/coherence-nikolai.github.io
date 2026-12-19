@@ -76,6 +76,10 @@
       <button class="action-button quiet" id="shareButton" type="button">Send</button>
       <button class="action-button quiet" id="undoButton" type="button">Undo</button>
       <button class="action-button quiet" id="clearButton" type="button">Clear</button>
+      <button class="action-button quiet" id="soundCheck" type="button" style="padding-inline:4px;white-space:normal;line-height:1.15">Test sound</button>
+      <button class="action-button quiet" id="mediaButton" type="button" style="padding-inline:4px;white-space:normal;line-height:1.15">Audio player</button>
+      <div style="grid-column:1/-1;text-align:center;color:var(--muted)" role="status" id="soundStatus"></div>
+      <audio controls loop hidden id="loomPlayer" style="grid-column:1/-1;justify-self:center;width:min(100%,460px)"></audio>
     </section>
 
     <section class="seed-strip" id="seedStrip" hidden aria-label="Imported seed actions">
@@ -222,6 +226,6 @@
     </form>
   </dialog>
 
-  <script src="./app.js" defer></script>
+  <script src="./app.js?v=audio-1" defer></script>
 </body>
 </html>
