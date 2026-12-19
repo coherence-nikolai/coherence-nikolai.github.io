@@ -65,6 +65,23 @@ nav{gap:16px;margin-top:24px;line-height:2}a{color:#335552}
  #controls button{min-height:42px;padding:8px 11px}#feedback{margin:6px 15px}#controls p{margin-bottom:0}
 }
 @media(max-width:374px){header{left:4%;right:4%}#scene{font-size:13px;max-width:158px;padding:0 3px}strong{font-size:30px}}
+/* Reserve space for the longest choice list, independent of the current step. */
+#session.noting{--room:max(200px,100svh - 304px);--size:min(100vw,var(--room),640px);min-height:100dvh;padding-bottom:max(12px,env(safe-area-inset-bottom))}
+#session.noting #orb{width:var(--size);height:var(--size);margin:calc((var(--room) - var(--size))/2) 0;padding:0;flex:none}
+#session.noting #orb canvas{animation:none}
+#session.noting #feedback:empty{display:none}
+#session.noting #controls{align-content:start}
+#session.noting #controls button{touch-action:manipulation}
+#session.noting #controls button:active{background:#ffe1b8;color:#101025}
+body:has(#session:not([hidden])){background:#070912}
+body.minimal:has(#session:not([hidden])){background:#f7f3e9}
+@media(max-width:374px){
+ #session.noting{--room:max(200px,100svh - 327px)}
+ #session.noting #controls button{padding:8px 10px}
+}
+@media(max-height:680px) and (max-width:720px){
+ #session.noting{--room:max(200px,100svh - 294px)}
+}
 </style><body><main><canvas aria-hidden=true></canvas>
 <header><strong><svg viewBox="0 0 48 48"><path d="M2 24Q24 0 46 24Q24 48 2 24ZM8 24H40M14 28H34M20 32H28"/><path d="M15 24a9 9 0 0 1 18 0" fill="currentColor"/></svg>See</strong>
 <button id="scene"><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0M12 14v3"/></svg><span>Blue Mountains</span></button>
@@ -90,4 +107,4 @@ nav{gap:16px;margin-top:24px;line-height:2}a{color:#335552}
 <div id="controls"></div><p role="status" id="feedback"></p>
 </div>
 <dialog aria-labelledby="title"><button id="close" aria-label="Close">×</button><h2 id="title"></h2><div id="panel"></div></dialog>
-<script src="data.js?v=firstlight1"></script><script src="art.js?v=firstlight1"></script><script src="app.js?v=firstlight1"></script></body></html>
+<script src="data.js?v=firstlight2"></script><script src="art.js?v=firstlight2"></script><script src="app.js?v=firstlight2"></script></body></html>

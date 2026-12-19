@@ -1,5 +1,5 @@
-const CACHE='see-firstlight-1';
-const files=['./','./index.html','./app.js?v=firstlight1','./art.js?v=firstlight1','./data.js?v=firstlight1','./see.svg','./touch.png','./manifest.webmanifest'];
+const CACHE='see-firstlight-2';
+const files=['./','./index.html','./app.js?v=firstlight2','./art.js?v=firstlight2','./data.js?v=firstlight2','./see.svg','./touch.png','./manifest.webmanifest'];
 self.addEventListener('install',e=>e.waitUntil((async()=>{
  const cache=await caches.open(CACHE);
  await cache.addAll(files.map(url=>new Request(url,{cache:'reload'})));

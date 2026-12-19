@@ -96,7 +96,7 @@ function end(){reset();session.hidden=true;home.hidden=false;landscape(true);$('
 $('#exit').onclick=end;
 window.onkeydown=e=>{if(e.key==='Escape'&&!dialog.open&&!session.hidden)end()};
 function enter(){
- reset();home.hidden=true;session.hidden=false;$('#label').textContent=names[current];$('#sound').textContent=audio?'Sound on':'Sound off';
+ reset();session.classList.toggle('noting',current===0);home.hidden=true;session.hidden=false;$('#label').textContent=names[current];$('#sound').textContent=audio?'Sound on':'Sound off';
  if(!minimal)draw();chime();window.scrollTo(0,0)
 }
 function promptText(title,hint=''){
@@ -105,6 +105,17 @@ function promptText(title,hint=''){
  heading.focus({preventScroll:true})
 }
 const action=(txt,fn,cls='')=>button(controls,txt,fn,cls);
+let lightResponse;
+controls.addEventListener('click',e=>{
+ if(current!==0 || minimal || !e.target.closest('button') || matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ const light=$('#orb canvas');
+ lightResponse?.cancel();
+ lightResponse=light.animate?.([
+  {filter:'brightness(1)'},
+  {filter:'brightness(1.42) saturate(1.22) hue-rotate(18deg)',offset:.26},
+  {filter:'brightness(1)'}
+ ],{duration:520,easing:'ease-out'});
+},true);
 function noting(notes=[]){
  let i=notes.length;
  if(i===3){promptText('Noted',notes.join(' · '));action('Note again',()=>noting(),'action');return}
