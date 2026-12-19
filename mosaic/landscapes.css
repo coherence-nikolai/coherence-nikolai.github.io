@@ -1,0 +1,36 @@
+@media screen{
+body[data-page=home] header{position:relative;width:min(100%,1020px);height:auto;min-height:0;padding:calc(5px + env(safe-area-inset-top)) 14px 5px;background:var(--paper);border:0;box-shadow:none}
+body[data-page=home] header .brand,body[data-page=home] .bar{display:none}
+body[data-page=home] header .rest{margin:0 auto 0 0}
+body[data-page=home] main{width:100%;max-width:1020px;padding:0 0 44px}
+body[data-page=home] main>:not(#vista){width:min(92%,680px);margin-inline:auto}
+#vista{--tint:#194378;margin:0 auto 24px;overflow:hidden;background:var(--surface)}
+.artwork{text-align:center;position:relative;background:#fff3e3 var(--view) center 53%/cover no-repeat;height:clamp(max(365px,118vw),61svh,150vw);padding-top:clamp(12px,2vh,28px);color:#101e34}
+.artwork h1{font:600 clamp(56px,16vw,88px)/1 Georgia,serif;letter-spacing:-.055em;margin:0 0 7px;color:inherit}
+.artwork p{font:500 clamp(17px,4.5vw,22px)/1.2 system-ui;color:inherit;letter-spacing:-.02em;margin:auto;text-shadow:0 0 8px #fff4e5,0 0 5px white}
+#landscapeChoice{position:absolute;bottom:43px;right:16px;background:#fff9eef2;color:#122038;min-height:44px;padding:8px 17px;border:0;border-radius:30px;font-size:14px;font-weight:600;box-shadow:0 2px 12px #19263b38}
+.vistaMenu{position:relative;margin-top:-28px;padding:24px 6% 12px;background:var(--surface);border-radius:32px 32px 0 0}
+.vistaMenu button{display:flex;align-items:center;width:100%;gap:14px;border:0;margin:0;font-size:19px;min-height:58px;font-weight:550}
+.vistaMenu .exploreVista{background:var(--tint);color:white;justify-content:center;border-radius:44px;font-size:21px;font-weight:650;margin-bottom:10px}
+.vistaMenu .vistaLink{background:transparent;color:inherit;padding:10px;border-radius:0}
+.vistaLink+.vistaLink{border-top:1px solid var(--line)}
+.vistaLink svg:last-child{margin-left:auto}
+.tiles{width:10px;height:10px;margin:0 13px 13px 0;border-radius:2px;background:#789ac0;box-shadow:13px 0 #40608a,0 13px #527bb0,13px 13px #94b3ce}
+.scenes img{float:left;width:50px;height:50px;margin-right:12px;border-radius:12px;object-fit:cover;object-position:center bottom}
+.scenes button{min-height:60px}
+[data-theme=midnight] .artwork{background-blend-mode:multiply;background-color:#536181;color:white}
+[data-theme=midnight] .artwork p{text-shadow:0 1px 5px #102239}
+@media(min-width:600px){
+ #vista{display:grid;grid-template-columns:1.2fr 1fr;align-items:center;border-radius:26px}
+ .artwork{height:auto;aspect-ratio:3/4}
+ .artwork h1{font-size:clamp(48px,7vw,82px)}
+ .artwork p{font-size:clamp(16px,2vw,21px)}
+ #landscapeChoice{bottom:18px}
+ .vistaMenu{margin:0;padding:8%}
+}
+[data-mode=overloaded] #vista{display:block;max-width:640px}
+[data-mode=overloaded] .artwork{height:auto;aspect-ratio:auto;background:none;color:inherit;padding:18px 0 30px}
+[data-mode=overloaded] .artwork h1{font-size:40px}
+[data-mode=overloaded] #landscapeChoice{position:static;margin:15px auto 0}
+[data-mode=overloaded] .scenes img{display:none}
+}

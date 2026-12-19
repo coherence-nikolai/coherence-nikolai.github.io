@@ -122,15 +122,15 @@ function saveFile(name,text,type){
  setTimeout(()=>URL.revokeObjectURL(url),30000)
 }
 const done=()=>Object.keys(data.answers).map(Number)
-function show(html){app.innerHTML='<div class="narrow">'+html+'</div>';topPage()}
+function show(html){if(document.body.dataset.page==='home')document.body.dataset.page='explore';app.innerHTML='<div class="narrow">'+html+'</div>';topPage()}
 function topPage(){window.scrollTo(0,0);const heading=app.querySelector('h1')||app;heading.tabIndex=-1;heading.focus({preventScroll:true})}
 function go(k){includeNote=includeHelp=false;omittedAreas.clear();
  $('header').hidden=$('.bar').hidden=k==='workshop'
  $('header').innerHTML=patternHeader()
- $('nav').innerHTML=Object.entries({home:'Home',map:'My stars',log:'Journal',book:'Manual'}).map(([a,b])=>link(icon(a)+b,a,a===k?'on':'')).join('')
+ $('nav').innerHTML=Object.entries({home:'Home',map:'My mosaic',log:'Journal',book:'Manual'}).map(([a,b])=>link(icon(a)+b,a,a===k?'on':'')).join('')
  $('nav .on')?.setAttribute('aria-current','page')
  document.body.dataset.page=k
- if(k==='home'){app.innerHTML=homeView();topPage();return}
+ if(k==='home'){app.innerHTML=homeView();refreshScene();topPage();return}
  if(k==='workshop'){app.innerHTML='';workshop();window.scrollTo(0,0);return}
  if(k==='privacy')return show(privacyView())
  if(k==='map')return show(mapView())

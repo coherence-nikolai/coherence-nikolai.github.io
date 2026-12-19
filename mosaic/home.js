@@ -9,7 +9,7 @@ function mapView(){
     const entries=counts[i]?'<small>'+counts[i]+' related journal '+(counts[i]===1?'entry':'entries')+'</small>':''
     return btn(`<b class="area-num${explored?' explored':''}">${i+1}</b><span>${a.name}${explored?' <em>✓ Explored</em>':''}${detail}${entries}</span>${icon('next')}`,'areaView('+i+')','row')
   }).join('')
-  return `<h1>My constellation</h1><p><span class="sky-hint">Choose a star or its matching topic below. A gold ray shows your answer, with a second dot for a follow-up.</span><span class="list-hint">Choose any topic below.</span></p>
+  return `<h1>My mosaic</h1><p><span class="sky-hint">Choose a star or its matching topic below. A gold ray shows your answer, with a second dot for a follow-up.</span><span class="list-hint">Choose any topic below.</span></p>
     <div class="space atlas">
       <div class="chart">${stars(completed,counts)}${targets}</div>
       <div class="star-key"><span>${completed.length} of ${areas.length} explored</span>${counts.some(Boolean)?'<span>Journal entries · up to 5 dots per star</span>':''}</div>
@@ -42,16 +42,7 @@ function quickSave(){
  if(entry){entry.insertAdjacentHTML('afterbegin','<p role="status">✓ Added to journal</p>');entry.focus()}
 }
 function homeView(){
- const completed=done(),n=completed.length,all=n===areas.length
- return `<div class="observatory">
-   <div class="intro">
-    <div class="eyebrow">${new Date().toLocaleDateString('en-AU',{weekday:'short',day:'numeric',month:'long'})}</div>
-    <h1>A moment<br><em>for you.</em></h1>
-   </div>
-   <button class="sky-link" aria-label="Open my constellation" onclick="go('map')"><span class="dayview">${gumScene()}</span><span class="nightview">${coastalSky(completed,reflectionCounts())}</span></button>
-   <div class="actions">${btn((all?'View my stars':n?'Keep exploring':'Start exploring')+' '+icon('arrow'),all?"go('map')":"start()")}${link(icon('log')+' Journal','log','jump')}</div>
- </div>
- <p class="mid" style="margin:1em auto">Understand yourself at your own pace.</p>
+ return `${landscapeHome()}
  <section class="quick">
  <h2>How’s your energy?</h2>
  <p>Pick what feels close, or just write.</p>
