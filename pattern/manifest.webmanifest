@@ -2,7 +2,7 @@
   "name": "Pattern 8 Universal",
   "short_name": "Pattern",
   "id": "./",
-  "start_url": "./",
+  "start_url": "./reflection.html",
   "scope": "./",
   "display": "standalone",
   "theme_color": "#f8f7f1",
