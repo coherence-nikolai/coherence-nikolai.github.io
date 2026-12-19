@@ -40,3 +40,10 @@
  .cat-dress .fit-tile span{max-height:84px;margin-inline:auto}
  .cat-dress .fit-grid .fit-tile{font-size:12px}
 }
+.cat-dress .fit-tabs button[aria-pressed=true]{background:var(--ruby);color:white}
+.cat-dress .fit-title .fit-clear{color:#99231e;background:#ffe2da;padding:6px 12px}
+.cat-dress .fit-options{justify-content:space-between}
+.cat-dress .fit-options small{font-size:13px}
+.cat-dress .fit-tile b{font-size:19px;line-height:1;width:25px;height:25px}
+.cat-dress .fit-grid .fit-tile[aria-pressed=true]{background:none;color:var(--ruby)}
+@media(max-width:760px){.cat-dress .fit-title button{font-size:13px;min-height:44px;padding-inline:6px}.cat-dress .fit-title{gap:1px}.cat-dress .fit-options button{font-size:13px}}

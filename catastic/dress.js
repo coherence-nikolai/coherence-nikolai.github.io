@@ -43,26 +43,27 @@ function asset(id){
 function position(part,c,[left,right,x,y],image){
  const [, ,kind,w]=shelf[part.id],angle=Math.atan2(right[1]-left[1],right[0]-left[0])
  const fur=[1,1.05,.96][c.fur]||1,eyeY=(left[1]+right[1])/2
+ const scale=Math.max(.85,Math.min(1.13,Math.hypot(right[0]-left[0],right[1]-left[1])/76))
  let width=w,midX=x,midY=y,r=angle
  if(kind==='glasses'){
   width*=Math.hypot(right[0]-left[0],right[1]-left[1])/76
   midX=(left[0]+right[0])/2;midY=eyeY
  }else if(kind==='hat'){
-  const base=eyeY-46
-  width=Math.min(w,(base-5)*image.width/image.height)
+  const base=eyeY-41*scale
+  width=Math.min(w*scale,(base-7)*image.width/image.height)
   midY=base-width*image.height/image.width/2
-  if(part.id===5){width=226;midY=base-43}
+  if(part.id===5){width=226*scale;midY=base-43*scale}
  }else if(kind==='back'){
   midX=x-21;midY=part.id===19?410:303;r=0
   width=Math.min(w,(600-midX-5)*2,midX*2-8,(part.id===19?358:421)*image.width/image.height)
  }else{
-  width*=fur
+  width*=fur*(.6+.4*scale)*(c.coat>=50&&kind!=='bow'?1.08:1)
   if(kind==='collar')midY=y+width*image.height/image.width*(part.id===7?-.24:.23)
-  if(kind==='scarf')midY=y+width*image.height/image.width*(part.id===18?.19:.3)
+  if(kind==='scarf')midY=y+width*image.height/image.width*(part.id===18?.13:.21)
  }
- const height=width*image.height/image.width
+ let height=width*image.height/image.width
  // Let the cape flare out from behind the body without covering the paws.
- if(part.id===19){width=Math.min(442,(600-midX-4)*2);midY=398}
+ if(part.id===19){midX=Math.min(345,x-22);width=Math.min(506,(596-midX)*2);height=344;midY=395}
  const k=part.size/100
  return {x:midX+part.x,y:midY+part.y,w:width*k,h:height*k,angle:r+part.angle*Math.PI/180,kind}
 }
@@ -75,7 +76,7 @@ function texture(img,p,fit){
  f.drawImage(img,0,0,w,h)
  const neck=['scarf','collar'].includes(fit.kind)
  if(p.tint||neck||p.id===5){
-  const cut=({5:.41,7:.48,9:.16,18:.41})[p.id]
+  const cut=({3:.31,5:.41,7:.48,9:.16,18:.41})[p.id]
   const px=f.getImageData(0,0,w,h),d=px.data,rgb=p.tint.match(/[a-f\d]{2}/gi)?.map(v=>parseInt(v,16))
   for(let j=0;j<h;j++)for(let i=0;i<w;i++){
    const off=(j*w+i)*4
@@ -111,7 +112,23 @@ export async function dressArt(canvas,c,face){
   p.translate(fit.x,fit.y);p.rotate(fit.angle)
   if(fit.kind==='back')p.globalCompositeOperation='destination-over'
   else{p.shadowColor='rgba(48,22,9,.49)';p.shadowOffsetY=fit.kind==='glasses'?2:4;p.shadowBlur=6}
-  p.drawImage(texture(img,part,fit),-fit.w/2,-fit.h/2,fit.w,fit.h)
+  const cloth=texture(img,part,fit)
+  p.drawImage(cloth,-fit.w/2,-fit.h/2,fit.w,fit.h)
+  if(part.id===19){
+   // The shoulder clasp sits over the chest, the train behind the paws.
+   p.globalCompositeOperation='source-over'
+   const k=part.size/100
+   p.translate(face[2]+part.x-fit.x,face[3]+part.y-fit.y)
+   p.scale(k,k)
+   p.shadowColor='#34120b66';p.shadowBlur=5;p.shadowOffsetY=3
+   p.beginPath()
+   p.moveTo(-235,-64);p.quadraticCurveTo(0,36,235,-64)
+   p.lineTo(240,220);p.lineTo(132,210)
+   p.bezierCurveTo(103,115,48,21,0,15)
+   p.bezierCurveTo(-48,21,-103,115,-132,210)
+   p.lineTo(-240,220);p.closePath();p.clip()
+   p.drawImage(cloth,-208,-54,416,281)
+  }
   p.restore()
  })
  return canvas
@@ -125,7 +142,7 @@ function saved(){
 }
 const state=new WeakMap()
 function session(c){
- if(!state.has(c))state.set(c,{tab:'All',page:0,focus:pieces(c).at(-1)?.id,save:false,adjust:false,message:''})
+ if(!state.has(c))state.set(c,{tab:'All',page:0,focus:pieces(c).at(-1)?.id,layer:false,undo:null,save:false,adjust:false,message:''})
  return state.get(c)
 }
 function action(label,cmd,active,cls=''){
@@ -142,7 +159,7 @@ function content(c){
  const ids=shelf.map((_,id)=>id).filter(id=>v.tab==='All'||shelf[id][1]===v.tab)
  const pages=Math.ceil(ids.length/4)
  const label=v.save?'Wardrobe':'My outfits ›'
- let s='<div class="fit-row fit-title"><h2>Dress '+clean(c.name?.trim()||'your cat')+'</h2>'+action(label,'saved',undefined,'fit-text')+'</div>'
+ let s='<div class="fit-row fit-title">'+(items.length?action('Clear all','clear',undefined,'fit-clear'):'<h2>Dress</h2>')+(v.undo?action('Undo','undo',undefined,'fit-text'):'')+action(label,'saved',undefined,'fit-text')+'</div>'
  if(v.save){
   const list=saved()
   s+='<div class="fit-presets"><label>Outfit name<input maxlength="36" class="fit-name" placeholder="A favourite look"></label>'+action('Save outfit','store',undefined,'fit-save')+'</div>'
@@ -152,20 +169,21 @@ function content(c){
   s+='<div class="fit-row fit-tabs">'+['All','Hats','Neck','Face','Wings'].map(t=>action(t,'tab:'+t,v.tab===t)).join('')+'</div>'
   s+='<div class="fit-grid">'+ids.slice(v.page*4,v.page*4+4).map(id=>{
    const worn=items.some(a=>a.id===id)
-   return action('<span><img src="acc'+id+'.webp" alt="">'+(worn?'<b>✓</b>':'')+'</span>'+shelf[id][0],'item:'+id,p?.id===id,'fit-tile')
+   return action('<span><img src="acc'+id+'.webp" alt="">'+(worn?'<b aria-hidden="true">×</b>':'')+'</span>'+shelf[id][0],'item:'+id,worn,'fit-tile')
   }).join('')+'</div>'
   if(pages>1)s+='<div class="fit-row fit-pages">'+action('‹ Back','prev')+'<span>'+(v.page+1)+' / '+pages+'</span>'+action('More ›','next')+'</div>'
+  s+='<div class="fit-row fit-options"><small>Tap again to remove</small>'+action(v.layer?'Layering on':'Layering off','layer',v.layer)+'</div>'
   if(p){
    s+='<div class="fit-row fit-worn"><select aria-label="Adjust an item">'+items.map(a=>'<option value="'+a.id+'" '+(a.id===p.id?'selected':'')+'>'+shelf[a.id][0]+'</option>').join('')+'</select>'+action('Adjust','adjust',v.adjust)+action('Remove','remove',undefined,'fit-text')+'</div>'
    s+=fitSlider(p,'size','Fit')
    if(v.adjust){
     s+=fitSlider(p,'x','Across')+fitSlider(p,'y','Height')+fitSlider(p,'angle','Rotate')
-    s+='<div class="fit-row fit-tools">'+action('Reset fit','reset')+(items.length>1?action('Bring forward','top')+action('Clear all','clear'):'')+'</div>'
+    s+='<div class="fit-row fit-tools">'+action('Reset fit','reset')+(items.length>1?action('Bring forward','top'):'')+'</div>'
    }
    const colours=['#df4437','#14889d','#e3bc72','#ee9bba','#6055af']
    s+='<div class="fit-row fit-tint">'+action('Original','tint:',!p.tint,'fit-natural')+colours.map((hex,i)=>action('<span aria-label="'+['Coral','Teal','Gold','Blush','Violet'][i]+'" style="background:'+hex+'"></span>','tint:'+hex,p.tint===hex,'fit-dot')).join('')+'<input type="color" aria-label="Custom colour" value="'+(p.tint||'#c43a32')+'"></div>'
    s+=action('Save outfit','saved',undefined,'fit-save')
-  }else s+='<small>Choose an item to wear it. Add more to layer them.</small>'
+  }
  }
  return s+'<div role="status" class="fit-msg">'+clean(v.message)+'</div>'
 }
@@ -199,6 +217,8 @@ export function bindDress(c,onChange){
   v.message=''
   if(cmd==='tab'){v.tab=arg;v.page=0}
   else if(cmd==='next'||cmd==='prev')v.page=(v.page+count+(cmd==='next'?1:-1))%count
+  else if(cmd==='layer')v.layer=!v.layer
+  else if(cmd==='undo'&&v.undo){v.focus=v.undo.at(-1)?.id;update(v.undo);v.undo=null}
   else if(cmd==='adjust')v.adjust=!v.adjust
   else if(cmd==='saved')v.save=!v.save
   else if(cmd==='store'||cmd==='delete'){
@@ -214,12 +234,16 @@ export function bindDress(c,onChange){
    try{localStorage.setItem(stash,JSON.stringify(list));v.message=cmd==='store'?'Outfit saved on this device.':'Saved look removed.'}
    catch{v.message='This browser could not store the change.'}
   }else{
+   v.undo=safeOutfit(items)
    if(cmd==='item'){
-    if(!items.some(a=>a.id===n)){
+    if(items.some(a=>a.id===n)){
+     items=items.filter(a=>a.id!==n)
+    }else{
+     if(!v.layer)items=items.filter(a=>shelf[a.id][1]!==shelf[n][1])
+     v.focus=n
      if(shelf[n][2]==='back')items.unshift(defaults(n))
      else items.push(defaults(n))
     }
-    v.focus=n
    }else if(cmd==='wear'){
     const preset=saved()[n];if(!preset)return
     items=preset.outfit;v.focus=items.at(-1)?.id;v.save=false

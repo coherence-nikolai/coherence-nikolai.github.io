@@ -1,5 +1,5 @@
-import {paintFur} from './fur.js?v=13'
-import {dressArt} from './dress.js?v=13'
+import {paintFur} from './fur.js?v=15'
+import {dressArt} from './dress.js?v=15'
 // Landmark coordinates on each 600px portrait.
 const faces=[
  [[341,174],[418,164],383,293],
