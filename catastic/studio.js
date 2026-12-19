@@ -45,7 +45,7 @@ function controls(){
 }
 function panel(){
  if(view==='Camp')return `<h1>Cat Camp</h1><h2>${esc(title())}</h2><p>★ ${c.stars} stars &nbsp; · &nbsp; Energy ${c.energy}/5</p><div class="games">${['Snack time','Brush fur','Play','Moon nap','Sticker hunt','Cuddle'].map((v,i)=>btn(v,'game:'+i)).join('')}</div><p id="mood">Ready for a little adventure.</p>${btn('Save','save',false,'primary')}`
- if(view==='Card')return `<h3>Catastic! &nbsp; / &nbsp; Collectible card</h3><h1>${esc(title())}</h1><h2>${esc(breed())}</h2><p>${traits()}</p><p>★ ${c.stars} Camp stars</p>${btn('Save to Gallery','save',false,'primary')}<div class="row">${btn('Edit','Studio')}${btn('Download PNG','download')}${btn('Camp','Camp')}</div>`
+ if(view==='Card')return `<h3>Catastic! &nbsp; / &nbsp; Collectible card</h3><h1>${esc(title())}</h1><h2>${esc(breed())}</h2><p>${traits()}</p><p>★ ${c.stars} Camp stars</p>${btn('Save to Gallery','save',false,'primary')}<div class="row">${btn('Edit','Studio')}${btn('Export card','download')}${btn('Camp','Camp')}</div>`
  return `<h1>Make your cat</h1><div class="fields">${field('Name','name','Cat name')}${field('Breed name','breed',names[c.coat])}</div>
  <div class="tabs">${tabs.map(t=>btn(t,t,t===tab)).join('')}</div>
  <div id="choices">${controls()}</div>${btn('Make card','Card',false,'primary')}`
@@ -85,7 +85,14 @@ async function download(){
   p.font='bold '+[65,40,30,39][i]+'px sans-serif';p.fillStyle=i===3?'#ed473b':'#432317'
   p.fillText(s,500,[1035,1090,1145,1210][i],900)
  })
- const a=document.createElement('a');a.href=p.canvas.toDataURL();a.download='Catastic-'+labels[0]+'.png';a.click()
+ const blob=await new Promise(ok=>p.canvas.toBlob(ok,'image/png'))
+ if(!blob)throw Error('PNG unavailable')
+ const url=URL.createObjectURL(blob),d=document.createElement('dialog')
+ d.innerHTML='<form method="dialog"><button>Close</button></form><img alt="Finished Catastic card"><a class="primary">Save PNG</a><small>On iPhone, touch and hold the card to save it to Photos.</small>'
+ d.querySelector('img').src=url
+ const a=d.querySelector('a');a.href=url;a.download='Catastic-'+labels[0]+'.png'
+ d.onclose=()=>{d.remove();setTimeout(()=>URL.revokeObjectURL(url),30000)}
+ document.body.append(d);d.showModal()
 }
 document.addEventListener('input',({target:t})=>{
  const k=t.dataset.key
