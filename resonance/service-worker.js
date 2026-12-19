@@ -1,5 +1,5 @@
-const CACHE='resonance-together-1';
-const files=['./','./index.html','./app.js?v=together1','./art.js?v=together1','./data.js?v=together1','./icon.svg','./fonts.css?v=together1','./apple-touch-icon.png','./manifest.webmanifest'];
+const CACHE='resonance-solo-1';
+const files=['./','./index.html','./app.js?v=solo1','./art.js?v=solo1','./data.js?v=solo1','./icon.svg','./fonts.css?v=solo1','./apple-touch-icon.png','./manifest.webmanifest'];
 self.addEventListener('install',e=>e.waitUntil((async()=>{
  const cache=await caches.open(CACHE);
  await cache.addAll(files.map(url=>new Request(url,{cache:'reload'})));

@@ -20,6 +20,8 @@ function ease(a,b,x){x=Math.max(0,Math.min(1,(x-a)/(b-a)));return x*x*(3-2*x)}
 function mix(x,y,f){return x+(y-x)*f}
 function tint(a,b,f){return 'rgb('+a.map((v,i)=>Math.round(mix(v,b[i],f))).join(',')+')'}
 function draw(time){
+ const single=step!==6||!(quality()||truth);
+ const count=single?1:2;
  const n=Math.min(2,Math.floor(time/12.4)),t=time-12.4*n;
  const b=ease(0,5,t)-ease(6.2,11.7,t),theta=time*.44,twine=ease(7,17,time),nest=ease(20,30,time),gold=0,fuse=ease(30.5,36.4,time),soft=ease(34,37.2,time);
  // Both words travel on their own strand. They settle as a pair for Hold.
@@ -32,14 +34,22 @@ function draw(time){
  });
  const c=ctx,dx=el.width/390,dy=Math.min(dx,el.height/790);
  c.setTransform(dx,0,0,dy,el.width/2,el.height/2);c.globalCompositeOperation='source-over';c.globalAlpha=1;c.fillStyle='#0a0915';c.fillRect(-196,-1600,392,3200);c.globalCompositeOperation='lighter';
- glow(0,0,295,1,.09*(1-gold));glow(0,0,260,2,.06+.09*gold);
+ glow(0,0,295,single?0:1,.09*(1-gold));glow(0,0,260,2,.06+.09*gold);
  for(let [i,j,z,a,h,k] of stars){
   let x=i*420-210+6*sin(theta*.6+a*T),y=j*473+14*sin(theta*.45+k*T),s=.13+z**5*.78;
-  glow(x,y,s*3,h>.55&&!gold?3:2,(.22+.17*sin(a*T+theta))*(1-Math.abs(j)*1.95));
+  glow(x,y,s*3,!single&&h>.55&&!gold?3:2,(.22+.17*sin(a*T+theta))*(1-Math.abs(j)*1.95));
  }
  // Two twisted sheets fold from a loose braid into a closed orbit.
  const loop=twine,turn=(theta-13.2)*1.3;
  function pos(v,k,p,q){
+  if(single){
+   const x=226*v, a=v*4.4+.34*sin(theta), bend=sin(a*1.6-theta);
+   const pulse=step===6?b:.5+.22*sin(theta);
+   const rise=(28+43*pulse)*sin(a)+6*bend;
+   const twist=4*v+theta;
+   const spread=(38+18*pulse)*(p*cos(twist)+.13*sin(6*p+twist)+.04*q);
+   return [x,rise+spread,.46*cos(a)+p*sin(twist)]
+  }
   const sign=k?1:-1,s=v*PI,ang=s+sign*turn*.35, bend=cos(s);
   const open=1-loop, phase=theta+.34*sin(theta);
   const a=v*4.9+sign*.24*sin(phase)+.32*sin(v*6-phase);
@@ -64,7 +74,7 @@ function draw(time){
   return [x+weight*shifts[k][0],y+weight*shifts[k][1],depth]
  }
  const shifts=[[0,0],[0,0]],knots=[-.23,.23];
- for(let k=0;k<2;k++){
+ for(let k=0;k<count;k++){
   const sign=k?1:-1;
   let [ax,ay]=anchors[k];
   let angle=Math.atan2((ax-sign*(49-16*fuse))/.84,ay/(.82+.18*fuse));
@@ -76,14 +86,14 @@ function draw(time){
   let point=pos(knots[k],k,0,.5);
   shifts[k]=anchors[k].map((v,i)=>v-point[i]);
  }
- const bright=1-.28*loop-.22*fuse;
- for(let k=0;k<2;k++){
+ const bright=single?1:1-.28*loop-.22*fuse;
+ for(let k=0;k<count;k++){
   for(let j=0;j<73;j++){
    let [x,y,z]=pos(2*j/73-1,k,0,.5);
    glow(x,y,62,k,bright*.038*(1-gold));glow(x,y,46,2,bright*.05*gold);
   }
  }
- for(let k of [0,1]){
+ for(let k=0;k<count;k++){
   const col=[tint(k?[125,58,255]:[255,84,13],[246,153,51],gold),tint(k?[168,72,255]:[255,126,22],[255,204,100],gold),tint(k?[212,167,255]:[255,198,98],[255,244,204],gold)];
   for(let [p,q,a,h] of filaments){
    let strong=a>.89;
@@ -110,9 +120,12 @@ function draw(time){
    glow(x,y,20,k,.56*vis*(1-gold));glow(x,y,9,2,vis*gold);glow(x,y,4,4,vis*.9)
   }
  }
+ if(!single){
  const light=.12+.18*twine+.43*together+.22*fuse;
  glow(0,0,45,2,light*.38);glow(0,0,21,2,light*.55);glow(0,0,9,4,light*.85);
  glow(0,0,33,4,light*.32,.05);
+ }
+ if(single)anchors[0]=pos(.049*sin(theta*.85),0,0,.5);
  if(!el.hidden){
   const labels=document.querySelectorAll('.threadWord');
   labels.forEach((label,k)=>{
@@ -235,7 +248,7 @@ function paintScreen(){
  let water=[2,3,6].includes(step),coastal=step===0||step===9;
  canvas.hidden=small||!(water||coastal);
  if(canvas.hidden){lastScene=scene();return;}
- if(step===6){
+ if(water){
   canvas.style.filter='none';canvas.style.transform='none';
   convergence.reset();convergence.show(elapsed,quiet());return
  }
@@ -243,13 +256,21 @@ function paintScreen(){
  canvas.style.filter=water?'hue-rotate('+((index+1)*9%45+(zone+1)*3)+'deg)':'';
  canvas.style.transform='';
 }
+function drift(now){
+ if(step!==2&&step!==3||quiet())return;
+ if(!dialog.open&&!document.hidden){
+  if(stamp!==null)elapsed+=Math.max(0,now-stamp)*.65;
+  stamp=now;convergence.show(elapsed,false)
+ }else stamp=null;
+ frame=requestAnimationFrame(drift)
+}
 function startStep(n){
- if(n!==step){releaseHarmony();elapsed=0;phase='';paused=false}
+ if(n!==step){releaseHarmony();if(!([2,3].includes(n)&&[2,3].includes(step)))elapsed=0;phase='';paused=false}
  step=n;render();window.scrollTo(0,0);
 }
 const chooseIds=[0,5,10,15,6,20],tileColors=['#ffd2ad','#ccc8ff','#b4dfd4','#f9bdce','#f4dc86','#bddbf3'];
 function placeWords(){
- const words=[feeling(),quality()||truth].filter(Boolean);
+ const words=[feeling(),step===6&&(quality()||truth)].filter(Boolean);
  const layer=document.createElement('div');layer.id='threadWords';
  if(words.some(v=>v.length>16)||small||large)layer.className='extended';
  words.forEach((word,k)=>{
@@ -268,7 +289,7 @@ function render(){
  case 1:
  html='<div><h1>'+title.replaceAll('<em>','').replaceAll('</em>','')+'</h1><p>'+tr('Choose a feeling or use your own words.','Elige una sensación o usa tus propias palabras.')+'</p><div class="alt">'+next(tr('Use my own words','Usar mis palabras'),'custom')+act('more',tr('All feelings','Todas las sensaciones'))+'</div></div><div class="tiles">'+chooseIds.map((id,i)=>'<button data-go="feel:'+id+'" style="background:'+tileColors[i]+'">'+tiles[i]+safe(CONTRACTIONS[lang][id])+'</button>').join('')+'</div>';break;
  case 2:case 3:
- html=kicker+'<h1>'+(step===2?safe(feeling()):tr('Stay with <em>this feeling.</em>','Quédate con <em>esta sensación.</em>'))+'</h1><div class="lower"><p>'+(step===2?tr('Just notice what’s here. Nothing to fix.','Observa lo que hay. No hace falta cambiarlo.'):tr('Where do you feel it in your body?','¿En qué parte del cuerpo lo sientes?'))+'</p>'+(step===3?act('zones',zone<0?tr('Choose a place (optional)','Elegir una zona (opcional)'):BODY_ZONES[lang][zone]+' ✓','zone'):'')+next()+'</div>';break;
+ html=kicker+'<h1>'+(step===2?tr('Notice what’s here.','Nota lo que hay.'):tr('Stay with <em>this feeling.</em>','Quédate con <em>esta sensación.</em>'))+'</h1><div class="lower"><p>'+(step===2?tr('Nothing to fix.','No hace falta cambiarlo.'):tr('Where do you feel it in your body?','¿En qué parte del cuerpo lo sientes?'))+'</p>'+(step===3?act('zones',zone<0?tr('Choose a place (optional)','Elegir una zona (opcional)'):BODY_ZONES[lang][zone]+' ✓','zone'):'')+next()+'</div>';break;
  case 4:
  html=kicker+'<h1>'+tr('What’s also true?','¿Qué más es cierto?')+'</h1><p>'+tr('Alongside','Junto a')+' <em>“'+safe(feeling())+'”</em></p><textarea id="truth" maxlength="100" placeholder="'+tr('Something I know from experience…','Algo que sé por experiencia…')+'" aria-label="'+tr('Another truth','Otra verdad')+'">'+safe(truth)+'</textarea><div class="row">'+act('suggest',tr('Show an example','Ver un ejemplo'))+act('skip',tr('Leave open','Dejar abierto'))+'</div>'+next();break;
  case 5:
@@ -290,7 +311,10 @@ function render(){
  let input=$('textarea');input.oninput=()=>{if(step===4)truth=input.value;else note=input.value};
  if(window.SpeechRecognition||window.webkitSpeechRecognition){input.insertAdjacentHTML('afterend',act('speak',tr('Dictate','Dictar'),'voice'))}
  }
- if(step===6)placeWords();paintScreen();if(step===6)tick(performance.now());
+ if([2,3,6].includes(step))placeWords();
+ paintScreen();
+ if(step===6)tick(performance.now());
+ if((step===2||step===3)&&!quiet())drift(performance.now());
  if(!dialog.open){main.tabIndex=-1;main.focus({preventScroll:true})}
 }
 function markTone(){document.querySelectorAll('.qualities button').forEach((b,i)=>b.setAttribute('aria-pressed',i===tone))}
