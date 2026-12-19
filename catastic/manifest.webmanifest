@@ -5,17 +5,24 @@
   "start_url": ".",
   "scope": ".",
   "display": "standalone",
-  "display_override": ["standalone", "minimal-ui"],
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
   "background_color": "#fff7e8",
-  "theme_color": "#ff7d73",
+  "theme_color": "#fffbf5",
   "orientation": "portrait-primary",
-  "categories": ["kids", "creativity", "games"],
+  "categories": [
+    "kids",
+    "creativity",
+    "games"
+  ],
   "icons": [
     {
-      "src": "catastic-icon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "any maskable"
+      "src": "pocket.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
     }
   ],
   "shortcuts": [
@@ -23,7 +30,14 @@
       "name": "Open Studio",
       "short_name": "Studio",
       "url": ".",
-      "icons": [{ "src": "catastic-icon.svg", "sizes": "any", "type": "image/svg+xml" }]
+      "icons": [
+        {
+          "src": "pocket.png",
+          "sizes": "512x512",
+          "type": "image/png",
+          "purpose": "any"
+        }
+      ]
     }
   ]
 }

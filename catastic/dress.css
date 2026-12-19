@@ -1,0 +1,42 @@
+.cat-dress{--ruby:#bc352f;--cloth:#f6ebe1;--brown:#412019;min-width:0;color:var(--brown);line-height:1.25}
+.cat-dress .fit-row{display:flex;align-items:center;gap:6px;margin:8px 0}
+.cat-dress .fit-title{justify-content:space-between}
+.cat-dress h2{font-size:clamp(18px,2.2vw,25px);margin:0;font-weight:900;letter-spacing:-.035em;overflow-wrap:anywhere}
+.cat-dress button,.cat-dress input,.cat-dress select{margin:0;color:inherit;min-width:0;min-height:42px;max-width:100%;border:0;border-radius:14px;padding:6px 10px;background:var(--cloth);font:inherit;font-size:14px;font-weight:800;cursor:pointer}
+.cat-dress button:focus-visible,.cat-dress input:focus-visible,.cat-dress select:focus-visible{outline:3px solid #245b66;outline-offset:2px}
+.cat-dress button[aria-pressed=true],.cat-dress .fit-save{color:white;background:var(--ruby)}
+.cat-dress .fit-text{flex:none;color:var(--ruby);background:none;font-size:14px;padding:6px}
+.cat-dress .fit-tabs{background:var(--cloth);border-radius:24px;padding:3px;gap:0}
+.cat-dress .fit-tabs button{flex:1;background:none;border-radius:24px;padding-inline:1px;font-size:13px}
+.cat-dress .fit-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:14px}
+.cat-dress .fit-grid .fit-tile{background:transparent;padding:0;color:inherit;font-size:13px;line-height:1.35;align-self:start}
+.cat-dress .fit-tile span{position:relative;display:flex;align-items:center;justify-content:center;padding:5px;background:var(--cloth);border-radius:14px;aspect-ratio:1;margin:1px 1px 6px}
+.cat-dress .fit-tile img{position:absolute;inset:7%;width:86%;height:86%;display:block;object-fit:contain}
+.cat-dress .fit-tile b{position:absolute;top:2px;right:2px;display:grid;place-items:center;color:white;background:var(--ruby);border:1px solid white;width:22px;height:22px;border-radius:50%}
+.cat-dress .fit-tile[aria-pressed=true] span{outline:2px solid var(--ruby);outline-offset:1px}
+.cat-dress .fit-pages{justify-content:center;gap:12px;font-size:13px}
+.cat-dress .fit-pages button{background:none;color:var(--ruby)}
+.cat-dress .fit-worn select{background:#fff;border:1px solid #dbc6bc;flex:1;font-size:16px}
+.cat-dress .fit-range{display:grid;grid-template-columns:23% 1fr 18%;gap:6px;align-items:center;margin:2px 0}
+.cat-dress .fit-range input{background:none;padding:0;accent-color:var(--ruby);width:100%}
+.cat-dress .fit-range output{text-align:right;font-size:14px;font-weight:800}
+.cat-dress .fit-tools button{flex:1;padding-inline:4px;font-size:13px}
+.cat-dress .fit-tint{gap:3px;justify-content:space-between}
+.cat-dress .fit-natural{font-size:13px;padding-inline:7px}
+.cat-dress .fit-tint .fit-dot{background:none;flex:1;display:grid;place-items:center;padding:0;max-width:47px}
+.cat-dress .fit-dot span{display:block;width:clamp(19px,6vw,27px);aspect-ratio:1;border-radius:50%}
+.cat-dress .fit-dot[aria-pressed=true] span{outline:2px solid var(--brown);outline-offset:2px}
+.cat-dress .fit-tint input[type=color]{padding:4px;height:40px;width:42px}
+.cat-dress .fit-save{width:100%;font-size:17px;margin-top:6px;min-height:48px}
+.cat-dress .fit-msg:not(:empty){margin:10px 0;font-size:14px}
+.cat-dress .fit-presets label{display:block;font-size:15px}
+.cat-dress .fit-presets input{display:block;width:100%;background:white;border:1px solid #ddc6bb;font-size:16px;margin:7px 0}
+.cat-dress .fit-preset>button:first-child{flex:1;display:flex;text-align:left;align-items:center;gap:12px;overflow-wrap:anywhere}
+.cat-dress .fit-preset img{width:54px;height:54px;object-fit:contain}
+@media(max-width:760px){
+ .cat-dress .fit-row{margin-block:4px}
+ .cat-dress .fit-grid{margin-top:9px}
+ .cat-dress .fit-tabs button{min-height:38px}
+ .cat-dress .fit-tile span{max-height:84px;margin-inline:auto}
+ .cat-dress .fit-grid .fit-tile{font-size:12px}
+}

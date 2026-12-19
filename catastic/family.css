@@ -1,0 +1,86 @@
+/* Catastic family scrapbook */
+.falbum{--paper:#fffdf7;--pen:#38211b;--mint:#cbf1e7;--line:#e2ccaa;--coral:#ff6754;color:var(--pen);padding:clamp(16px,3.4vw,44px);background-color:#fff5cc;background-image:linear-gradient(#debd693d 1px,transparent 1px),linear-gradient(90deg,#debd693d 1px,transparent 1px);background-size:26px 26px;overflow-wrap:anywhere;text-align:left;min-width:0}
+.falbum :is(h1,h2,h3,p){color:inherit;line-height:1.25;margin:0}
+.falbum h1{font-size:clamp(1.75rem,3vw,2.55rem);font-weight:900;letter-spacing:-.04em;margin-right:auto}
+.falbum h2{font-size:clamp(1.35rem,2.5vw,2rem);font-weight:900;letter-spacing:-.035em}
+.falbum p{font-weight:550;line-height:1.45}
+.falbum button,.falbum select,.falbum input,.falbum a{font:inherit;font-size:1rem;line-height:1.25;min-height:44px;background:var(--paper);border:1px solid var(--line);border-radius:16px;color:var(--pen);padding:9px 13px;margin:0;min-width:0;max-width:100%;font-weight:750}
+.falbum button,.falbum select,.falbum a{cursor:pointer}
+.falbum :is(button,select,input,a,summary):focus-visible{outline:3px solid #09514c;outline-offset:3px}
+.falbum button:hover{box-shadow:inset 0 0 0 2px var(--coral)}
+.falbum .faHot{display:inline-flex;justify-content:center;align-items:center;border:2px solid var(--pen);background:var(--coral);color:#32120c;box-shadow:0 3px var(--pen);font-weight:850;text-decoration:none}
+.falbum .faHot:hover{background:#ff8778}
+.falbum .faTitle,.falbum .faActions,.falbum .faControls,.falbum .faBranch{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:18px}
+.falbum .faTitle{justify-content:space-between}
+.falbum .faNote:not(:empty){padding:12px 15px;margin-bottom:14px;background:var(--mint);border-radius:14px}
+.falbum .faControls{margin-bottom:10px}
+.falbum .faControls input{width:0;flex:1 1 180px}
+.falbum .faGen{background:var(--mint);padding:7px 13px;font-size:.9rem;border-radius:2em;font-weight:800}
+.falbum .faTools{margin:0 0 27px}
+.falbum .faTools summary{cursor:pointer;padding:10px 0;min-height:44px}
+.falbum .faTools p{max-width:700px;margin:6px 0}
+.falbum .faTools button{margin:5px 10px 10px 0}
+.falbum .faGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(225px,100%),1fr));gap:36px 20px}
+.falbum .faCard,.falbum .faParent,.falbum .faChild{position:relative;min-width:0;text-align:center}
+.falbum .faPreview{display:block;width:100%;position:relative;border:none;background:none;padding:0}
+.falbum .faPrint{display:block;padding:4% 4% 0;background:var(--paper);box-shadow:0 5px 13px #7f522325;position:relative;transform:rotate(-1.5deg);border-radius:4px}
+.falbum :nth-child(even)>.faPreview .faPrint,.falbum .faParent:last-child .faPrint{transform:rotate(1.5deg)}
+.falbum .faPrint:before{content:"";position:absolute;left:32%;top:-5%;height:10%;width:36%;background:repeating-linear-gradient(115deg,#fff6 0 2px,transparent 2px 8px),#54d5bfde;transform:rotate(-4deg)}
+.falbum .faParent:last-child .faPrint:before,.falbum :nth-child(even)>.faPreview .faPrint:before{background-color:#ff9c89;transform:rotate(5deg)}
+.falbum .faPreview:hover,.falbum .faPreview:focus-visible{box-shadow:0 5px 20px #85472a55}
+.falbum canvas{display:block;width:100%;height:auto;aspect-ratio:1;border-radius:3px}
+.falbum .faName{font:700 clamp(1.15rem,2.5vw,1.6rem)/1.22 "Bradley Hand","Segoe Print",ui-rounded,cursive;padding:8px 0}
+.falbum .faAbout{font-size:.9rem;margin:12px 0 8px}
+.falbum .faFav{position:absolute;top:7px;right:7px;border-radius:50%;width:44px;height:44px;background:var(--paper);color:#98271b;font-size:1.5rem;padding:0;box-shadow:0 2px 6px #42210b28;border:0}
+.falbum .faFav[aria-pressed=true]{color:#c62225;background:#fff5f2}
+.falbum .faMenu{display:grid;grid-template-columns:repeat(4,1fr);gap:3px}
+.falbum .faMenu button{padding:5px 2px;font-size:.82rem;border-radius:12px}
+.falbum .faMenu button:first-child{background:var(--mint)}
+.falbum .faMenu button:last-child{color:#8e261a}
+.falbum .faMore{margin:22px 0 0;text-align:center}
+.falbum .faPage,.falbum .faTree:not(:empty){padding:clamp(16px,2.5vw,30px);background:var(--paper);border:1px solid #dfc7a577;border-radius:20px;box-shadow:0 6px 12px #68452719}
+.falbum .faTree:not(:empty){margin:22px 0 34px;scroll-margin-top:80px}
+.falbum .faBranch{padding:14px 0 0;margin-bottom:14px;border-top:2px dashed var(--line)}
+.falbum .faBranch h3{width:145px;font-size:1.05rem}
+.falbum .faBranch .faPrint{width:135px;text-align:center}
+.falbum .faBranch .faNode{display:flex;align-items:center;gap:8px;padding:5px 12px 5px 5px;text-align:left}
+.falbum .faNode canvas{width:54px;border-radius:12px}
+.falbum .faLab{display:grid;grid-template-columns:1.25fr 1fr;gap:5%;align-items:center;margin-top:30px}
+.falbum .faPair{display:grid;grid-template-columns:1fr 40px 1fr;align-items:center;min-width:0}
+.falbum .faParent select{width:100%;margin:14px 0 0}
+.falbum .faHeart{font-size:2rem;color:#ce392c;text-align:center}
+.falbum .faLab .faPage{display:grid;gap:14px;align-content:center;min-width:0}
+.falbum .faLab select,.falbum .faLab button{width:100%}
+.falbum .faCaption{font-size:.91rem;color:#614337}
+.falbum .faResults:not(:empty){margin-top:30px;border-top:2px dashed #9c723d;padding-top:24px}
+.falbum .faLitter{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(175px,100%),1fr));gap:14px}
+.falbum .faChild{padding:12px;text-align:left}
+.falbum .faChild:nth-child(3n+2){background:#e3f9ef}
+.falbum .faChild:nth-child(3n){background:#ffe5d8}
+.falbum .faChild p{font-size:.9rem}
+.falbum .faChild .faGen{display:inline-block;margin-top:6px}
+.falbum .faField{display:grid;gap:4px;margin:10px 0;font-size:.9rem;min-width:0;flex:1 1 200px}
+.falbum .faField input{width:100%}
+.falbum .faActions{margin:15px 0 5px;align-items:end}
+.falbum .faActions button{margin-bottom:10px}
+@media(max-width:760px){
+ .falbum .faGrid,.falbum .faLitter{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 12px}
+ .falbum .faLab{display:flex;flex-direction:column;gap:18px;align-items:stretch;margin-top:20px}
+ .falbum .faPair{grid-template-columns:minmax(0,1fr) 30px minmax(0,1fr)}
+ .falbum .faHeart{font-size:1.5rem}
+ .falbum .faTitle{gap:8px}
+ .falbum .faTitle h1{flex-basis:100%}
+ .falbum .faMenu{grid-template-columns:1fr 1fr}
+ .falbum .faChild{padding:9px}
+ .falbum .faActions button{flex:1 0 100%}
+ .falbum .faActions{gap:2px}
+ .falbum .faBranch h3{width:100%}
+ .falbum .faControls{gap:7px}
+ .falbum .faControls input{flex-basis:100%}
+ .falbum .faControls select{flex:1}
+}
+.falbum .faBadges{margin-bottom:0}
+.falbum .faBadges[open]{padding:0 16px 13px;border-radius:15px;background:var(--paper)}
+.falbum .faBadges .faGen{border:1px dashed #216352;border-radius:8px;transform:rotate(-1.5deg)}
+.falbum .faBadges .faGen:nth-child(odd){background:#ffe2d3;border-color:#b45020;transform:rotate(1.5deg)}
+.falbum .faBadges small{font-size:.85rem}
