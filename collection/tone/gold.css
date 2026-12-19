@@ -1,0 +1,21 @@
+body.ga[data-world=tuning]{
+ --ga-bg:#110d0b;--ga-ink:#fff6e5;--ga-gold:#ffd17b;--ga-line:#755633;--ga-muted:#deceb9;--ga-panel:#211810
+}
+[data-world=tuning] .mast,[data-world=tuning] .panel{background:var(--ga-bg);color:var(--ga-ink)}
+.ga-tabs{margin:0;border-top:1px solid var(--ga-line)}
+.gold{position:relative;isolation:isolate;padding-top:clamp(32px,4vw,74px)}
+.gold p{color:var(--ga-gold);font:600 clamp(12px,1.25vw,20px) system-ui;text-transform:uppercase;letter-spacing:.36em}
+.gold h1{font:500 clamp(50px,7.6vw,128px)/1.05 var(--ga-serif);letter-spacing:-.045em;margin:12px 0 0}
+.gold canvas{display:block;width:108.69%;margin:-5% 0 0 -4.345%;height:clamp(250px,31vw,510px);position:relative;z-index:-1}
+.gold nav{display:flex;justify-content:space-between;flex-wrap:wrap;border-block:1px solid #ae874d;padding:10px 0}
+.gold a{padding:11px 0;font:600 clamp(18px,1.65vw,26px) system-ui}
+.gold a:hover{color:var(--ga-gold)}
+#motion{position:absolute;right:0;top:clamp(23px,3vw,61px);color:#efce9a;background:none;border:none;padding:0 4px;min-height:44px;font:500 14px system-ui;text-decoration:underline;text-underline-offset:4px}
+.ga-section .su-entry{background:none;border:none;padding-inline:0}
+@media(max-width:760px){
+ .gold h1{font-size:10.9vw;margin-top:18px}
+ .gold canvas{height:clamp(190px,56vw,285px);margin-top:0}
+ .gold nav{flex-direction:column;border-bottom:0;padding:0}
+ .gold a{padding:15px 4px;border-bottom:1px solid var(--ga-line)}
+ #motion{top:18px}
+}
