@@ -7,6 +7,8 @@ import json
 import math
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
+from functools import partial
+from urllib.parse import urlsplit
 from PIL import Image, ImageChops, ImageStat
 
 LIMIT = 900_000_000
@@ -18,7 +20,46 @@ def metadata(path):
     return {"bytes": path.stat().st_size, "width": w, "height": h,
             "sha256": hashlib.sha256(path.read_bytes()).hexdigest()}
 
-def optimize(pair):
+def rgb_rms(diff):
+    return math.sqrt(sum(v*v for v in ImageStat.Stat(diff).rms)/3)
+
+
+def encode_candidate(source, image, quality, *, local_guard=False):
+    fmt = source.format
+    options = {"quality": quality}
+    if fmt == "WEBP":
+        options.update(method=4, exact=True)
+    else:
+        options.update(optimize=True, progressive=True, subsampling=0)
+    for key in ("icc_profile", "exif"):
+        if source.info.get(key):
+            options[key] = source.info[key]
+    buf = io.BytesIO()
+    image.save(buf, format=fmt, **options)
+    data = buf.getvalue()
+    with Image.open(io.BytesIO(data)) as decoded:
+        decoded.load()
+        if decoded.size != image.size or decoded.format != fmt:
+            raise RuntimeError(f"Invalid derivative: {source.filename}")
+        if "A" in image.getbands() and ImageChops.difference(
+                image.getchannel("A"), decoded.convert("RGBA").getchannel("A")).getbbox():
+            return None
+        diff = ImageChops.difference(image.convert("RGB"), decoded.convert("RGB"))
+        # Compare both profiles directly to the original, never to a recompressed copy.
+        if rgb_rms(diff) > 10:
+            return None
+        if local_guard:
+            # The existing global threshold can hide a small lettering/detail region.
+            # Apply it independently to every 256x256 tile for the compact candidate.
+            w, h = image.size
+            for y in range(0, h, 256):
+                for x in range(0, w, 256):
+                    if rgb_rms(diff.crop((x, y, min(x+256, w), min(y+256, h)))) > 10:
+                        return None
+    return data
+
+
+def optimize(pair, *, compact=False):
     src, dst = pair
     original = src.stat().st_size
     with Image.open(src) as source:
@@ -30,41 +71,42 @@ def optimize(pair):
         image = source.convert("RGBA" if "A" in source.getbands() else "RGB")
         if fmt == "JPEG":
             image = image.convert("RGB")
-        options = {"quality": 88 if fmt == "WEBP" else 86}
-        if fmt == "WEBP":
-            options.update(method=4, exact=True)
-        else:
-            options.update(optimize=True, progressive=True, subsampling=0)
-        for key in ("icc_profile", "exif"):
-            if source.info.get(key):
-                options[key] = source.info[key]
-        buf = io.BytesIO()
-        image.save(buf, format=fmt, **options)
-        data = buf.getvalue()
-        if len(data) >= original * 0.95:
+        standard = encode_candidate(source, image, 88 if fmt == "WEBP" else 86)
+        best = standard if standard is not None and len(standard) < original * 0.95 else None
+        if compact:
+            candidate = encode_candidate(source, image, 78 if fmt == "WEBP" else 74,
+                                         local_guard=True)
+            # Retain the standard derivative (or original) on a failed guard or
+            # when the additional reduction would be less than five percent.
+            if candidate is not None and len(candidate) < (len(best) if best else original) * 0.95:
+                best = candidate
+        if best is None:
             return original, original
-        with Image.open(io.BytesIO(data)) as decoded:
-            decoded.load()
-            if decoded.size != image.size or decoded.format != fmt:
-                raise RuntimeError(f"Invalid derivative: {src}")
-            # Conservative pixel-error guard; this is not a visual lettering review.
-            rms = ImageStat.Stat(ImageChops.difference(
-                image.convert("RGB"), decoded.convert("RGB"))).rms
-            if math.sqrt(sum(v*v for v in rms)/3) > 10:
-                return original, original
-            if "A" in image.getbands() and ImageChops.difference(
-                    image.getchannel("A"), decoded.convert("RGBA").getchannel("A")).getbbox():
-                return original, original
-        dst.write_bytes(data)
-        return original, len(data)
+        dst.write_bytes(best)
+        return original, len(best)
+
+
+def staged_path(value, directory, stage):
+    # URL query/fragment versions are meaningful to the reader, but are not
+    # part of the on-disk filename (notably the bilingual THE LOCK editions).
+    parsed = urlsplit(value)
+    if parsed.scheme or parsed.netloc:
+        raise RuntimeError(f"Expected local manifest asset: {value}")
+    path = parsed.path
+    result = (stage / path.lstrip("/") if path.startswith("/") else directory / path).resolve()
+    if not result.is_relative_to(stage) or not result.is_file():
+        raise RuntimeError(f"Missing or unsafe manifest asset: {value}")
+    return result
 
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--source", type=Path, required=True)
     parser.add_argument("--stage", type=Path, required=True)
+    parser.add_argument("--compact", action="store_true",
+                        help="Opt in to additional guarded web compression, same URLs and dimensions.")
     args = parser.parse_args()
     src, stage = args.source.resolve(), args.stage.resolve()
-    if src == stage or stage.is_relative_to(src):
+    if src == stage or stage.is_relative_to(src) or src.is_relative_to(stage):
         raise SystemExit("Stage must be a separate directory outside the checkout.")
     roots = ("tone_comics", "tone_sovereign/assets/comics")
     pairs = []
@@ -72,12 +114,12 @@ def main():
         for p in (src / root).rglob("*"):
             if p.is_file() and p.suffix.lower() in (".webp", ".jpg", ".jpeg") and p.stat().st_size >= MIN_BYTES:
                 dst = stage / p.relative_to(src)
-                if not dst.is_file():
+                if not dst.is_file() or not dst.resolve().is_relative_to(stage) or dst.samefile(p):
                     raise RuntimeError(f"Missing staged asset: {dst}")
                 pairs.append((p, dst))
     before = sum(p.stat().st_size for p in stage.rglob("*") if p.is_file())
     with ThreadPoolExecutor(max_workers=4) as pool:
-        results = list(pool.map(optimize, pairs))
+        results = list(pool.map(partial(optimize, compact=args.compact), pairs))
     changed = {dst.resolve() for (_, dst), (a,b) in zip(pairs,results) if b < a}
     cache = {}
     def info(p):
@@ -88,7 +130,7 @@ def main():
             cache[p] = metadata(p)
         return cache[p]
     def resolve_path(value, directory):
-        return (stage / value.lstrip("/") if value.startswith("/") else directory / value).resolve()
+        return staged_path(value, directory, stage)
     def load(path):
         p = stage / path
         return p, json.loads(p.read_text(encoding="utf-8"))
@@ -129,20 +171,20 @@ def main():
     p, data = load("tone_sovereign/comic-editions.json")
     for edition in data["editions"]:
         images = [resolve_path(path, p.parent) for path in edition["paths"]]
-        if any(path in changed for path in images):
-            edition["bytes"] = sum(path.stat().st_size for path in images)
+        edition["bytes"] = sum(path.stat().st_size for path in images)
         thumbnail = edition.get("thumbnail")
         if thumbnail:
             path = resolve_path(thumbnail, p.parent)
-            if path in changed:
-                edition["thumbnailBytes"] = path.stat().st_size
+            edition["thumbnailBytes"] = path.stat().st_size
     save(p,data)
     after = sum(p.stat().st_size for p in stage.rglob("*") if p.is_file())
+    print(f"Profile: {'compact' if args.compact else 'standard'}")
     print(f"Comic candidates: {len(pairs)}; optimised: {len(changed)}")
     print(f"Staged bytes before: {before:,}; after: {after:,}; saved: {before-after:,}")
+    print(f"Headroom: {LIMIT-after:,} bytes")
     summary = Path(__import__("os").environ.get("GITHUB_STEP_SUMMARY", "/dev/null"))
     with summary.open("a", encoding="utf-8") as f:
-        f.write(f"## Pages storage optimisation\n\n{len(changed)} images optimised; original dimensions retained.\n\nBefore: {before:,} bytes\n\nAfter: {after:,} bytes\n")
+        f.write(f"## Pages storage optimisation\n\n{len(changed)} images optimised; original dimensions retained.\n\nBefore: {before:,} bytes\n\nAfter: {after:,} bytes\n\nHeadroom: {LIMIT-after:,} bytes\n")
     if after > LIMIT:
         raise SystemExit(f"Staged site exceeds safe 900 MB budget ({after:,} bytes); no deployment performed.")
 

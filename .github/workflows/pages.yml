@@ -56,7 +56,10 @@ jobs:
                   dst = Path(tmp) / ("sample" + suffix)
                   digest = hashlib.sha256(src.read_bytes()).digest()
                   shutil.copy2(src, dst)
-                  before, after = optimise((src, dst))
+                  before, standard = optimise((src, dst))
+                  shutil.copy2(src, dst)
+                  before, after = optimise((src, dst), compact=True)
+                  assert after <= standard
                   assert 0 < after <= before
                   assert dst.stat().st_size == after
                   assert hashlib.sha256(src.read_bytes()).digest() == digest
@@ -70,10 +73,15 @@ jobs:
         run: |
           mkdir -p "$RUNNER_TEMP/pages-site"
           git archive HEAD | tar -x -C "$RUNNER_TEMP/pages-site"
-          "$RUNNER_TEMP/pages-venv/bin/python" tools/optimise-pages.py --source "$GITHUB_WORKSPACE" --stage "$RUNNER_TEMP/pages-site"
+          "$RUNNER_TEMP/pages-venv/bin/python" tools/retire-pages-apps.py --source "$GITHUB_WORKSPACE" --stage "$RUNNER_TEMP/pages-site"
+          "$RUNNER_TEMP/pages-venv/bin/python" tools/optimise-pages.py --source "$GITHUB_WORKSPACE" --stage "$RUNNER_TEMP/pages-site" --compact
           test -f "$RUNNER_TEMP/pages-site/index.html"
           test -f "$RUNNER_TEMP/pages-site/.nojekyll"
           test -f "$RUNNER_TEMP/pages-site/CNAME"
+
+      - name: Verify staged paths, assets and manifests
+        run: |
+          "$RUNNER_TEMP/pages-venv/bin/python" tools/verify-pages-stage.py --source "$GITHUB_WORKSPACE" --stage "$RUNNER_TEMP/pages-site" --retired
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
