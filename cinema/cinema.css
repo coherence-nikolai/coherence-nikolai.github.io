@@ -19,3 +19,46 @@
   #jhana .cin-youtube{padding:0 8px}
   .cin-screen-head{flex-wrap:wrap}
 }
+
+/* Many Paths */
+#many-paths {
+  scroll-margin-top: 1rem;
+  grid-template-columns: minmax(0,1fr) minmax(0,.93fr);
+  background: radial-gradient(ellipse at 14% 28%, #28483c, transparent 70%), #0e211c;
+  border-color: #4d6356;
+}
+.paths-cover {width:100%;height:auto;border-radius:6px;margin-bottom:22px}
+.paths-intro h2 {font-size:clamp(3rem,5.6vw,4.5rem);letter-spacing:-.025em}
+.paths-actions {display:flex;align-items:center;flex-wrap:wrap;gap:4px 22px;margin-top:19px}
+.paths-actions .ga-button {gap:10px}
+.paths-actions .ga-button span {font-size:.84em}
+.paths-link {display:inline-flex;align-items:center;min-height:46px;font-size:15px;gap:7px}
+.paths-link:hover {color:var(--ga-gold);text-decoration:underline;text-underline-offset:4px}
+.paths-films ol {padding:0;margin:14px 0 0;list-style:none;border-top:1px solid #465b4e}
+.paths-films li {display:grid;grid-template-columns:minmax(0,1fr) 46px;border-bottom:1px solid #465b4e}
+.paths-play,.paths-out {min-height:clamp(52px,5vw,58px);display:flex;align-items:center;border-radius:4px}
+.paths-play {gap:16px;font-weight:550;line-height:1.35;padding:6px 10px 6px 4px}
+.paths-index {font-weight:450;font-variant-numeric:tabular-nums;font-size:13px;color:#b6c4b3;letter-spacing:.08em}
+.paths-icon {margin-left:auto;color:var(--ga-gold);font-size:13px}
+.paths-out {justify-content:center;font-size:19px;color:var(--ga-muted)!important}
+.paths-play:is(:hover,[aria-current=true]),.paths-out:hover {background:#e7eedd13;color:var(--ga-gold)!important}
+.cin-screen {scroll-margin-top:1rem}
+@media(max-width:900px){
+  .paths-play {gap:10px;font-size:15px}
+  .paths-films li {grid-template-columns:minmax(0,1fr) 44px}
+  .paths-actions {gap:2px 16px}
+  .paths-actions .ga-button {padding-inline:13px}
+}
+@media(max-width:755px){
+  #many-paths {grid-template-columns:minmax(0,1fr);gap:26px}
+  .paths-intro {text-align:center}
+  .paths-actions {justify-content:center}
+  .paths-cover {margin-bottom:18px}
+  .paths-films ol {margin-top:9px}
+  .paths-play {padding-inline:1px 6px;gap:12px}
+  .paths-play,.paths-out {min-height:50px}
+  .paths-intro .cin-kicker {font-size:11px;letter-spacing:.14em}
+}
+@media(max-width:370px){
+  .paths-actions .ga-button {width:100%}
+}
